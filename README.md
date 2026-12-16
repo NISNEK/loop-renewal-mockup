@@ -1,6 +1,8 @@
 # パティスリー ループ Webサイト リニューアル提案モックアップ
 
-店舗確認用のモックアップです（`noindex` 設定済み・公開前）。
+店舗確認用のモックアップです（`noindex` 設定済み）。
+
+**公開URL：https://nisnek.github.io/loop-renewal-mockup/**（GitHub Pages。URLを知っている人が閲覧できます）
 現在のサイト（https://www.looploop.net/）とWEB予約ページの内容を、2026年12月16日に確認して作成しました。調査メモは [docs/research.md](docs/research.md)。
 
 ## 見かた
@@ -70,5 +72,6 @@
 - 編集するのは `src/pages/*.html` と `src/partials/`（ヘッダー・フッター）。`python tools/build.py` で直下の `*.html` を書き出します。直下の HTML は直接編集しないでください。
 - スタイル：`assets/css/style.css`（色・文字サイズ・余白は冒頭の変数で管理）。
 - 写真：`assets/img/*.webp`。
+- 公開の更新：`python tools/build.py` → `git add -A` → `git commit` → `git push`。1分ほどで公開URLに反映されます。
 - 確認済み：PC（1280px）・タブレット（800px前後）・スマホ（375px）で横はみ出しなし、サイト内リンク・ページ内リンク切れなし、コンソールエラーなし、配色のコントラストは計算値ですべて 4.5:1 以上、画像はすべて alt と幅・高さ指定あり、メニュー開閉・絞り込み・今日の営業状況の動作。
 - 未確認：実機（iPhone / Android）での表示、スクリーンリーダーでの読み上げ、Lighthouse の数値。
