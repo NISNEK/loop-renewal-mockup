@@ -7,25 +7,20 @@ body_class: is-shop
 <header class="page-hd">
   <div class="page-hd__body">
     <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>店舗情報</p>
-    <h1><span class="en">Shop</span>店舗情報</h1>
-    <p>名古屋市緑区有松の洋菓子店です。ケーキと焼き菓子のお持ち帰り、店内のカフェ、ケーキのご予約を承っています。</p>
+    <h1>店舗情報</h1>
+    <p>営業時間・定休日・営業日カレンダー・アクセス・お問い合わせ先です。</p>
     <p class="today today--lg" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
     <nav class="toc" aria-label="このページの内容">
       <a href="#info">営業時間</a><a href="#calendar">営業日カレンダー</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a>
     </nav>
   </div>
-  <figure class="page-hd__ph"><x-img src="u:craft/piping" alt="クリームを絞ってお菓子を仕上げる手元" sizes="(min-width: 900px) 50vw, 100vw" eager></figure>
+  <figure class="page-hd__ph"><x-img src="shop:exterior" alt="パティスリー ループの外観" eager></figure>
 </header>
-
-<section class="sec shop-about" aria-labelledby="concept-title">
-  <h2 id="concept-title" class="shop-about__title"><span class="phrase">手に取りやすい値段の、</span><span class="phrase">おいしい洋菓子と珈琲で、</span><span class="phrase">地域の方々に寄り添う。</span></h2>
-  <p class="shop-about__text">ショーケースのケーキと焼き菓子、店内のカフェ、お誕生日やお祝いのケーキ。ふだんのおやつから特別な日まで、いろいろな場面で使っていただける洋菓子店でありたいと考えています。</p>
-</section>
 
 <section class="sec sec--paper" id="info" aria-labelledby="info-title">
   <div class="info-grid">
     <div>
-      <h2 id="info-title"><span class="en">Information</span>営業時間・定休日</h2>
+      <h2 id="info-title">営業時間・定休日</h2>
       <dl class="facts facts--lg">
         <div><dt>店名</dt><dd>{{shop.name}}（{{shop.name_en}}）</dd></div>
         <div><dt>営業時間</dt><dd>{{shop.hours_text}}<br><small>カフェ {{shop.cafe_text}}</small></dd></div>
@@ -38,7 +33,7 @@ body_class: is-shop
       <p class="note">年末年始の営業日はお店に確認中です。<span class="tbd">確認中</span></p>
     </div>
     <div id="calendar" class="cal-wrap">
-      <h2 class="sec-title-sm"><span class="en">Calendar</span>営業日カレンダー</h2>
+      <h2 class="sec-title-sm">営業日カレンダー</h2>
       <div class="cals" data-calendar></div>
       <p class="cal-legend"><span class="cal-legend__closed"></span>定休日　<span class="cal-legend__today"></span>今日</p>
       <p class="note">臨時休業や祝日の営業は、スタッフが管理画面から登録するとカレンダーに反映されます。</p>
@@ -49,7 +44,7 @@ body_class: is-shop
 <section class="sec access" id="access" aria-labelledby="access2-title">
   <div class="access__grid">
     <div class="access__body">
-      <h2 id="access2-title"><span class="en">Access</span>アクセス</h2>
+      <h2 id="access2-title">アクセス</h2>
       <p>{{shop.postal}} {{shop.address}}</p>
       <ul class="dots">{{block:access}}</ul>
       <p>駐車場は {{shop.parking}}台分あります。</p>
@@ -63,14 +58,14 @@ body_class: is-shop
 
 <section class="sec sec--roast contact" id="contact" aria-labelledby="contact-title">
   <div class="sec-hd">
-    <h2 id="contact-title"><span class="en">Contact</span>お問い合わせ・ご予約</h2>
+    <h2 id="contact-title">お問い合わせ・ご予約</h2>
     <p>ご用件に合わせてお選びください。</p>
   </div>
   <ul class="contact__grid">
-    <li><a href="{{shop.weborder}}" target="_blank" rel="noopener"><span class="en">Web order</span><b>WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>デコレーションケーキ・キャラクターケーキなど。24時間受付、クレジットカード払い。</span></a></li>
-    <li><a href="{{shop.tel_link}}"><span class="en">Telephone</span><b>{{shop.tel}}</b><span>当日・翌日のケーキのご相談、WEB予約にない商品、ギフトのご相談など。</span></a></li>
-    <li><a href="mailto:{{shop.email}}"><span class="en">Mail</span><b>メール</b><span>キャラクターケーキ・表彰状ケーキの画像や文面の送付など。</span></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener"><span class="en">Instagram</span><b>{{shop.instagram_id}}<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>季節のケーキやお知らせ。</span></a></li>
+    <li><a href="{{shop.weborder}}" target="_blank" rel="noopener"><b>WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>デコレーションケーキ・キャラクターケーキなどのご注文。クレジットカード払い。</span></a></li>
+    <li><a href="{{shop.tel_link}}"><b>{{shop.tel}}</b><span>受け取り日が近いケーキ、WEB予約にない商品、ギフトのご相談など。</span></a></li>
+    <li><a href="mailto:{{shop.email}}"><b>メール</b><span>キャラクターケーキ・表彰状ケーキの画像や文面の送付など。</span></a></li>
+    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener"><b>{{shop.instagram_id}}<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>お店の Instagram アカウント。</span></a></li>
   </ul>
   <p class="note contact__note">LINE 公式アカウントの有無はお店に確認中です。ある場合はここに追加します。<span class="tbd">確認中</span></p>
 </section>

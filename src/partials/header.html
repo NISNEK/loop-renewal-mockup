@@ -32,14 +32,14 @@
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="cake.html"{{cur_cake}}><span>ケーキのご予約</span><small>Cake order</small></a></li>
-        <li><a href="cafe.html"{{cur_cafe}}><span>カフェ</span><small>Café</small></a></li>
-        <li><a href="gift.html"{{cur_gift}}><span>焼き菓子・ギフト</span><small>Gift</small></a></li>
-        <li><a href="shop.html"{{cur_shop}}><span>店舗情報</span><small>Shop</small></a></li>
+        <li><a href="cake.html"{{cur_cake}}><span>ケーキのご予約</span></a></li>
+        <li><a href="cafe.html"{{cur_cafe}}><span>カフェ</span></a></li>
+        <li><a href="gift.html"{{cur_gift}}><span>焼き菓子・ギフト</span></a></li>
+        <li><a href="shop.html"{{cur_shop}}><span>店舗情報</span></a></li>
       </ul>
       <div class="gnav__sp">
         <p class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
-        <a class="btn btn--berry" href="{{shop.weborder}}" target="_blank" rel="noopener">WEB予約（24時間受付）<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+        <a class="btn btn--berry" href="{{shop.weborder}}" target="_blank" rel="noopener">ケーキのWEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
         <a class="btn btn--line" href="{{shop.tel_link}}">電話する {{shop.tel}}</a>
       </div>
     </nav>

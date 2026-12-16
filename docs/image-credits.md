@@ -25,13 +25,13 @@
 | `baked/madeleine-basket-*.webp` | https://unsplash.com/photos/TgJHwwTSZ2Y | Luna Hu（@hyue） | トップ：時間帯（おみやげ）、ギフト：焼き菓子 |
 | `gift/cookie-box-*.webp` | https://unsplash.com/photos/P_s6gT2QDW8 | Behnam Norouzi（@behy_studio） | ギフト：ページ見出し |
 | `gift/winter-box-*.webp` | https://unsplash.com/photos/eBA6us2QOsw | Paulina Kaminska（@paulinaka） | ギフト：季節の焼き菓子 |
-| `craft/piping-*.webp` | https://unsplash.com/photos/I-13tOWZMxc | tommao wang（@tommaomaoer） | 店舗情報：ページ見出し |
+| `craft/piping-*.webp` | https://unsplash.com/photos/I-13tOWZMxc | tommao wang（@tommaomaoer） | 未使用（2026-12-16 に店舗情報の見出しをお店の外観写真へ変更） |
 | `cake/shortcake-square-*.webp` | https://unsplash.com/photos/bFFg_Ba4WTQ | WKH Studio（@wkhstudio） | 未使用（差し替え候補） |
 | `cake/slice-wood-*.webp` | https://unsplash.com/photos/fENvSZUzbzU | Takuya Nagaoka（@takuya_n） | 未使用（差し替え候補） |
 | `morning/latte-bread-*.webp` | https://unsplash.com/photos/y1vHhKsAFXc | Sonnie Hiles（@sonniehiles） | 未使用（差し替え候補） |
 | `lunch/sandwich-plate-*.webp` | https://unsplash.com/photos/6UjpUPobTUA | Nima Naseri（@nimanaseri） | 未使用（差し替え候補） |
 
-合計 19 枚（使用 15 枚、未使用 4 枚）。WebP 合計 約 3.2MB（800px と 1600px の両方を含む）。
+合計 19 枚（使用 14 枚、未使用 5 枚）。WebP 合計 約 3.2MB（800px と 1600px の両方を含む）。
 
 ### 本番に向けて
 - モーニング・ランチの写真は**実際の LOOP のメニューではない**。メニューが確定したら、お店で撮った写真に差し替える。

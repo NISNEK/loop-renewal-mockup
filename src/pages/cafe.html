@@ -1,43 +1,43 @@
 <!--
 title: カフェ・モーニング・ランチ｜パティスリー ループ
-description: パティスリー ループの店内カフェ。ショーケースのケーキとドリンク、スコーンやベニエのセット、モーニングとランチ。カフェの営業は9:30〜18:00。
+description: パティスリー ループの店内カフェ。モーニング、ランチ、スコーンセットやベニエなどのスイーツ、コーヒー・紅茶などのドリンク。カフェの営業は9:30〜18:00。
 current: cafe
 body_class: is-cafe
 -->
 <header class="page-hd">
   <div class="page-hd__body">
     <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>カフェ</p>
-    <h1><span class="en">Café</span>カフェ</h1>
-    <p>ショーケースで選んだケーキを、そのまま店内で。朝はモーニング、お昼はランチもご用意しています。</p>
+    <h1>カフェ</h1>
+    <p>店内のカフェでは、モーニング、ランチ、スイーツのセット、コーヒーや紅茶などのドリンクを提供しています。</p>
     <p class="hours-chip"><span>カフェ</span><b>{{shop.cafe_text}}</b><span class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text></span></span></p>
     <nav class="toc" aria-label="このページの内容">
       <a href="#time">提供時間</a><a href="#menu">メニュー</a><a href="#coffee">珈琲</a><a href="#inside">店内</a><a href="#access">アクセス</a>
     </nav>
   </div>
-  <figure class="page-hd__ph"><x-img src="u:cafe/window-seat" alt="大きな窓の前に木のカウンター席が並ぶカフェ" sizes="(min-width: 900px) 50vw, 100vw" eager></figure>
+  <figure class="page-hd__ph"><x-img src="u:cafe/window-seat" alt="大きな窓の前に木のカウンター席が並ぶカフェ（イメージ写真）" sizes="(min-width: 900px) 50vw, 100vw" eager></figure>
 </header>
 
 <section class="sec timebar-sec" id="time" aria-labelledby="time-title">
-  <h2 id="time-title" class="sec-title-sm"><span class="en">Today's menu time</span>提供時間</h2>
+  <h2 id="time-title" class="sec-title-sm">提供時間</h2>
   <div class="timebar" role="list">
     <div class="timebar__scale" aria-hidden="true"><span>9:30</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
     <div class="timebar__row" role="listitem"><span class="timebar__name">モーニング</span><span class="timebar__bar timebar__bar--tbd"><span>時間は確認中</span></span></div>
     <div class="timebar__row" role="listitem"><span class="timebar__name">ランチ</span><span class="timebar__bar timebar__bar--tbd"><span>時間は確認中</span></span></div>
-    <div class="timebar__row" role="listitem"><span class="timebar__name">ケーキ・ドリンク</span><span class="timebar__bar"><span>9:30〜18:00</span></span></div>
+    <div class="timebar__row" role="listitem"><span class="timebar__name">スイーツ・ドリンク</span><span class="timebar__bar"><span>9:30〜18:00</span></span></div>
   </div>
   <p class="note">カフェは2025年2月19日から営業を再開しています。モーニングとランチの内容・価格・提供時間は、お店に確認したうえで掲載します。<span class="tbd">確認中</span></p>
 </section>
 
 <section class="sec sec--paper menu-sec" id="menu" aria-labelledby="menu-title">
   <div class="sec-hd">
-    <h2 id="menu-title"><span class="en">Menu</span>メニュー</h2>
+    <h2 id="menu-title">メニュー</h2>
     <p>価格は現在のサイトに掲載されているもの（税込）です。掲載日が分からないため、最新の価格をお店に確認しています。<span class="tbd">確認中</span></p>
   </div>
   <div class="filters" data-filter="dish-list line-list" role="group" aria-label="メニューの種類で絞り込む">
     <button type="button" data-value="all" aria-pressed="true">すべて</button>
     <button type="button" data-value="morning" aria-pressed="false">モーニング</button>
     <button type="button" data-value="lunch" aria-pressed="false">ランチ</button>
-    <button type="button" data-value="set" aria-pressed="false">ケーキ・デザートセット</button>
+    <button type="button" data-value="set" aria-pressed="false">スイーツ・セット</button>
     <button type="button" data-value="coffee" aria-pressed="false">珈琲</button>
     <button type="button" data-value="drink" aria-pressed="false">ドリンク</button>
   </div>
@@ -48,25 +48,26 @@ body_class: is-cafe
   <ul class="lines" id="line-list">
 {{block:cafe_lines}}
   </ul>
-  <p class="soldout-legend"><span class="soldout">本日分は終了しました</span>売り切れたメニューにはこの表示が付きます。スタッフが管理画面から切り替えます。</p>
+  <p class="soldout-legend"><span class="soldout">本日分は終了しました</span>売り切れたメニューには、この表示が付きます。</p>
 </section>
 
 <section class="sec sec--roast coffee-ed" id="coffee" aria-labelledby="coffee2-title">
   <div class="coffee-ed__grid">
     <figure class="coffee-ed__ph1" data-reveal><x-img src="u:coffee/pour-cup" alt="マグカップに珈琲を注ぐ手元" sizes="(min-width: 900px) 40vw, 90vw"></figure>
     <div class="coffee-ed__body">
-      <h2 id="coffee2-title"><span class="en">Coffee</span><span class="phrase">甘いものには、</span><span class="phrase">珈琲を一杯。</span></h2>
-      <p>アイスコーヒー、カフェラテ、紅茶にフルーツハーブティー。ケーキに合わせて選べます。ホットコーヒーの内容と価格は確認中です。<span class="tbd">確認中</span></p>
-      <a class="link-arrow link-arrow--light" href="cafe.html?cat=coffee#menu">珈琲のメニュー</a>
+      <h2 id="coffee2-title">ドリンク</h2>
+      <p>アイスコーヒー、カフェラテ（ホット・アイス）、紅茶（ダージリン・アールグレイ・キャンディー）、フルーツハーブティー、アップル・オレンジジュースがあります。ホットコーヒーの内容と価格は確認中です。<span class="tbd">確認中</span></p>
+      <p class="note">写真はイメージです。</p>
+      <a class="link-arrow link-arrow--light" href="cafe.html?cat=coffee#menu">ドリンクのメニュー</a>
     </div>
     <figure class="coffee-ed__ph2" data-reveal><x-img src="u:coffee/pourover-kettle" alt="ケトルからドリッパーへお湯を注ぐ様子" sizes="(min-width: 900px) 26vw, 60vw"></figure>
   </div>
 </section>
 
 <section class="sec inside" id="inside" aria-labelledby="inside-title">
-  <figure class="inside__ph" data-reveal><x-img src="u:cafe/interior-warm" alt="木のテーブルとあたたかい照明のカフェの店内" sizes="(min-width: 900px) 58vw, 100vw"></figure>
+  <figure class="inside__ph" data-reveal><x-img src="u:cafe/interior-warm" alt="木のテーブルが並ぶカフェ（イメージ写真）" sizes="(min-width: 900px) 58vw, 100vw"><figcaption class="note">写真はイメージです</figcaption></figure>
   <div class="inside__body">
-    <h2 id="inside-title"><span class="en">Inside</span>カフェのご利用について</h2>
+    <h2 id="inside-title">カフェのご利用について</h2>
     <dl class="facts">
       <div><dt>営業時間</dt><dd>{{shop.cafe_text}}</dd></div>
       <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
@@ -80,7 +81,7 @@ body_class: is-cafe
 
 <section class="sec sec--paper access-mini" id="access" aria-labelledby="access-title">
   <div class="access-mini__body">
-    <h2 id="access-title"><span class="en">Access</span>アクセス</h2>
+    <h2 id="access-title">アクセス</h2>
     <p>{{shop.postal}} {{shop.address}}</p>
     <ul class="dots">{{block:access}}</ul>
     <div class="btns">
