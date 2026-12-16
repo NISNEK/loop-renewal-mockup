@@ -2,7 +2,7 @@
 
 名古屋市緑区有松の「パティスリー ループ」の、Webサイト全面リニューアル案です。お店に事前に見ていただくためのもので、検索エンジンには載らない設定（`noindex`）にしています。
 
-- 公開URL（GitHub Pages）：https://nisnek.github.io/loop-renewal-mockup/ （v3 は未公開。ローカルでコミット済み）
+- 公開URL（GitHub Pages）：https://nisnek.github.io/loop-renewal-mockup/ （2026-12-16 に v3 を公開）
 - 情報の確認日：2026年12月16日
 - デザインの考え方：[docs/art-direction.md](docs/art-direction.md)
 - 画像の出典：[docs/image-credits.md](docs/image-credits.md)
