@@ -1,0 +1,133 @@
+<!--
+title: メニュー（ガトー・焼菓子・カフェ）｜パティスリー ループ
+description: パティスリー ループのメニュー。ショーケースのケーキ（ガトー）、焼菓子、ハーゲンダッツのカスタムアイス、モーニング（9:30〜11:00）、ランチ（11:30〜14:00）、カフェセット、ドリンク。
+current: menu
+body_class: page-menu
+-->
+<header class="phd">
+  <div class="wrap phd__in">
+    <div class="phd__text">
+      <p class="crumb"><a href="index.html">ホーム</a><span aria-hidden="true">›</span>メニュー</p>
+      <h1 class="phd__title">メニュー</h1>
+      <p class="phd__lead">ショーケースのケーキと焼菓子、カフェのモーニング・ランチ。価格はすべて税込です。</p>
+    </div>
+    <ul class="phd__jump">
+      <li><a href="#gateau"><x-img src="shop:g-short" alt="" sizes="96px" eager><span>ガトー</span></a></li>
+      <li><a href="#yakigashi"><x-img src="shop:madre-k" alt="" sizes="96px" eager><span>焼菓子</span></a></li>
+      <li><a href="#ice"><x-img src="shop:ig-ice" alt="" sizes="96px" eager><span>アイス</span></a></li>
+      <li><a href="#cafe"><x-img src="shop:cafe-morning" alt="" sizes="96px" eager><span>カフェ</span></a></li>
+      <li><a href="#cafeset"><x-img src="shop:cafe-beignet" alt="" sizes="96px" eager><span>カフェセット</span></a></li>
+      <li><a href="#drink"><span class="phd__cup" aria-hidden="true"></span><span>ドリンク</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="メニューの種類">
+  <ul class="wrap tabs__in">
+    <li><a href="decoration.html">デコレーション</a></li>
+    <li><a href="#gateau">ガトー</a></li>
+    <li><a href="#yakigashi">焼菓子</a></li>
+    <li><a href="#ice">アイス</a></li>
+    <li><a href="#cafe">カフェ</a></li>
+    <li><a href="#cafeset">カフェセット</a></li>
+    <li><a href="#drink">ドリンク</a></li>
+  </ul>
+</nav>
+
+<section class="sec" id="gateau" aria-labelledby="gateau-title">
+  <div class="wrap">
+    <header class="sec-hd">
+      <h2 class="sec-hd__title" id="gateau-title">ガトー</h2>
+      <p class="sec-hd__lead">ショーケースに並ぶケーキです。季節によって並ぶケーキが変わります。</p>
+    </header>
+    <ul class="mcs">{{block:gateau}}</ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="yakigashi" aria-labelledby="yaki-title">
+  <div class="wrap">
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <h2 class="sec-hd__title" id="yaki-title">焼菓子</h2>
+        <p class="sec-hd__lead">詰め合わせは<a href="gift.html">ギフト</a>をご覧ください。</p>
+      </div>
+    </header>
+    <ul class="mcs">{{block:baked}}</ul>
+  </div>
+</section>
+
+<section class="sec" id="ice" aria-labelledby="ice-title">
+  <div class="wrap ice">
+    <figure class="ice__ph"><x-img src="shop:ig-ice" alt="苺と生クリーム、マカロンをのせたカスタムアイス" sizes="(min-width: 900px) 30vw, 80vw"></figure>
+    <div class="ice__text">
+      <p class="label-new">新しくはじまりました</p>
+      <h2 class="sec-hd__title" id="ice-title">ハーゲンダッツのカスタムアイス</h2>
+      <p>ハーゲンダッツのアイスクリームに、マカロンやリーフパイ、北海道産純生クリームと苺、自家製ラムレーズン、ゆであずきなど、パティスリーならではのトッピングを組み合わせて作る1品です。</p>
+      <ul class="ice__sizes">{{block:ice_sizes}}</ul>
+      <p class="small">トッピングは焼き菓子やソースなど全18種類から選べます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--cafe2" id="cafe" aria-labelledby="cafe-title">
+  <div class="wrap">
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <h2 class="sec-hd__title" id="cafe-title">カフェ</h2>
+        <p class="sec-hd__lead">ループカフェでは、ショーケースのスイーツを選んで、その場でお召し上がりいただけます。ご家族やお友達とゆっくりお過ごしください。</p>
+      </div>
+      <p class="cafe-status" data-cafe-status hidden></p>
+    </header>
+
+    <article class="mealbox" id="morning">
+      <figure class="mealbox__ph"><x-img src="shop:cafe-morning" alt="フォカッチャセット。フォカッチャ4切れ、サラダ、フルーツヨーグルト" sizes="(min-width: 900px) 34vw, 92vw"></figure>
+      <div class="mealbox__body">
+        <p class="mealbox__time"><span>モーニング</span><b>{{shop.morning_text}}</b></p>
+        <h3 class="mealbox__name" data-pid="cafe:morning"><span data-f="name">フォカッチャセット</span></h3>
+        <p class="mealbox__lead">こだわりの香りと食感、自家製フォカッチャ</p>
+        <p>香ばしく焼き上げた自家製フォカッチャを、まろやかなタマゴスプレッドと生ハムオリーブで。みずみずしいフレッシュフルーツ入りのヨーグルトとドリンクがつきます。</p>
+        <p class="mealbox__price"><b>800円</b>ドリンク付き<span class="pill">限定20セット</span></p>
+      </div>
+    </article>
+
+    <article class="mealbox mealbox--lunch" id="lunch">
+      <div class="mealbox__body">
+        <p class="mealbox__time"><span>ランチ</span><b>{{shop.lunch_text}}</b></p>
+        <h3 class="mealbox__name">フォカッチャサンド</h3>
+        <p class="mealbox__lead">セット内容：フォカッチャサンド・自家製ピクルス・サラダ・アサイーボウル・ドリンク</p>
+        <ul class="dishes">{{block:lunch}}</ul>
+        <p class="small">サラダ・アサイーボウルの盛り付けは仕入れ状況により変わります。</p>
+      </div>
+    </article>
+
+    <div class="drinkset">
+      <h3>モーニング・ランチのドリンク</h3>
+      <p>{{block:drink_choice}}</p>
+      <p class="small">スペシャリティコーヒー・カフェラテ・テロータス・はちみつ紅茶は＋55円でお選びいただけます。</p>
+    </div>
+    <div class="pams pams--menu">
+      <h3 class="pams__title">店内のメニュー表</h3>
+      <div class="pams__list">
+        <button type="button" class="pam" data-lightbox data-full="assets/img/menu-morning.webp" data-title="モーニングメニュー"><x-img src="shop:menu-morning" alt="モーニングメニューの表" sizes="(min-width: 900px) 40vw, 92vw"><span>モーニングを拡大</span></button>
+        <button type="button" class="pam" data-lightbox data-full="assets/img/menu-lunch.webp" data-title="ランチメニュー"><x-img src="shop:menu-lunch" alt="ランチメニューの表" sizes="(min-width: 900px) 40vw, 92vw"><span>ランチを拡大</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cafeset" aria-labelledby="set-title">
+  <div class="wrap">
+    <header class="sec-hd">
+      <h2 class="sec-hd__title" id="set-title">カフェセット</h2>
+      <p class="sec-hd__lead">すべてドリンク付きです。</p>
+    </header>
+    <ul class="mcs mcs--4">{{block:sets}}</ul>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="drink" aria-labelledby="drink-title">
+  <div class="wrap drinks">
+    <h2 class="sec-hd__title" id="drink-title">ドリンク</h2>
+    <ul class="lines">{{block:drinks}}</ul>
+  </div>
+</section>

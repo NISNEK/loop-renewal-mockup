@@ -1,122 +1,406 @@
 {
-"deco-ichigo": [
-591,
-393
-],
-"deco-deluxe": [
-1200,
-799
-],
-"deco-buta": [
-1000,
-665
-],
-"deco-usagi": [
-1000,
-665
-],
-"deco-kuma": [
-1000,
-665
-],
-"deco-marron": [
-900,
-599
-],
-"deco-chocofraise": [
-900,
-599
-],
-"deco-namachoco": [
-900,
-599
-],
-"deco-fruit-peach": [
-1400,
-932
-],
-"deco-fruit-pear": [
-900,
-599
-],
-"deco-tartcheese": [
-900,
-599
-],
-"deco-fruittart": [
-900,
-599
-],
-"deco-souffle": [
-900,
-599
-],
-"deco-classic": [
-900,
-599
-],
-"cardinal": [
-696,
-648
-],
-"shortcake": [
-450,
-450
-],
-"madre-k": [
-450,
-450
-],
-"madeleine-shell": [
-450,
-450
-],
-"shion": [
-450,
-450
-],
-"stick-plain": [
-450,
-450
-],
-"stollen": [
-450,
-298
-],
-"cafe-beignet": [
-869,
-552
-],
-"cafe-dessertset": [
-450,
-298
-],
-"cafe-mountain": [
-450,
-298
-],
-"cafe-scone": [
-450,
-298
-],
-"exterior": [
-800,
-600
-],
-"gift-katarai": [
-657,
-626
-],
-"gift-irodori": [
-969,
-537
-],
-"gift-washin": [
-961,
-601
-],
-"gift-ajiwai": [
-940,
-554
-]
+ "deco-souffle": [
+  900,
+  599
+ ],
+ "deco-classic": [
+  900,
+  599
+ ],
+ "madre-k": [
+  450,
+  450
+ ],
+ "madeleine-shell": [
+  450,
+  450
+ ],
+ "shion": [
+  450,
+  450
+ ],
+ "stick-plain": [
+  450,
+  450
+ ],
+ "cafe-beignet": [
+  869,
+  552
+ ],
+ "cafe-dessertset": [
+  450,
+  298
+ ],
+ "cafe-mountain": [
+  450,
+  298
+ ],
+ "cafe-scone": [
+  450,
+  298
+ ],
+ "exterior": [
+  800,
+  600
+ ],
+ "gift-katarai": [
+  657,
+  626
+ ],
+ "gift-irodori": [
+  800,
+  443
+ ],
+ "gift-washin": [
+  800,
+  500
+ ],
+ "gift-ajiwai": [
+  800,
+  471
+ ],
+ "c-ichigo": [
+  591,
+  393
+ ],
+ "c-deluxe": [
+  1200,
+  799
+ ],
+ "c-heart": [
+  1200,
+  799
+ ],
+ "c-chocofraise": [
+  1200,
+  799
+ ],
+ "c-namachoco": [
+  1200,
+  799
+ ],
+ "c-fruit-peach": [
+  1200,
+  799
+ ],
+ "c-fruit-pear": [
+  1200,
+  799
+ ],
+ "c-marron": [
+  1200,
+  799
+ ],
+ "c-tart-ichigo": [
+  1200,
+  799
+ ],
+ "c-tart-fruit": [
+  1200,
+  799
+ ],
+ "c-tart-cheese": [
+  1200,
+  799
+ ],
+ "c-usagi": [
+  1200,
+  799
+ ],
+ "c-kuma": [
+  1200,
+  799
+ ],
+ "c-buta": [
+  1200,
+  799
+ ],
+ "c-unicorn": [
+  1200,
+  798
+ ],
+ "c-award": [
+  1200,
+  799
+ ],
+ "c-chara-photo": [
+  1200,
+  798
+ ],
+ "c-chara-hand": [
+  1200,
+  798
+ ],
+ "c-charachoco": [
+  1200,
+  803
+ ],
+ "c-petit3d": [
+  1200,
+  799
+ ],
+ "c-dressdoll": [
+  900,
+  1050
+ ],
+ "c-shinkansen": [
+  590,
+  420
+ ],
+ "c-gender": [
+  220,
+  230
+ ],
+ "g-tartcheese": [
+  450,
+  450
+ ],
+ "g-cardinal": [
+  450,
+  450
+ ],
+ "g-saintmarc": [
+  450,
+  450
+ ],
+ "g-chou": [
+  450,
+  450
+ ],
+ "g-classic": [
+  450,
+  450
+ ],
+ "g-short": [
+  450,
+  450
+ ],
+ "g-ichigotart": [
+  450,
+  450
+ ],
+ "g-tofu": [
+  450,
+  450
+ ],
+ "g-peach": [
+  450,
+  450
+ ],
+ "g-anmitsu": [
+  450,
+  450
+ ],
+ "g-chocofraise": [
+  450,
+  450
+ ],
+ "g-chocoroll": [
+  450,
+  450
+ ],
+ "g-fruitroll": [
+  450,
+  450
+ ],
+ "g-fruitshort": [
+  600,
+  451
+ ],
+ "g-applepie": [
+  500,
+  366
+ ],
+ "g-namachou": [
+  600,
+  630
+ ],
+ "g-ichigocardinal": [
+  600,
+  559
+ ],
+ "g-tofu2": [
+  600,
+  586
+ ],
+ "y-financier": [
+  450,
+  450
+ ],
+ "y-financier-choco": [
+  450,
+  450
+ ],
+ "y-cookie-almond": [
+  450,
+  450
+ ],
+ "y-cookie-chip": [
+  450,
+  450
+ ],
+ "y-cookie-coconut": [
+  450,
+  450
+ ],
+ "y-cookie-butter": [
+  450,
+  450
+ ],
+ "y-macaron": [
+  450,
+  450
+ ],
+ "x-hero": [
+  600,
+  990
+ ],
+ "x-pair": [
+  1340,
+  613
+ ],
+ "x-buche": [
+  350,
+  315
+ ],
+ "x-pistache": [
+  330,
+  315
+ ],
+ "x-tart": [
+  350,
+  345
+ ],
+ "x-stollen": [
+  505,
+  370
+ ],
+ "x-berawecka": [
+  512,
+  370
+ ],
+ "pam-xmas-1": [
+  2000,
+  1411
+ ],
+ "pam-xmas-2": [
+  2000,
+  1410
+ ],
+ "pam-deco-1": [
+  2400,
+  1231
+ ],
+ "pam-deco-2": [
+  2400,
+  1229
+ ],
+ "ig-fukubukuro": [
+  640,
+  640
+ ],
+ "ig-stollen": [
+  640,
+  640
+ ],
+ "ig-ice": [
+  512,
+  640
+ ],
+ "ig-ice2": [
+  512,
+  640
+ ],
+ "ig-xmas": [
+  512,
+  640
+ ],
+ "ig-fukubukuro2": [
+  640,
+  640
+ ],
+ "ig-xmas-start": [
+  640,
+  640
+ ],
+ "n-halloween": [
+  900,
+  1148
+ ],
+ "n-hina": [
+  900,
+  1274
+ ],
+ "cafe-morning": [
+  323,
+  279
+ ],
+ "cafe-lunch-ham": [
+  264,
+  266
+ ],
+ "cafe-lunch-shrimp": [
+  266,
+  265
+ ],
+ "cafe-lunch-chicken": [
+  267,
+  267
+ ],
+ "menu-morning": [
+  1024,
+  1280
+ ],
+ "menu-lunch": [
+  1024,
+  1280
+ ],
+ "bn-reserve": [
+  1000,
+  250
+ ],
+ "bn-pamphlet": [
+  750,
+  280
+ ],
+ "bn-recruit": [
+  750,
+  280
+ ],
+ "lp-title": [
+  900,
+  268
+ ],
+ "gift-leafpie": [
+  800,
+  370
+ ],
+ "gift-florentin": [
+  800,
+  369
+ ],
+ "gift-stick": [
+  800,
+  390
+ ],
+ "gift-madre": [
+  639,
+  613
+ ],
+ "gift-madre-baum": [
+  672,
+  598
+ ],
+ "gift-madre-castella": [
+  800,
+  428
+ ],
+ "gift-shion20": [
+  638,
+  610
+ ],
+ "gift-shion12": [
+  600,
+  592
+ ]
 }

@@ -1,0 +1,125 @@
+<!--
+title: WEB予約（デコレーションケーキ）｜パティスリー ループ
+description: パティスリー ループのデコレーションケーキをWEBで予約。24時間受付、クレジットカードで事前にお支払いいただき、当日は店頭で受け取るだけです。
+current: reserve
+body_class: page-reserve
+extra_head: <script src="assets/js/reserve.js" defer></script>
+-->
+<header class="phd phd--slim phd--reserve">
+  <div class="wrap phd__in">
+    <div class="phd__text">
+      <p class="crumb"><a href="index.html">ホーム</a><span aria-hidden="true">›</span>WEB予約</p>
+      <h1 class="phd__title">デコレーションケーキのWEB予約</h1>
+      <p class="phd__lead">24時間受付。クレジットカードで先にお支払いいただき、当日は店頭で受け取るだけです。</p>
+    </div>
+    <ul class="rsv-points">
+      <li><b>受け取り</b>店頭</li>
+      <li><b>お支払い</b>クレジットカード（予約時）</li>
+      <li><b>当日・翌日</b>お電話 <a href="{{shop.tel_link}}">{{shop.tel}}</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap rsv" data-reserve>
+  <ol class="steps" aria-label="予約の手順">
+    <li data-step-ind="1" aria-current="step"><span>1</span>ケーキ</li>
+    <li data-step-ind="2"><span>2</span>サイズ</li>
+    <li data-step-ind="3"><span>3</span>受け取り日</li>
+    <li data-step-ind="4"><span>4</span>お客様情報</li>
+    <li data-step-ind="5"><span>5</span>確認</li>
+  </ol>
+
+  <div class="rsv__main">
+    <section class="rstep" data-step="1" aria-labelledby="s1">
+      <h2 class="rstep__title" id="s1">ケーキを選んでください</h2>
+      <div class="rsv-filter" role="group" aria-label="種類で絞り込む" data-rfilter></div>
+      <ul class="rcakes" data-rcakes></ul>
+      <div class="telonly telonly--light telonly--compact" role="note">
+        <p class="telonly__icon" aria-hidden="true">!</p>
+        <div class="telonly__body"><p class="telonly__title">手描きキャラクター・ドレスドール・オーダープチ立体・クラシックショコラ・スフレチーズ・ジェンダーリビールは<em>WEB予約できません</em></p>
+        <p>お電話か店頭でご注文ください。</p></div>
+        <a class="btn btn--tel telonly__btn" href="{{shop.tel_link}}">電話 {{shop.tel}}</a>
+      </div>
+    </section>
+
+    <section class="rstep" data-step="2" aria-labelledby="s2" hidden>
+      <h2 class="rstep__title" id="s2">サイズとオプション</h2>
+      <div class="rpick" data-rpick></div>
+      <fieldset class="rfield">
+        <legend>サイズ</legend>
+        <div class="rsizes" data-rsizes></div>
+        <p class="small">WEB予約にないサイズはお電話で承ります。</p>
+      </fieldset>
+      <fieldset class="rfield" data-rvariant-wrap hidden>
+        <legend>種類</legend>
+        <div class="rvariants" data-rvariants></div>
+      </fieldset>
+      <div class="rfield">
+        <label for="r-msg" class="rlabel">メッセージプレート<span class="rlabel__sub">無料・20文字まで</span></label>
+        <input id="r-msg" name="message" maxlength="20" placeholder="例）おたんじょうびおめでとう ○○ちゃん" data-rmsg>
+      </div>
+      <div class="rfield" data-rchoco-wrap>
+        <label class="rcheck"><input type="checkbox" data-rchoco> キャラチョコプレートを追加する <b>＋1,300円</b></label>
+        <p class="small">5号以上のケーキに追加できます。画像はご予約のあとメールでお送りください（1〜5枚まで同じ料金）。</p>
+      </div>
+      <div class="rfield">
+        <label for="r-qty" class="rlabel">個数</label>
+        <select id="r-qty" data-rqty><option>1</option><option>2</option><option>3</option></select>
+      </div>
+    </section>
+
+    <section class="rstep" data-step="3" aria-labelledby="s3" hidden>
+      <h2 class="rstep__title" id="s3">受け取り日と時間</h2>
+      <p class="rstep__lead" data-rlead></p>
+      <div class="rcal" data-rcal></div>
+      <div class="rfield">
+        <label for="r-time" class="rlabel">受け取り時間</label>
+        <select id="r-time" data-rtime disabled><option value="">先に日付を選んでください</option></select>
+      </div>
+    </section>
+
+    <section class="rstep" data-step="4" aria-labelledby="s4" hidden>
+      <h2 class="rstep__title" id="s4">お客様情報</h2>
+      <form class="rform" data-rform novalidate>
+        <div class="rfield"><label class="rlabel" for="r-name">お名前<span class="req">必須</span></label><input id="r-name" name="name" autocomplete="name" required></div>
+        <div class="rfield"><label class="rlabel" for="r-kana">フリガナ<span class="req">必須</span></label><input id="r-kana" name="kana" required></div>
+        <div class="rfield"><label class="rlabel" for="r-tel">電話番号<span class="req">必須</span></label><input id="r-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09012345678"></div>
+        <div class="rfield"><label class="rlabel" for="r-mail">メールアドレス<span class="req">必須</span></label><input id="r-mail" name="email" type="email" autocomplete="email" required></div>
+        <div class="rfield"><label class="rlabel" for="r-note">お店へのご要望<span class="rlabel__sub">任意</span></label><textarea id="r-note" name="note" rows="3"></textarea></div>
+        <p class="rmailnote" data-rmailnote hidden></p>
+      </form>
+    </section>
+
+    <section class="rstep" data-step="5" aria-labelledby="s5" hidden>
+      <h2 class="rstep__title" id="s5">ご予約内容の確認</h2>
+      <dl class="rconfirm" data-rconfirm></dl>
+      <ul class="checks small">
+        <li>お支払いが済むとご予約完了です。</li>
+        <li>キャンセルはお電話でご連絡ください。</li>
+        <li>商品の飾りは一例です。予告なく変わる場合があります。</li>
+      </ul>
+    </section>
+
+    <section class="rstep rdone" data-step="6" aria-labelledby="s6" hidden tabindex="-1">
+      <p class="rdone__mark" aria-hidden="true"></p>
+      <h2 class="rstep__title" id="s6">ご予約ありがとうございます</h2>
+      <p class="rdone__no">予約番号 <b data-rno></b></p>
+      <dl class="rconfirm" data-rdone></dl>
+      <p class="rdone__demo">※このページは新しいWEB予約の試作のため、実際のご予約・お支払いにはなりません。ご予約は<a href="{{shop.weborder}}" target="_blank" rel="noopener">現在のWEB予約ページ</a>かお電話でお願いします。</p>
+      <p class="sec-cta sec-cta--left"><a class="btn btn--ink" href="index.html">ホームへ</a></p>
+    </section>
+  </div>
+
+  <aside class="rsum" aria-label="ご予約の内容" data-rsum>
+    <div class="rsum__in">
+      <p class="rsum__title">ご予約の内容</p>
+      <div class="rsum__item" data-rsum-item><p class="rsum__empty">まだ選ばれていません</p></div>
+      <p class="rsum__total"><span>合計（税込）</span><b data-rsum-total>0円</b></p>
+      <p class="rsum__err" data-rerr role="alert"></p>
+      <div class="rsum__nav">
+        <button type="button" class="btn btn--ghost" data-rback hidden>戻る</button>
+        <button type="button" class="btn btn--reserve btn--lg" data-rnext disabled>次へ</button>
+      </div>
+    </div>
+  </aside>
+</div>

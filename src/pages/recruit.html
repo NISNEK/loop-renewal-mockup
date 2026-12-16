@@ -1,0 +1,23 @@
+<!--
+title: スタッフ募集｜パティスリー ループ
+description: パティスリー ループのスタッフ募集（製造スタッフ・アルバイト・パート）。
+current: recruit
+body_class: page-recruit
+-->
+<header class="phd phd--slim">
+  <div class="wrap phd__in">
+    <div class="phd__text">
+      <p class="crumb"><a href="index.html">ホーム</a><span aria-hidden="true">›</span>スタッフ募集</p>
+      <h1 class="phd__title">スタッフ募集</h1>
+      <p class="phd__lead">{{block:recruit_lead}}</p>
+    </div>
+  </div>
+</header>
+<div class="wrap jobs">
+{{block:recruit}}
+  <section class="job job--apply">
+    <h2 class="job__title">応募・お問い合わせ</h2>
+    <p>{{block:recruit_apply}}</p>
+    <p class="sec-cta sec-cta--left"><a class="btn btn--tel" href="{{shop.tel_link}}">電話 {{shop.tel}}</a><a class="btn btn--ink" href="mailto:{{shop.email}}">メール {{shop.email}}</a></p>
+  </section>
+</div>

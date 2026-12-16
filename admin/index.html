@@ -3,151 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>管理画面（モックアップ）｜パティスリー ループ</title>
+<title>管理画面｜パティスリー ループ</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="admin.css?v=2">
-<script src="admin.js?v=2" defer></script>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="admin.css?v=3">
+<script src="admin.js?v=3" defer></script>
 </head>
 <body>
-<div class="mock-banner" role="note">
-  <b>モックアップ</b>：ここでの変更はこのブラウザの中だけに保存され、公開中のサイトには反映されません。
-  <button type="button" class="link" data-reset>最初の状態に戻す</button>
-</div>
-<div class="app">
+<div class="app" data-app>
   <aside class="side">
-    <p class="brand"><span>Loop</span>管理画面</p>
-    <nav class="tabs" aria-label="管理メニュー">
-      <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
-      <button type="button" data-tab="items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>商品・メニュー</button>
-      <button type="button" data-tab="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H7l-3 3z"/></svg>お知らせ</button>
-      <button type="button" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4v18h16V4h-3V2h-2v2H9V2zm-1 8h12v10H6z"/></svg>営業日・時間</button>
-      <button type="button" data-tab="publish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5zm7-16-5 5h3v6h4V9h3z"/></svg>公開</button>
+    <p class="brand"><img src="../assets/img/logo-mark.svg" width="36" height="35" alt="">ループ 管理画面</p>
+    <nav class="nav" aria-label="管理メニュー">
+      <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
+      <button type="button" data-tab="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>予約一覧</span><b class="nav__count" data-order-count hidden></b></button>
+      <button type="button" data-tab="items"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><span>商品</span></button>
+      <button type="button" data-tab="notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>お知らせ</span></button>
+      <button type="button" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>営業日</span></button>
+      <button type="button" data-tab="season"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg><span>季節</span></button>
+      <button type="button" data-tab="publish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg><span>公開</span><b class="nav__count" data-change-count hidden></b></button>
     </nav>
-    <a class="side__site" href="../index.html">サイトを見る →</a>
+    <a class="side__site" href="../index.html" target="_blank" rel="noopener">サイトを見る ↗</a>
   </aside>
 
   <main class="main" id="main">
     <!-- ホーム -->
     <section class="view" data-view="home" aria-labelledby="h-home">
-      <h1 id="h-home">おはようございます</h1>
+      <h1 id="h-home">今日のループ</h1>
       <p class="lead" data-home-today></p>
-      <div class="quick">
-        <button type="button" class="quick__btn" data-go="items" data-go-filter="cafe"><b>売り切れを切り替える</b><span>カフェのメニュー・セット</span></button>
-        <button type="button" class="quick__btn" data-go="news"><b>お知らせを書く</b><span>新商品・季節のご案内など</span></button>
-        <button type="button" class="quick__btn" data-go="days"><b>臨時休業を登録する</b><span>カレンダーにすぐ反映</span></button>
-        <button type="button" class="quick__btn" data-go="items" data-go-filter="cakes"><b>ケーキの価格を直す</b><span>号数ごとの価格</span></button>
+      <div class="stats">
+        <div class="stat"><span>今日受け取りの予約</span><b data-stat-today>0</b></div>
+        <div class="stat"><span>これからの予約</span><b data-stat-future>0</b></div>
+        <div class="stat"><span>まだ公開していない変更</span><b data-stat-changes>0</b></div>
       </div>
-      <h2>最近の変更</h2>
-      <ul class="log" data-log></ul>
+      <h2>よく使う操作</h2>
+      <div class="quick">
+        <button type="button" class="quick__btn" data-go="items" data-go-q="soldout"><b>売り切れにする</b><span>ショーケース・焼菓子・カフェ</span></button>
+        <button type="button" class="quick__btn" data-go="notice"><b>お知らせを出す</b><span>サイトの一番上に表示</span></button>
+        <button type="button" class="quick__btn" data-go="days"><b>臨時休業を登録</b><span>カレンダーと「今日の営業」に反映</span></button>
+        <button type="button" class="quick__btn" data-go="items" data-go-kind="cakes"><b>ケーキの価格を直す</b><span>号数ごとの価格</span></button>
+      </div>
+      <h2>今日・明日の受け取り</h2>
+      <ul class="olist" data-home-orders></ul>
+    </section>
+
+    <!-- 予約一覧 -->
+    <section class="view" data-view="orders" hidden aria-labelledby="h-orders">
+      <h1 id="h-orders">予約一覧</h1>
+      <p class="lead">WEB予約で受け付けた内容です。受け取り日の近い順に並びます。</p>
+      <div class="bar">
+        <label class="field field--inline">表示<select data-order-filter><option value="future">これからの予約</option><option value="all">すべて</option><option value="done">お渡し済み</option></select></label>
+        <button type="button" class="btn btn--ghost" data-order-print>受け取り表を印刷</button>
+      </div>
+      <ul class="olist" data-orders></ul>
+      <p class="empty" data-orders-empty hidden>予約はまだありません。サイトの「WEB予約」から試しに予約すると、ここに表示されます。</p>
     </section>
 
     <!-- 商品 -->
-    <section class="view" data-view="items" aria-labelledby="h-items" hidden>
-      <div class="view__hd">
-        <h1 id="h-items">商品・メニュー</h1>
-        <button type="button" class="btn btn--primary" data-add-item>＋ 商品を追加</button>
+    <section class="view" data-view="items" hidden aria-labelledby="h-items">
+      <h1 id="h-items">商品</h1>
+      <p class="lead">名前・説明・価格を直す、売り切れにする、サイトに出す／出さないを切り替えます。変更はプレビューにすぐ反映されます。</p>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="種類" data-kinds></div>
+        <input type="search" class="search" placeholder="商品名で探す" data-item-q aria-label="商品名で探す">
+        <label class="check"><input type="checkbox" data-only-soldout> 売り切れだけ</label>
       </div>
-      <div class="seg" role="group" aria-label="種類">
-        <button type="button" data-seg="cakes" aria-pressed="true">予約ケーキ</button>
-        <button type="button" data-seg="custom" aria-pressed="false">特注</button>
-        <button type="button" data-seg="cafe" aria-pressed="false">カフェ</button>
-        <button type="button" data-seg="gifts" aria-pressed="false">ギフト</button>
-        <button type="button" data-seg="baked" aria-pressed="false">焼き菓子</button>
-        <button type="button" data-seg="seasonal" aria-pressed="false">季節</button>
-      </div>
-      <p class="hint">並び順は ↑↓ で変えられます。公開をオフにすると、サイトに表示されなくなります。</p>
       <ul class="items" data-items></ul>
     </section>
 
     <!-- お知らせ -->
-    <section class="view" data-view="news" aria-labelledby="h-news" hidden>
-      <h1 id="h-news">お知らせ</h1>
-      <form class="card form" data-news-form>
-        <h2>新しいお知らせ</h2>
-        <label class="fld"><span>タイトル</span><input name="title" required maxlength="60" placeholder="例：いちごのショートケーキが始まりました"></label>
-        <div class="row">
-          <label class="fld"><span>日付</span><input name="date" type="date" required></label>
-          <label class="fld"><span>種類</span><select name="tag"><option>お店</option><option>季節</option><option>新商品</option><option>営業日</option></select></label>
-        </div>
-        <label class="fld"><span>本文（なくてもかまいません）</span><textarea name="body" rows="4"></textarea></label>
-        <button class="btn btn--primary" type="submit">下書きに追加</button>
-      </form>
-      <ul class="news-list" data-news></ul>
+    <section class="view" data-view="notice" hidden aria-labelledby="h-notice">
+      <h1 id="h-notice">お知らせ</h1>
+      <div class="card">
+        <h2>サイトの一番上に出すお知らせ</h2>
+        <p class="hint">臨時休業や年末年始の営業など、すべてのページの一番上に1行で表示します。</p>
+        <label class="switch"><input type="checkbox" data-notice-on><span>表示する</span></label>
+        <label class="field">文章<textarea rows="3" maxlength="120" data-notice-text></textarea><small><span data-notice-len>0</span>/120文字・スマホでは1行に収まらない分は「…」になります</small></label>
+        <label class="field">押したときに開くページ<select data-notice-link>
+          <option value="info.html#calendar">営業カレンダー</option><option value="news.html">新着情報</option><option value="decoration.html">デコレーションケーキ</option><option value="reserve.html">WEB予約</option><option value="gift.html">ギフト</option><option value="menu.html#cafe">カフェ</option>
+        </select></label>
+      </div>
+      <div class="card">
+        <h2>新着情報を書く</h2>
+        <p class="hint">新着情報のページと、トップの「新着情報」の一番上に出ます。</p>
+        <form class="newsform" data-news-form>
+          <label class="field">日付<input type="date" name="date" required></label>
+          <label class="field">種類<select name="tag"><option>お知らせ</option><option>新商品</option><option>季節限定</option><option>営業日</option></select></label>
+          <label class="field field--wide">タイトル<input name="title" required maxlength="60" placeholder="例）苺のタルトが今年もはじまりました"></label>
+          <label class="field field--wide">本文<textarea name="body" rows="4"></textarea></label>
+          <p class="field--wide"><button class="btn" type="submit">追加する</button></p>
+        </form>
+        <ul class="newslist" data-news-list></ul>
+      </div>
     </section>
 
     <!-- 営業日 -->
-    <section class="view" data-view="days" aria-labelledby="h-days" hidden>
-      <h1 id="h-days">営業日・時間</h1>
-      <form class="card form" data-hours-form>
-        <h2>営業時間</h2>
-        <div class="row row--3">
-          <label class="fld"><span>開店</span><input type="time" name="open"></label>
-          <label class="fld"><span>閉店</span><input type="time" name="close"></label>
-          <label class="fld"><span>カフェの終了</span><input type="time" name="cafe_close"></label>
-        </div>
-        <fieldset class="fld"><legend>定休日（毎週）</legend><div class="wd" data-wd></div></fieldset>
-      </form>
-      <div class="card form">
-        <h2>臨時休業・特別営業</h2>
+    <section class="view" data-view="days" hidden aria-labelledby="h-days">
+      <h1 id="h-days">営業日</h1>
+      <p class="lead">日付を押すと「営業 → 時間を変える → お休み」の順に切り替わります。定休日（月曜・火曜）は最初からお休みになっています。</p>
+      <div class="legend"><span class="l l--open">営業</span><span class="l l--short">時間を変える</span><span class="l l--closed">お休み</span><span class="l l--nocafe">カフェお休み</span></div>
+      <div class="dcal" data-dcal></div>
+      <div class="card" data-day-edit hidden>
+        <h2 data-day-title></h2>
         <div class="row">
-          <label class="fld"><span>日付</span><input type="date" data-sp-date></label>
-          <label class="fld"><span>種類</span><select data-sp-kind><option value="special_closed">臨時休業</option><option value="special_open">特別営業（定休日に営業）</option></select></label>
+          <label class="field">開店<input type="time" step="1800" data-day-open></label>
+          <label class="field">閉店<input type="time" step="1800" data-day-close></label>
+          <label class="check"><input type="checkbox" data-day-nocafe> カフェはお休み</label>
         </div>
-        <button type="button" class="btn" data-sp-add>カレンダーに追加</button>
-        <ul class="sp-list" data-sp-list></ul>
       </div>
-      <div class="card"><h2>カレンダーの見え方</h2><div class="mini-cal" data-mini-cal></div></div>
+    </section>
+
+    <!-- 季節 -->
+    <section class="view" data-view="season" hidden aria-labelledby="h-season">
+      <h1 id="h-season">季節の飾り</h1>
+      <p class="lead">ふだんは日付で自動的に切り替わります。お店の飾りつけに合わせて早めたいときだけ選んでください。</p>
+      <div class="themes" data-themes></div>
     </section>
 
     <!-- 公開 -->
-    <section class="view" data-view="publish" aria-labelledby="h-pub" hidden>
-      <h1 id="h-pub">公開</h1>
-      <div class="card">
-        <h2>まだ公開していない変更</h2>
-        <ul class="log" data-changes></ul>
-        <div class="btn-row">
-          <button type="button" class="btn btn--primary" data-publish>サイトに公開する</button>
-          <button type="button" class="btn" data-export>データを書き出す（JSON）</button>
-        </div>
-        <p class="hint" data-publish-msg role="status"></p>
+    <section class="view" data-view="publish" hidden aria-labelledby="h-publish">
+      <h1 id="h-publish">公開</h1>
+      <p class="lead">まだ公開していない変更の一覧です。内容を確かめてから公開してください。</p>
+      <ul class="diff" data-diff></ul>
+      <div class="bar">
+        <button type="button" class="btn" data-publish>変更をファイルに書き出す</button>
+        <button type="button" class="btn btn--ghost" data-discard>変更をすべて取り消す</button>
       </div>
-      <div class="card">
-        <h2>本番ではこう動きます（提案）</h2>
-        <ol class="steps">
-          <li>「サイトに公開する」を押すと、変更がサーバーに保存されます。</li>
-          <li>サイトが自動で作り直され、1〜2分で公開中のページに反映されます。</li>
-          <li>前の状態に戻すこともできます（変更の履歴が残ります）。</li>
-        </ol>
-      </div>
+      <p class="hint">この管理画面は試作のため、サーバーへの公開は行いません。「書き出す」で変更内容（JSON）を保存できます。</p>
     </section>
   </main>
+
+  <aside class="pv" data-pv aria-label="プレビュー">
+    <div class="pv__bar">
+      <select data-pv-page aria-label="プレビューするページ">
+        <option value="index.html">トップ</option><option value="decoration.html">デコレーションケーキ</option><option value="menu.html">メニュー</option><option value="gift.html">ギフト</option><option value="news.html">新着情報</option><option value="info.html">店舗情報</option><option value="reserve.html">WEB予約</option>
+      </select>
+      <div class="seg seg--sm" role="group" aria-label="画面の幅">
+        <button type="button" data-pv-w="pc" aria-pressed="false">PC</button>
+        <button type="button" data-pv-w="sp" aria-pressed="true">スマホ</button>
+      </div>
+      <button type="button" class="pv__close" data-pv-close aria-label="プレビューを閉じる">×</button>
+    </div>
+    <div class="pv__stage" data-pv-stage><iframe title="サイトのプレビュー" data-pv-frame></iframe></div>
+  </aside>
+  <button type="button" class="pvbtn" data-pv-open>プレビュー</button>
 </div>
-
-<dialog class="drawer" data-drawer aria-labelledby="d-title">
-  <form method="dialog" class="drawer__inner" data-edit-form>
-    <div class="drawer__hd"><h2 id="d-title">商品を編集</h2><button type="button" class="x" data-close aria-label="閉じる">×</button></div>
-    <div class="photo">
-      <div class="photo__preview" data-photo-preview></div>
-      <label class="btn btn--sm">写真を変える<input type="file" accept="image/*" data-photo hidden></label>
-    </div>
-    <label class="fld"><span>商品名</span><input name="name" required></label>
-    <label class="fld"><span>説明</span><textarea name="desc" rows="3"></textarea></label>
-    <div data-price-fields></div>
-    <label class="switch"><input type="checkbox" name="public"><span>サイトに公開する</span></label>
-    <label class="switch" data-soldout-row><input type="checkbox" name="soldout"><span>本日分は売り切れ</span></label>
-    <div class="drawer__ft">
-      <button type="button" class="btn btn--danger" data-delete>削除</button>
-      <button type="submit" class="btn btn--primary" value="save">保存</button>
-    </div>
-  </form>
-</dialog>
-
-<dialog class="confirm" data-confirm>
-  <form method="dialog">
-    <p data-confirm-text></p>
-    <div class="btn-row"><button class="btn" value="no">やめる</button><button class="btn btn--danger" value="yes">削除する</button></div>
-  </form>
-</dialog>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>

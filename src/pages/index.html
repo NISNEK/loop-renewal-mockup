@@ -1,204 +1,205 @@
 <!--
-title: パティスリー ループ｜名古屋市緑区有松の洋菓子店・カフェ
-description: 名古屋市緑区有松の洋菓子店「パティスリー ループ」。ケーキと焼き菓子の販売、デコレーションケーキ・キャラクターケーキ・立体ケーキのご予約、店内カフェのモーニング・ランチ・ドリンク。
+title: パティスリー ループ｜名古屋市緑区有松のケーキ屋＆カフェ
+description: 名古屋市緑区有松のケーキ屋＆カフェ「パティスリー ループ」。誕生日のデコレーションケーキ、キャラクターケーキ、焼菓子ギフト、モーニング・ランチ。デコレーションケーキはWEB予約できます。
 current: index
-body_class: is-home
+body_class: page-home
 -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="hero__place"><span>名古屋市緑区有松</span><span>洋菓子店・カフェ</span></p>
-    <h1 class="hero__title" id="hero-title">パティスリー ループ</h1>
-    <ul class="hero__menu" aria-label="ご案内">
-      <li><a href="cake.html"><b>ケーキのご予約</b><span>デコレーション・キャラクター・立体ケーキ</span></a></li>
-      <li><a href="cafe.html"><b>カフェ</b><span>モーニング・ランチ・ドリンク</span></a></li>
-      <li><a href="gift.html"><b>焼き菓子・ギフト</b><span>マドレーヌ・詰め合わせ</span></a></li>
-      <li><a href="shop.html"><b>店舗情報・アクセス</b><span>営業日カレンダー・駐車場</span></a></li>
-    </ul>
-    <div class="hero__cta">
-      <a class="btn btn--berry" href="{{shop.weborder}}" target="_blank" rel="noopener">ケーキをWEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
-      <a class="btn btn--text" href="{{shop.tel_link}}">電話 {{shop.tel}}</a>
-    </div>
-  </div>
-  <figure class="hero__photo" data-parallax>
-    <x-img src="u:hero/shortcake-window" alt="窓辺の木のテーブルに置かれた、苺のショートケーキ" sizes="(min-width: 900px) 62vw, 100vw" eager>
-  </figure>
-  <p class="hero__mark" aria-hidden="true">Loop</p>
-  <div class="clock" data-clock>
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle class="clock__track" cx="60" cy="60" r="52"/>
-      <circle class="clock__arc" cx="60" cy="60" r="52" pathLength="100" data-clock-arc/>
-      <circle class="clock__now" cx="60" cy="8" r="5" data-clock-now/>
-    </svg>
-    <div class="clock__text">
-      <span class="clock__label">今日の営業</span>
-      <b data-clock-state>営業時間 {{shop.hours_text}}</b>
-      <span data-clock-sub>カフェ {{shop.cafe_text}}</span>
-    </div>
-  </div>
-</section>
-
-<section class="about" aria-labelledby="about-title">
-  <div class="about__text" data-reveal>
-    <h2 class="about__title" id="about-title">お店について</h2>
-    <p>パティスリー ループは、名古屋市緑区有松の洋菓子店です。低価格で美味しい洋菓子と珈琲で、地域の方々に寄り添える洋菓子店を目指しています。</p>
-    <p>店頭ではケーキと焼き菓子を販売し、デコレーションケーキやキャラクターケーキのご予約を承っています。店内のカフェでは、モーニング・ランチ・スイーツのセット・ドリンクを提供しています。</p>
-    <a class="link-arrow" href="shop.html">お店について・アクセス</a>
-  </div>
-  <figure class="about__ph about__ph--a" data-reveal><x-img src="u:cafe/interior-warm" alt="木のテーブルと椅子が並ぶカフェ（イメージ写真）" sizes="(min-width: 900px) 46vw, 92vw"><figcaption>写真はイメージです</figcaption></figure>
-  <figure class="about__ph about__ph--b" data-reveal><x-img src="shop:exterior" alt="パティスリー ループの外観"><figcaption>有松愛宕のお店。駐車場は{{shop.parking}}台。</figcaption></figure>
-</section>
-
-<section class="showcase" aria-labelledby="showcase-title">
-  <figure class="showcase__ph" data-reveal><x-img src="u:cake/showcase" alt="苺のケーキが並ぶショーケース" sizes="(min-width: 900px) 42vw, 100vw"></figure>
-  <div class="showcase__body">
-    <h2 id="showcase-title">店頭のケーキ</h2>
-    <p>店頭のショーケースでは、苺のショートケーキなどのケーキを販売しています。</p>
-    <ul class="showcase__items">
-      <li data-reveal><x-img src="shop:shortcake" alt="苺のショートケーキ"><span>苺のショートケーキ</span></li>
-      <li data-reveal><x-img src="shop:cardinal" alt="苺のカルディナール"><span>苺のカルディナール</span></li>
-    </ul>
-    <p class="note">並ぶケーキの種類と価格は、お店に確認中です。<span class="tbd">確認中</span></p>
-  </div>
-</section>
-
-<section class="deco" aria-labelledby="deco-title">
-  <div class="deco__head">
-    <h2 id="deco-title">デコレーションケーキ</h2>
-    <p class="deco__from" data-reveal><span>4号（12cm）</span><b>2,500</b><span>円から</span></p>
-    <p>苺、チョコレート、フルーツ、モンブラン、タルトのデコレーションケーキです。サイズは4号から7号まで（タルトは5号と7号）。WEB予約・お電話・店頭で注文できます。</p>
-    <div class="btns">
-      <a class="btn btn--berry" href="cake.html#price">価格とサイズを見る</a>
-      <a class="btn btn--line" href="cake.html#size">サイズの目安</a>
-    </div>
-  </div>
-  <ul class="plates">
-{{block:deco_plates}}
-  </ul>
-</section>
-
-<section class="custom-teaser" aria-labelledby="custom-title">
-  <div class="custom-teaser__head" data-reveal>
-    <h2 id="custom-title">キャラクターケーキ・立体ケーキ</h2>
-    <p>写真をのせるキャラクターデコレーション、手描きのキャラクター、キャラチョコプレート、新幹線や動物の立体ケーキ、ドレスドール、表彰状ケーキを承っています。WEB予約で選べないものは、お電話か店頭でご注文ください。</p>
-    <ul class="chips">
-      <li><a href="cake.html?cat=chara#gallery">キャラクターデコ</a></li>
-      <li><a href="cake.html?cat=choco#gallery">キャラチョコ</a></li>
-      <li><a href="cake.html?cat=3d#gallery">立体ケーキ・新幹線</a></li>
-      <li><a href="cake.html?cat=animal#gallery">動物シリーズ</a></li>
-      <li><a href="cake.html?cat=doll#gallery">ドレスドール</a></li>
-      <li><a href="cake.html?cat=award#gallery">表彰状ケーキ</a></li>
-    </ul>
-    <a class="link-arrow" href="cake.html#custom">特注ケーキの種類と価格</a>
-  </div>
-  <div class="custom-teaser__photos">
-    <figure class="ct-ph ct-ph--1" data-reveal><x-img src="shop:deco-usagi" alt="動物シリーズ うさぎちゃんのケーキ"><figcaption>うさぎちゃん</figcaption></figure>
-    <figure class="ct-ph ct-ph--2" data-reveal><x-img src="shop:deco-kuma" alt="動物シリーズ くまさんのケーキ"><figcaption>くまさん</figcaption></figure>
-    <figure class="ct-ph ct-ph--3" data-reveal><x-img src="shop:deco-buta" alt="動物シリーズ こぶたくんのケーキ"><figcaption>こぶたくん</figcaption></figure>
-  </div>
-</section>
-
-<section class="meal" aria-labelledby="meal-title">
-  <div class="meal__intro">
-    <h2 id="meal-title">モーニング・ランチ</h2>
-    <p>店内のカフェで、モーニングとランチを提供しています。内容・価格・提供時間はお店に確認中のため、確認できしだい掲載します。<span class="tbd">確認中</span></p>
-    <p class="note">写真はイメージです。</p>
-  </div>
-  <a class="meal__card meal__card--am" href="cafe.html#morning" data-reveal>
-    <figure><x-img src="u:morning/jam-toast" alt="ジャムをのせたトーストとマグカップの朝ごはん" sizes="(min-width: 900px) 52vw, 100vw"></figure>
-    <span class="meal__label">モーニング</span>
-  </a>
-  <a class="meal__card meal__card--pm" href="cafe.html#lunch" data-reveal>
-    <figure><x-img src="u:lunch/croissant-sandwich" alt="トマトとチーズをはさんだクロワッサンサンド" sizes="(min-width: 900px) 34vw, 100vw"></figure>
-    <span class="meal__label">ランチ</span>
-  </a>
-</section>
-
-<section class="coffee" aria-labelledby="coffee-title">
-  <figure class="coffee__ph coffee__ph--main" data-reveal><x-img src="u:coffee/pourover-kettle" alt="ドリッパーにお湯を注いで淹れる珈琲" sizes="(min-width: 900px) 36vw, 70vw"></figure>
-  <figure class="coffee__ph coffee__ph--sub" data-reveal><x-img src="u:coffee/latte-wood" alt="木のテーブルに置かれたカフェラテ" sizes="(min-width: 900px) 26vw, 50vw"></figure>
-  <div class="coffee__body">
-    <h2 id="coffee-title">カフェメニュー</h2>
-    <p>スコーンセット、ベニエ、デザートセットなどのスイーツと、コーヒー・紅茶・ハーブティーなどのドリンクがあります。</p>
-    <ul class="coffee__menu">
-{{block:drinks_short}}
-    </ul>
-    <p class="coffee__hours">カフェ <b>{{shop.cafe_text}}</b></p>
-    <a class="btn btn--cream" href="cafe.html">カフェのメニューを見る</a>
-  </div>
-</section>
-
-<section class="gift-teaser" aria-labelledby="gift-title">
-  <figure class="gift-teaser__ph" data-reveal><x-img src="u:baked/madeleine-teapot" alt="ティーポットとカップの横に並ぶマドレーヌ" sizes="(min-width: 900px) 44vw, 100vw"></figure>
-  <div class="gift-teaser__body">
-    <h2 id="gift-title">焼き菓子・ギフト</h2>
-    <p>マドレーヌ、しおん、スティックケーキなどの焼き菓子と、14個入りから35個入りまでの詰め合わせがあります。手土産やご進物にどうぞ。</p>
-    <p class="gift-teaser__q">ご予算から探す</p>
-    <ul class="budget">
-      <li><a href="gift.html?budget=2000#list"><b>〜2,000</b>円</a></li>
-      <li><a href="gift.html?budget=3000#list"><b>〜3,000</b>円</a></li>
-      <li><a href="gift.html?budget=5000#list"><b>〜5,000</b>円</a></li>
-      <li><a href="gift.html?budget=over#list"><b>5,000</b>円〜</a></li>
-    </ul>
-    <p class="note">価格は現在のサイトに2022年頃に掲載されたもので、今の価格ではない可能性があります。<span class="tbd">確認中</span></p>
-  </div>
-  <figure class="gift-teaser__item" data-reveal><x-img src="shop:gift-katarai" alt="焼き菓子14個の詰め合わせ「語らい」"><figcaption>語らい　焼き菓子14個詰め合わせ</figcaption></figure>
-</section>
-
-<section class="season-news" aria-label="季節のお菓子とお知らせ">
-  <article class="season" data-reveal aria-labelledby="season-title">
-    <h2 id="season-title">季節のお菓子</h2>
-    <div class="season__card">
-      <x-img src="shop:stollen" alt="マーブル・シュトーレン">
-      <div>
-        <p class="season__period">販売期間 11月中旬〜12月末（現在のサイトの記載）</p>
-        <h3>マーブル・シュトーレン</h3>
-        <p>今年の販売の有無と価格は、お店に確認中です。<span class="tbd">確認中</span></p>
-        <a class="link-arrow" href="gift.html#season">季節の焼き菓子</a>
+  <canvas class="hero__fx" data-fx aria-hidden="true"></canvas>
+  <div class="hero__in">
+    <div class="hero__brand">
+      <div class="wreath" data-wreath>
+        <svg class="wreath__deco" data-wreath-deco viewBox="0 0 400 400" aria-hidden="true"></svg>
+        <svg class="wreath__text" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="ringpath" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/></defs>
+          <text><textPath href="#ringpath" textLength="930">名古屋市緑区有松 ・ ケーキ屋＆カフェ ・ 誕生日ケーキ ・ キャラクターケーキ ・ </textPath></text></svg>
+        <img class="wreath__logo" src="assets/img/logo-mark.svg" width="323" height="312" alt="パティスリー ループ">
+      </div>
+      <div class="hero__text">
+        <h1 class="hero__name" id="hero-title">名古屋市緑区有松の<br>ケーキ屋＆カフェ</h1>
+        <p class="hero__sub">誕生日・キャラクターケーキ／モーニング・ランチ</p>
+        <p class="today today--hero" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
       </div>
     </div>
-  </article>
-  <section class="news" aria-labelledby="news-title">
-    <h2 id="news-title">お知らせ</h2>
-    <ul class="news__list">
-{{block:news}}
-    </ul>
-  </section>
-</section>
-
-<section class="insta" aria-labelledby="insta-title">
-  <div class="insta__head">
-    <h2 id="insta-title">Instagram {{shop.instagram_id}}</h2>
-    <p>パティスリー ループの Instagram アカウントです。</p>
-    <a class="btn btn--line" href="{{shop.instagram}}" target="_blank" rel="noopener">Instagram を見る<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
-  </div>
-  <ul class="insta__grid">
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:deco-buta" alt=""></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:cafe-mountain" alt=""></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:deco-fruit-peach" alt=""></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:stollen" alt=""></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:cafe-scone" alt=""></a></li>
-    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener" aria-label="Instagram を開く（別のサイト）"><x-img src="shop:deco-kuma" alt=""></a></li>
-  </ul>
-  <p class="note">写真はお店のこれまでの商品写真です（Instagram の投稿を自動で表示するものではありません）。</p>
-</section>
-
-<section class="visit" aria-labelledby="visit-title">
-  <div class="visit__body">
-    <h2 id="visit-title">店舗情報・アクセス</h2>
-    <p class="today today--lg" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
-    <dl class="facts">
-      <div><dt>営業時間</dt><dd>{{shop.hours_text}}（カフェ {{shop.cafe_text}}）</dd></div>
-      <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
-      <div><dt>住所</dt><dd>{{shop.postal}} {{shop.address}}</dd></div>
-      <div><dt>駐車場</dt><dd>{{shop.parking}}台</dd></div>
-      <div><dt>電話</dt><dd><a href="{{shop.tel_link}}">{{shop.tel}}</a></dd></div>
-    </dl>
-    <div class="btns">
-      <a class="btn btn--line" href="{{shop.map_link}}" target="_blank" rel="noopener">Googleマップで開く<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
-      <a class="btn btn--text" href="shop.html#calendar">営業日カレンダー<span aria-hidden="true">→</span></a>
+    <div class="hero__feature" data-show="{{season.show_str}}" data-feature>
+      <figure class="hero__photo"><x-img src="shop:x-hero" alt="クリスマスケーキとブッシュドノエル、苺タルト" sizes="(min-width: 900px) 34vw, 100vw" eager></figure>
+      <div class="hero__card">
+        <h2 class="hero__title">{{season.title}}</h2>
+        {{block:feature_status}}
+        <p class="hero__links"><a class="arrow" href="#feature">7種類のラインナップ</a><a class="arrow" href="#feature-pamphlet">パンフレット</a></p>
+      </div>
     </div>
   </div>
-  <div class="visit__map">
-    <iframe title="パティスリー ループの地図（Googleマップ）" src="{{shop.map_embed}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <div class="hero__cta">
+    <a class="btn btn--reserve btn--lg" href="reserve.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>ケーキをWEB予約</a>
+    <a class="btn btn--tel btn--lg" href="{{shop.tel_link}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話<span class="pc"> {{shop.tel}}</span><span class="sp">する</span></a>
+    <a class="btn btn--ig btn--lg" href="{{shop.instagram}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="fill"/></svg>Instagram</a>
+  </div>
+  <div class="ticker">{{block:ticker}}</div>
+</section>
+
+<section class="sec sec--feature" id="feature" data-show="{{season.show_str}}" aria-labelledby="feature-title">
+  <div class="wrap">
+    <header class="sec-hd">
+      <h2 class="sec-hd__title" id="feature-title">{{season.title}}</h2>
+      <p class="sec-hd__lead">{{season.lead}}</p>
+    </header>
+    <ul class="xms">{{block:feature_items}}</ul>
+    <div class="feature-foot" id="feature-pamphlet">
+      <div class="feature-foot__pam">{{block:feature_pamphlet}}</div>
+      <div class="feature-foot__text">
+        {{block:feature_status}}
+        {{block:blackout}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--picks" aria-labelledby="picks-title">
+  <div class="wrap">
+    <h2 class="sec-hd__title sec-hd__title--sm" id="picks-title">いまのループ</h2>
+    <ul class="picks">{{block:picks}}</ul>
+  </div>
+</section>
+
+<section class="sec sec--deco" aria-labelledby="deco-title">
+  <div class="wrap">
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <h2 class="sec-hd__title" id="deco-title">デコレーションケーキ</h2>
+        <p class="sec-hd__lead">4号（12cm・2〜3人）から10号まで。苺・チョコ・フルーツ・タルトなど13種類。</p>
+      </div>
+      <ul class="legend" aria-label="ご予約の目安">
+        <li><span class="badge badge--today">当日予約可</span>当日でもOK</li>
+        <li><span class="badge badge--day">要予約</span>前日まで</li>
+        <li><span class="badge badge--3day">3日前予約</span>3日前まで</li>
+      </ul>
+    </header>
+    <ul class="rings">{{block:deco_rings}}</ul>
+    <p class="sec-cta"><a class="btn btn--ink btn--lg" href="decoration.html">全種類の写真と価格を見る</a><a class="btn btn--reserve btn--lg" href="reserve.html">WEB予約する</a></p>
+  </div>
+</section>
+
+<section class="sec sec--custom" aria-labelledby="custom-title">
+  <div class="wrap">
+    <header class="sec-hd custom-hd">
+      <p class="custom-hd__kicker">サプライズに最適。</p>
+      <h2 class="sec-hd__title" id="custom-title">キャラデコ・キャラチョコ・<br class="sp">オーダー立体ケーキ</h2>
+      <p class="sec-hd__lead">びっくりさせて、喜ばそう！キャラクターや車、似顔絵、新幹線、ドレスドール。大好きなデザインをケーキにします。</p>
+    </header>
+    <ul class="bubbles">{{block:custom_collage}}</ul>
+    <div class="telonly" role="note" aria-labelledby="telonly-title">
+      <p class="telonly__icon" aria-hidden="true">!</p>
+      <div class="telonly__body">
+        <h3 class="telonly__title" id="telonly-title">手描きのキャラクターケーキ・ドレスドール・オーダープチ立体は<br class="pc"><em>WEB予約できません</em></h3>
+        <p><b>お電話か店頭</b>でご注文ください。</p>
+      </div>
+      <a class="btn btn--tel btn--lg telonly__btn" href="{{shop.tel_link}}">電話で相談する<br><b>{{shop.tel}}</b></a>
+    </div>
+    <p class="sec-cta"><a class="btn btn--white btn--lg" href="decoration.html#custom">キャラクター・立体ケーキの価格を見る</a></p>
+  </div>
+</section>
+
+<section class="sec sec--about" aria-labelledby="about-title">
+  <div class="wrap about">
+    <figure class="about__ph"><x-img src="shop:exterior" alt="パティスリー ループの外観。白い建物に丸いロゴ" sizes="(min-width: 900px) 40vw, 92vw"></figure>
+    <div class="about__text">
+      <h2 class="sec-hd__title" id="about-title">パティスリー ループ</h2>
+      <p>パティスリー ループ（patisserie LOOP）は、愛知県名古屋市緑区でケーキ・スイーツ等の販売（洋菓子）とカフェを営んでいます。</p>
+      <p>新鮮な季節のフルーツをふんだんに使い、女性はもちろん、男性でも美味しく召し上がっていただけるスイーツ作りを心がけています。お近くにお越しの際は是非パティスリー ループにお立ち寄りください。</p>
+      <ul class="about__links">
+        <li><a href="menu.html#gateau"><x-img src="shop:g-short" alt="" sizes="120px"><b>ガトー</b><span>ショーケースのケーキ</span></a></li>
+        <li><a href="menu.html#yakigashi"><x-img src="shop:madre-k" alt="" sizes="120px"><b>焼菓子</b><span>マドレーヌ・しおん</span></a></li>
+        <li><a href="menu.html#ice"><x-img src="shop:ig-ice" alt="" sizes="120px"><b>カスタムアイス</b><span>トッピング18種類</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--cafe" aria-labelledby="cafe-title">
+  <div class="wrap">
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <h2 class="sec-hd__title" id="cafe-title">カフェ</h2>
+        <p class="sec-hd__lead">小さなカフェもあります。ループカフェでゆっくりとした時間を楽しみませんか。</p>
+      </div>
+      <p class="cafe-status" data-cafe-status hidden></p>
+    </header>
+    <div class="meals">
+      <a class="meal" href="menu.html#morning">
+        <span class="meal__ph"><x-img src="shop:cafe-morning" alt="モーニングのフォカッチャセット" sizes="(min-width: 900px) 30vw, 92vw"></span>
+        <span class="meal__time">モーニング <b>{{shop.morning_text}}</b></span>
+        <b class="meal__name">自家製フォカッチャのモーニング</b>
+        <span class="meal__price">ドリンク付き 800円・限定20セット</span>
+      </a>
+      <a class="meal" href="menu.html#lunch">
+        <span class="meal__ph"><x-img src="shop:cafe-lunch-ham" alt="生ハムとモッツァレラのフォカッチャサンドのランチ" sizes="(min-width: 900px) 30vw, 92vw"></span>
+        <span class="meal__time">ランチ <b>{{shop.lunch_text}}</b></span>
+        <b class="meal__name">フォカッチャサンドのランチ</b>
+        <span class="meal__price">ピクルス・サラダ・アサイーボウル・ドリンク付き 1,300円〜</span>
+      </a>
+      <a class="meal" href="menu.html#cafeset">
+        <span class="meal__ph"><x-img src="shop:cafe-beignet" alt="ベニエ" sizes="(min-width: 900px) 30vw, 92vw"></span>
+        <span class="meal__time">カフェセット <b>{{shop.cafe_text}}</b></span>
+        <b class="meal__name">ベニエ・デザートセット</b>
+        <span class="meal__price">ドリンク付き 748円〜</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--gift" aria-labelledby="gift-title">
+  <div class="wrap gift-teaser">
+    <div class="gift-teaser__text">
+      <h2 class="sec-hd__title" id="gift-title">ギフト</h2>
+      <p class="sec-hd__lead">大切な方への贈り物にループのギフトをどうぞ。</p>
+      <p>Kのマドレ・Gのマドレ、しおん、スティックケーキなどの焼菓子を、1,792円から6,426円まで12種類の箱に詰め合わせています。</p>
+      <p><a class="btn btn--ink" href="gift.html">ギフトを見る</a></p>
+    </div>
+    <ul class="gift-teaser__ph">
+      <li><x-img src="shop:gift-irodori" alt="焼き菓子19個詰め合わせ「彩」" sizes="(min-width: 900px) 26vw, 46vw"></li>
+      <li><x-img src="shop:gift-shion12" alt="しおん12個入り" sizes="(min-width: 900px) 18vw, 46vw"></li>
+      <li><x-img src="shop:gift-madre" alt="マドレーヌギフト" sizes="(min-width: 900px) 18vw, 46vw"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--news" aria-labelledby="news-title">
+  <div class="wrap news-ig">
+    <div>
+      <header class="sec-hd sec-hd--row"><h2 class="sec-hd__title" id="news-title">新着情報</h2><a class="arrow" href="news.html">すべて見る</a></header>
+      <ul class="nls">{{block:news_top}}</ul>
+    </div>
+    <div class="ig">
+      <header class="sec-hd sec-hd--row"><h2 class="sec-hd__title">Instagram</h2><a class="arrow" href="{{shop.instagram}}" target="_blank" rel="noopener">{{shop.instagram_id}}</a></header>
+      <ul class="ig__grid">{{block:ig_grid}}</ul>
+      <a class="btn btn--ig btn--block" href="{{shop.instagram}}" target="_blank" rel="noopener">Instagramで最新情報を見る</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--banners" aria-label="ご案内">
+  <div class="wrap">
+    <ul class="banners">
+      <li><a href="reserve.html"><x-img src="shop:bn-reserve" alt="デコレーションケーキ WEB予約・店頭受取。24時間受付中。ネットで支払い、当日は受け取りだけ" sizes="(min-width: 900px) 33vw, 92vw"></a></li>
+      <li><a href="news.html#n20251017"><x-img src="shop:bn-pamphlet" alt="デコレーションケーキ メニューパンフレット" sizes="(min-width: 900px) 33vw, 92vw"></a></li>
+      <li><a href="recruit.html"><x-img src="shop:bn-recruit" alt="求人情報" sizes="(min-width: 900px) 33vw, 92vw"></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--visit" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <div class="visit__text">
+      <h2 class="sec-hd__title" id="visit-title">店舗情報</h2>
+      <dl class="dl">
+        <div><dt>住所</dt><dd>{{shop.postal}}<br>{{shop.address}}</dd></div>
+        <div><dt>電話</dt><dd><a href="{{shop.tel_link}}">{{shop.tel}}</a></dd></div>
+        <div><dt>営業時間</dt><dd>{{shop.hours_text}}（カフェ {{shop.cafe_close}} まで）</dd></div>
+        <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
+        <div><dt>駐車場</dt><dd>{{shop.parking}}台</dd></div>
+      </dl>
+      <p class="sec-cta sec-cta--left"><a class="btn btn--ink" href="info.html">アクセス・営業カレンダー</a><a class="btn btn--ghost" href="{{shop.map_link}}" target="_blank" rel="noopener">Googleマップで開く</a></p>
+    </div>
+    <div class="visit__map"><iframe title="パティスリー ループの地図" src="{{shop.map_embed}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
 </section>

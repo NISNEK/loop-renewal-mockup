@@ -1,0 +1,53 @@
+<!--
+title: 店舗インフォメーション（アクセス・営業日）｜パティスリー ループ
+description: パティスリー ループ（名古屋市緑区有松愛宕1201）の営業時間、定休日、営業カレンダー、駐車場、アクセス。
+current: info
+body_class: page-info
+-->
+<header class="phd phd--slim">
+  <div class="wrap phd__in">
+    <div class="phd__text">
+      <p class="crumb"><a href="index.html">ホーム</a><span aria-hidden="true">›</span>店舗インフォメーション</p>
+      <h1 class="phd__title">店舗インフォメーション</h1>
+      <p class="today today--lg" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
+    </div>
+    <figure class="phd__ph"><x-img src="shop:exterior" alt="パティスリー ループの外観" sizes="(min-width: 900px) 30vw, 92vw" eager></figure>
+  </div>
+</header>
+
+<section class="sec" id="access" aria-labelledby="access-title">
+  <div class="wrap visit">
+    <div class="visit__text">
+      <h2 class="sec-hd__title" id="access-title">パティスリー ループ</h2>
+      <dl class="dl">
+        <div><dt>住所</dt><dd>{{shop.postal}}<br>{{shop.address}}</dd></div>
+        <div><dt>電話</dt><dd><a href="{{shop.tel_link}}">{{shop.tel}}</a></dd></div>
+        <div><dt>メール</dt><dd><a href="mailto:{{shop.email}}">{{shop.email}}</a></dd></div>
+        <div><dt>営業時間</dt><dd>{{shop.hours_text}}<br>カフェ {{shop.cafe_text}}（モーニング {{shop.morning_text}}・ランチ {{shop.lunch_text}}）</dd></div>
+        <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
+        <div><dt>駐車場</dt><dd>{{shop.parking}}台</dd></div>
+        <div><dt>アクセス</dt><dd><ul class="plain">{{block:access}}</ul></dd></div>
+      </dl>
+      <p class="sec-cta sec-cta--left"><a class="btn btn--ink" href="{{shop.map_link}}" target="_blank" rel="noopener">Googleマップで開く</a><a class="btn btn--tel" href="{{shop.tel_link}}">電話する</a></p>
+    </div>
+    <div class="visit__map"><iframe title="パティスリー ループの地図" src="{{shop.map_embed}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="calendar" aria-labelledby="cal-title">
+  <div class="wrap">
+    <header class="sec-hd sec-hd--row">
+      <div>
+        <h2 class="sec-hd__title" id="cal-title">営業カレンダー</h2>
+        <p class="sec-hd__lead" data-cal-note>{{shop.cafe_closed_note}}</p>
+      </div>
+      <ul class="cal-legend" aria-label="カレンダーの見かた">
+        <li><span class="cl cl--open"></span>営業日</li>
+        <li><span class="cl cl--short"></span>営業時間が変わる日</li>
+        <li><span class="cl cl--nocafe"></span>カフェお休み</li>
+        <li><span class="cl cl--closed"></span>お休み</li>
+      </ul>
+    </header>
+    <div class="cals" data-calendar data-count="3"></div>
+  </div>
+</section>
