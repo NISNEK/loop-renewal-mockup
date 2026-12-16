@@ -1,169 +1,322 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>焼き菓子・ギフト・進物｜パティスリー ループ</title>
-<meta name="description" content="パティスリー ループの焼き菓子（マドレーヌ、パウンドケーキ、スティックケーキ、バウムクーヘンなど）と、ご進物・お返しに使える詰め合わせギフト。">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="焼き菓子・ギフト・進物｜パティスリー ループ">
-<meta property="og:description" content="パティスリー ループの焼き菓子（マドレーヌ、パウンドケーキ、スティックケーキ、バウムクーヘンなど）と、ご進物・お返しに使える詰め合わせギフト。">
+<title>焼き菓子・ギフト｜パティスリー ループ</title>
+<meta name="description" content="パティスリー ループの焼き菓子と詰め合わせギフト。マドレーヌ、しおん、スティックケーキ、フロランタンなど。ご予算や種類から探せます。">
+<meta name="theme-color" content="#F4EEE4">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbf5ec">
+<meta property="og:site_name" content="パティスリー ループ">
+<meta property="og:title" content="焼き菓子・ギフト｜パティスリー ループ">
+<meta property="og:description" content="パティスリー ループの焼き菓子と詰め合わせギフト。マドレーヌ、しおん、スティックケーキ、フロランタンなど。ご予算や種類から探せます。">
+<meta property="og:image" content="assets/img/unsplash/hero/shortcake-window-1600.webp">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<script>/* ページ遷移アニメーションの中断で未処理エラーを出さない（pagereveal より前に登録するため head 内で実行） */
+["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})});</script>
+<link rel="stylesheet" href="assets/css/site.css?v=1502cb4d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"パティスリー ループ","telephone":"052-622-7890","address":{"@type":"PostalAddress","postalCode":"458-0903","addressRegion":"愛知県","addressLocality":"名古屋市緑区","streetAddress":"有松愛宕1201"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"19:00"}]}</script>
+<script type="application/json" id="loop-data">{"shop":{"hours":{"open":"09:30","close":"19:00","cafe_close":"18:00"},"closed_weekdays":[1,2],"holidays":["2027-01-11","2027-02-23"],"special_closed":[],"special_open":[],"weborder":"https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2","tel":"052-622-7890"},"sizes":[{"go":"4","cm":12,"people":"2〜3人"},{"go":"5","cm":15,"people":"4〜6人"},{"go":"6","cm":18,"people":"8人"},{"go":"6.5","cm":19.5,"people":"10人"},{"go":"7","cm":21,"people":"12人"},{"go":"8","cm":24,"people":"16人"},{"go":"9","cm":27,"people":"20人"},{"go":"10","cm":30,"people":"24人"}],"cakes":[{"id":"ichigo","group":"deco","name":"苺デコレーション","desc":"ふわふわのスポンジに苺と生クリーム。","img":"shop:deco-ichigo","prices":{"4":2500,"5":3050,"6":3650,"6.5":4250,"7":4850},"web":true,"lead":3,"public":true},{"id":"deluxe","group":"deco","name":"デラックス苺デコレーション","desc":"苺をたっぷりのせた、白いスポンジのデコレーション。","img":"shop:deco-deluxe","prices":{"4":2800,"5":3500,"6":4200,"6.5":4900,"7":5750},"web":true,"lead":3,"public":true},{"id":"heart","group":"deco","name":"ストロベリーハート","desc":"","img":null,"prices":{"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"chocofraise","group":"deco","name":"ショコラフレーズ","desc":"チョコスポンジに生クリームと苺、削ったチョコレート。","img":"shop:deco-chocofraise","prices":{"4":2850,"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"namachoco","group":"deco","name":"生チョコデコレーション","desc":"チョコクリームと苺をはさみ、生チョコでコーティング。","img":"shop:deco-namachoco","prices":{"4":2950,"5":3600,"6":4300,"6.5":4950,"7":5950},"web":true,"lead":3,"public":true},{"id":"fruit-peach","group":"deco","name":"フルーツデコレーション（黄桃サンド）","desc":"生クリームに黄桃をサンド。","img":"shop:deco-fruit-peach","prices":{"4":2750,"5":3400,"6":4050,"6.5":4900,"7":5500},"web":true,"lead":3,"public":true},{"id":"fruit-pear","group":"deco","name":"フルーツデコレーション（洋梨サンド）","desc":"生チョコクリームに洋梨をサンド。","img":"shop:deco-fruit-pear","prices":{"4":2900,"5":3600,"6":4300,"6.5":5150,"7":6000},"web":true,"lead":3,"public":true},{"id":"marron","group":"deco","name":"ガトーマロン","desc":"自家製の栗ペーストのモンブラン。","img":"shop:deco-marron","prices":{"4":2800,"5":3300,"6":3900,"6.5":4550,"7":5200},"web":true,"lead":3,"public":true},{"id":"tart-ichigo","group":"tart","name":"苺タルト","desc":"","img":null,"prices":{"5":2650,"7":4750},"web":true,"lead":3,"public":true},{"id":"tart-fruit","group":"tart","name":"フルーツタルト","desc":"カスタードクリームと季節のフルーツ。","img":"shop:deco-fruittart","prices":{"5":2800,"7":4950},"web":true,"lead":3,"public":true},{"id":"tart-cheese","group":"tart","name":"タルトチーズ","desc":"クリームチーズのフィリングを焼き上げたタルト。","img":"shop:deco-tartcheese","prices":{"5":2250,"7":4450},"web":true,"lead":3,"public":true}],"custom":[{"id":"chara-photo","cat":"chara","name":"キャラクターデコレーション（写真タイプ）","desc":"写真をケーキにのせるタイプ。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。","prices":{"6":4700,"6.5":5250,"7":5750},"web":true,"lead":4,"img":null},{"id":"chara-hand","cat":"chara","name":"キャラクターデコレーション（手描きタイプ）","desc":"キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。","prices":{"6":4700},"web":false,"lead":5,"img":null},{"id":"chara-choco","cat":"choco","name":"キャラチョコプレート","desc":"キャラクターを描いたチョコレートのプレート。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。","prices":{"option":1300},"web":true,"lead":3,"img":null,"option":true},{"id":"shinkansen","cat":"3d","name":"新幹線シリーズ","desc":"イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。","prices":{"one":5500},"web":true,"lead":5,"img":null},{"id":"animal","cat":"animal","name":"動物シリーズ","desc":"うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。","prices":{"5":2900,"6":4200},"web":true,"lead":3,"img":"shop:deco-usagi"},{"id":"unicorn","cat":"3d","name":"ユニコーンデコレーション","desc":"","prices":{"5":4500},"web":true,"lead":5,"img":null},{"id":"dressdoll","cat":"doll","name":"ドレスドール","desc":"お人形がケーキのドレスを着た立体ケーキ。","prices":{"5":5250},"web":false,"lead":5,"img":null},{"id":"petit3d","cat":"3d","name":"オーダーなんでもプチ立体","desc":"ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。","prices":{"5":4800},"web":false,"lead":6,"img":null},{"id":"award","cat":"award","name":"表彰状ケーキ","desc":"表彰状の形のケーキ。ご注文のあと、文面と画像をメールでお送りください。","prices":{"6":4950,"8":6200},"web":true,"lead":4,"img":null}],"gifts":[{"id":"katarai","cat":"assort","name":"語らい","kana":"かたらい","content":"焼き菓子14個詰め合わせ","price":2743,"img":"shop:gift-katarai","public":true},{"id":"irodori","cat":"assort","name":"彩","kana":"いろどり","content":"焼き菓子19個詰め合わせ","price":3704,"img":"shop:gift-irodori","public":true},{"id":"washin","cat":"assort","name":"和心","kana":"","content":"焼き菓子30個詰め合わせ","price":5421,"img":"shop:gift-washin","public":true},{"id":"ajiwai","cat":"assort","name":"あじわい","kana":"","content":"焼き菓子35個詰め合わせ","price":6426,"img":"shop:gift-ajiwai","public":true},{"id":"madre-gift","cat":"box","name":"マドレーヌギフト","content":"Kのマドレ・Gのマドレ","price":1792,"img":"shop:madre-k","public":true},{"id":"leafpie","cat":"box","name":"リーフパイ","content":"11枚入り","price":1879,"img":null,"public":true},{"id":"florentin","cat":"box","name":"フロランタン","content":"10本入り","price":1944,"img":null,"public":true},{"id":"madre-castella","cat":"box","name":"マドレーヌ＆カステラ","content":"Kのマドレ・Gのマドレとカステラ","price":2149,"img":null,"public":true},{"id":"stick-box","cat":"box","name":"スティックケーキ","content":"10本入り","price":2160,"img":"shop:stick-plain","public":true},{"id":"shion12","cat":"box","name":"しおん","content":"12個入り","price":2322,"img":"shop:shion","public":true},{"id":"madre-baum","cat":"box","name":"マドレーヌ＆バウムクーヘン","content":"","price":2354,"img":null,"public":true},{"id":"shion20","cat":"box","name":"しおん","content":"20個入り","price":3736,"img":"shop:shion","public":true}]}</script>
+<script src="assets/js/site.js?v=19592369" defer></script>
 </head>
-<body>
+<body class="is-gift">
 <a class="skip" href="#main">本文へ移動</a>
-<p class="mock-bar">これは店舗確認用の提案モックアップです。<span class="tbd">仮</span> の印がある情報と「仮画像」は未確認です。</p>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-      <span class="logo__mark" aria-hidden="true">LOOP</span>
-      <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
+<header class="hd" data-header>
+  <div class="hd__inner">
+    <a class="logo" href="index.html" aria-label="パティスリー ループ トップへ">
+      <span class="logo__mark">Loop</span>
+      <span class="logo__sub">パティスリー ループ</span>
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="cake.html">ケーキのご予約</a></li>
-        <li><a href="cafe.html">カフェ</a></li>
-        <li><a href="gift.html" aria-current="page">焼き菓子・ギフト</a></li>
-        <li><a href="shop.html">店舗情報</a></li>
+        <li><a href="cake.html"><span>ケーキのご予約</span><small>Cake order</small></a></li>
+        <li><a href="cafe.html"><span>カフェ</span><small>Café</small></a></li>
+        <li><a href="gift.html" aria-current="page"><span>焼き菓子・ギフト</span><small>Gift</small></a></li>
+        <li><a href="shop.html"><span>店舗情報</span><small>Shop</small></a></li>
       </ul>
+      <div class="gnav__sp">
+        <p class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+        <a class="btn btn--berry" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約（24時間受付）<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+        <a class="btn btn--line" href="tel:0526227890">電話する 052-622-7890</a>
+      </div>
     </nav>
-    <a class="btn btn--primary btn--small btn--reserve" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="visually-hidden">（別サイトが開きます）</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span></span><b class="visually-hidden">メニューを開く</b></button>
+    <p class="today today--hd" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+    <a class="btn btn--berry btn--sm hd__cta" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" data-menu-btn><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">メニュー</span></button>
   </div>
 </header>
 <main id="main">
-<section class="page-hero">
-  <div class="wrap page-hero__inner">
+<header class="page-hd page-hd--peach">
+  <div class="page-hd__body">
+    <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>焼き菓子・ギフト</p>
+    <h1><span class="en">Baked &amp; Gift</span>焼き菓子・ギフト</h1>
+    <p>手土産に、お礼に、ご進物に。マドレーヌやしおんなどの焼き菓子と、14個入りから35個入りまでの詰め合わせがあります。</p>
+    <nav class="toc" aria-label="このページの内容">
+      <a href="#list">ギフトを探す</a><a href="#assort">詰め合わせの大きさ</a><a href="#baked">焼き菓子</a><a href="#season">季節のお菓子</a><a href="#wrap">包装・のし・配送</a>
+    </nav>
+  </div>
+  <figure class="page-hd__ph"><img src="assets/img/unsplash/gift/cookie-box-800.webp" srcset="assets/img/unsplash/gift/cookie-box-800.webp 640w, assets/img/unsplash/gift/cookie-box-1600.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="1920" alt="箱いっぱいに詰められた焼き菓子" fetchpriority="high" decoding="async"></figure>
+</header>
+
+<section class="sec gift-finder" id="list" aria-labelledby="list-title" data-gifts>
+  <div class="sec-hd">
+    <h2 id="list-title"><span class="en">Find a gift</span>ギフトを探す</h2>
+    <p>商品名と価格は現在のサイトのギフトページ（2022年頃の掲載）から転記しています。現在の内容・価格はお店に確認中です。<span class="tbd">確認中</span></p>
+  </div>
+  <div class="finder">
+    <div class="finder__row">
+      <p class="finder__label" id="f-cat">種類</p>
+      <div class="filters" data-gift-filter="cat" role="group" aria-labelledby="f-cat">
+        <button type="button" data-value="all" aria-pressed="true">すべて</button>
+        <button type="button" data-value="assort" aria-pressed="false">詰め合わせ</button>
+        <button type="button" data-value="box" aria-pressed="false">箱入りギフト</button>
+      </div>
+    </div>
+    <div class="finder__row">
+      <p class="finder__label" id="f-budget">ご予算</p>
+      <div class="filters" data-gift-filter="budget" role="group" aria-labelledby="f-budget">
+        <button type="button" data-value="all" aria-pressed="true">指定なし</button>
+        <button type="button" data-value="2000" aria-pressed="false">〜2,000円</button>
+        <button type="button" data-value="3000" aria-pressed="false">2,001〜3,000円</button>
+        <button type="button" data-value="5000" aria-pressed="false">3,001〜5,000円</button>
+        <button type="button" data-value="over" aria-pressed="false">5,001円〜</button>
+      </div>
+    </div>
+    <div class="finder__row">
+      <label class="finder__label" for="gift-q">キーワード</label>
+      <input class="finder__q" id="gift-q" name="gift-q" type="search" placeholder="例：マドレーヌ、しおん" autocomplete="off">
+    </div>
+    <p class="finder__status" data-gift-status aria-live="polite"></p>
+  </div>
+  <ul class="gifts" id="gift-list">
+<li class="gift" data-cat="assort" data-price="2743" data-name="語らい焼き菓子14個詰め合わせ">
+  <button type="button" class="gift__btn" data-gift="katarai" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/gift-katarai.webp" width="657" height="626" alt="語らい" loading="lazy" decoding="async"></span>
+    <span class="gift__name">語らい<small>（かたらい）</small></span>
+    <span class="gift__content">焼き菓子14個詰め合わせ</span>
+    <span class="gift__price">2,743円</span>
+  </button>
+</li>
+<li class="gift" data-cat="assort" data-price="3704" data-name="彩焼き菓子19個詰め合わせ">
+  <button type="button" class="gift__btn" data-gift="irodori" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/gift-irodori.webp" width="969" height="537" alt="彩" loading="lazy" decoding="async"></span>
+    <span class="gift__name">彩<small>（いろどり）</small></span>
+    <span class="gift__content">焼き菓子19個詰め合わせ</span>
+    <span class="gift__price">3,704円</span>
+  </button>
+</li>
+<li class="gift" data-cat="assort" data-price="5421" data-name="和心焼き菓子30個詰め合わせ">
+  <button type="button" class="gift__btn" data-gift="washin" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/gift-washin.webp" width="961" height="601" alt="和心" loading="lazy" decoding="async"></span>
+    <span class="gift__name">和心</span>
+    <span class="gift__content">焼き菓子30個詰め合わせ</span>
+    <span class="gift__price">5,421円</span>
+  </button>
+</li>
+<li class="gift" data-cat="assort" data-price="6426" data-name="あじわい焼き菓子35個詰め合わせ">
+  <button type="button" class="gift__btn" data-gift="ajiwai" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/gift-ajiwai.webp" width="940" height="554" alt="あじわい" loading="lazy" decoding="async"></span>
+    <span class="gift__name">あじわい</span>
+    <span class="gift__content">焼き菓子35個詰め合わせ</span>
+    <span class="gift__price">6,426円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="1792" data-name="マドレーヌギフトKのマドレ・Gのマドレ">
+  <button type="button" class="gift__btn" data-gift="madre-gift" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/madre-k.webp" width="450" height="450" alt="マドレーヌギフト" loading="lazy" decoding="async"></span>
+    <span class="gift__name">マドレーヌギフト</span>
+    <span class="gift__content">Kのマドレ・Gのマドレ</span>
+    <span class="gift__price">1,792円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="1879" data-name="リーフパイ11枚入り">
+  <button type="button" class="gift__btn" data-gift="leafpie" aria-haspopup="dialog">
+    <span class="gift__media"><span class="gift__noimg" aria-hidden="true">リ</span></span>
+    <span class="gift__name">リーフパイ</span>
+    <span class="gift__content">11枚入り</span>
+    <span class="gift__price">1,879円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="1944" data-name="フロランタン10本入り">
+  <button type="button" class="gift__btn" data-gift="florentin" aria-haspopup="dialog">
+    <span class="gift__media"><span class="gift__noimg" aria-hidden="true">フ</span></span>
+    <span class="gift__name">フロランタン</span>
+    <span class="gift__content">10本入り</span>
+    <span class="gift__price">1,944円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="2149" data-name="マドレーヌ＆カステラKのマドレ・Gのマドレとカステラ">
+  <button type="button" class="gift__btn" data-gift="madre-castella" aria-haspopup="dialog">
+    <span class="gift__media"><span class="gift__noimg" aria-hidden="true">マ</span></span>
+    <span class="gift__name">マドレーヌ＆カステラ</span>
+    <span class="gift__content">Kのマドレ・Gのマドレとカステラ</span>
+    <span class="gift__price">2,149円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="2160" data-name="スティックケーキ10本入り">
+  <button type="button" class="gift__btn" data-gift="stick-box" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/stick-plain.webp" width="450" height="450" alt="スティックケーキ" loading="lazy" decoding="async"></span>
+    <span class="gift__name">スティックケーキ</span>
+    <span class="gift__content">10本入り</span>
+    <span class="gift__price">2,160円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="2322" data-name="しおん12個入り">
+  <button type="button" class="gift__btn" data-gift="shion12" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/shion.webp" width="450" height="450" alt="しおん" loading="lazy" decoding="async"></span>
+    <span class="gift__name">しおん</span>
+    <span class="gift__content">12個入り</span>
+    <span class="gift__price">2,322円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="2354" data-name="マドレーヌ＆バウムクーヘン">
+  <button type="button" class="gift__btn" data-gift="madre-baum" aria-haspopup="dialog">
+    <span class="gift__media"><span class="gift__noimg" aria-hidden="true">マ</span></span>
+    <span class="gift__name">マドレーヌ＆バウムクーヘン</span>
+    <span class="gift__content"></span>
+    <span class="gift__price">2,354円</span>
+  </button>
+</li>
+<li class="gift" data-cat="box" data-price="3736" data-name="しおん20個入り">
+  <button type="button" class="gift__btn" data-gift="shion20" aria-haspopup="dialog">
+    <span class="gift__media"><img src="assets/img/shion.webp" width="450" height="450" alt="しおん" loading="lazy" decoding="async"></span>
+    <span class="gift__name">しおん</span>
+    <span class="gift__content">20個入り</span>
+    <span class="gift__price">3,736円</span>
+  </button>
+</li>
+  </ul>
+</section>
+
+<dialog class="dlg" data-gift-dialog aria-labelledby="dlg-title">
+  <div class="dlg__inner">
+    <div class="dlg__media" data-dlg-media></div>
+    <div class="dlg__body">
+      <p class="note">焼き菓子・ギフト</p>
+      <h2 id="dlg-title" data-dlg-title></h2>
+      <p data-dlg-content></p>
+      <p class="dlg__price" data-dlg-price></p>
+      <p class="note">価格は現在のサイト（2022年頃）の掲載内容です。最新の価格・在庫は店頭かお電話でご確認ください。</p>
+      <div class="btns"><a class="btn btn--berry" href="tel:0526227890">電話で問い合わせる</a></div>
+    </div>
+  </div>
+  <button type="button" class="dlg__close" data-dlg-close aria-label="閉じる">×</button>
+</dialog>
+
+<section class="sec sec--peach assort" id="assort" aria-labelledby="assort-title">
+  <div class="sec-hd">
+    <h2 id="assort-title"><span class="en">Assortment</span>詰め合わせの大きさ</h2>
+    <p>4種類の詰め合わせを、入っている焼き菓子の数で比べました。</p>
+  </div>
+  <ol class="assort__bars">
+    <li style="--n:14"><span class="assort__name">語らい</span><span class="assort__bar"><span>14個</span></span><span class="assort__price">2,743円</span></li>
+    <li style="--n:19"><span class="assort__name">彩</span><span class="assort__bar"><span>19個</span></span><span class="assort__price">3,704円</span></li>
+    <li style="--n:30"><span class="assort__name">和心</span><span class="assort__bar"><span>30個</span></span><span class="assort__price">5,421円</span></li>
+    <li style="--n:35"><span class="assort__name">あじわい</span><span class="assort__bar"><span>35個</span></span><span class="assort__price">6,426円</span></li>
+  </ol>
+  <p class="note">ご予算や個数に合わせた詰め合わせができるかは、お店に確認中です。<span class="tbd">確認中</span></p>
+</section>
+
+<section class="sec baked-sec" id="baked" aria-labelledby="baked-title">
+  <div class="baked-sec__intro">
+    <figure data-reveal><img src="assets/img/unsplash/baked/madeleine-basket-800.webp" srcset="assets/img/unsplash/baked/madeleine-basket-800.webp 640w, assets/img/unsplash/baked/madeleine-basket-1600.webp 1280w" sizes="(min-width: 900px) 34vw, 100vw" width="1280" height="2048" alt="かごに入ったマドレーヌ" loading="lazy" decoding="async"></figure>
     <div>
-      <nav class="crumbs" aria-label="現在地"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">焼き菓子・ギフト</li></ol></nav>
-      <h1>焼き菓子・ギフト</h1>
-      <p>マドレーヌやパウンドケーキなどの焼き菓子と、手土産・ご進物・お返しに使える詰め合わせです。</p>
-      <nav class="page-nav" aria-label="このページの内容"><a href="#gift">ギフト・詰め合わせ</a><a href="#yakigashi">焼き菓子</a><a href="#season">季節の焼き菓子</a></nav>
+      <h2 id="baked-title"><span class="en">Baked sweets</span>焼き菓子</h2>
+      <p>価格、現在の品ぞろえ、1つずつ買えるかどうかは確認中です。<span class="tbd">確認中</span></p>
     </div>
-    <div class="ph ph--photo" style="--ratio: 4 / 3"><img src="assets/img/gift-washin.webp" alt="焼き菓子の詰め合わせ「和心」" width="961" height="601" fetchpriority="high" decoding="async"></div>
+  </div>
+  <ul class="baked-list">
+<li class="baked" data-reveal><img src="assets/img/madre-k.webp" width="450" height="450" alt="Kのマドレ・Gのマドレ" loading="lazy" decoding="async"><h3>Kのマドレ・Gのマドレ</h3><p>金時芋をのせた金色のマドレーヌ（K）と、大納言小豆を練り込んだ銀色のマドレーヌ（G）。</p></li>
+<li class="baked" data-reveal><img src="assets/img/madeleine-shell.webp" width="450" height="450" alt="マドレーヌ・シェル" loading="lazy" decoding="async"><h3>マドレーヌ・シェル</h3><p>昔ながらの貝の形のマドレーヌ。発酵バターとバニラビーンズを使っています。</p></li>
+<li class="baked" data-reveal><img src="assets/img/shion.webp" width="450" height="450" alt="しおん" loading="lazy" decoding="async"><h3>しおん</h3><p>洋風の栗まんじゅうのような焼き菓子。</p></li>
+<li class="baked" data-reveal><img src="assets/img/stick-plain.webp" width="450" height="450" alt="スティックケーキ" loading="lazy" decoding="async"><h3>スティックケーキ</h3><p>プレーン（木いちご）、黒豆チーズ、抹茶（大納言小豆）、ショコラの4種類。</p></li>
+<li class="baked baked--text" data-reveal><h3>バウムクーヘン</h3><p>米粉を使って焼き上げています。</p></li>
+<li class="baked baked--text" data-reveal><h3>フルーツパウンドケーキ</h3><p>自家製の漬け込みレーズンとくるみ入り。</p></li>
+<li class="baked baked--text" data-reveal><h3>オレンジパウンドケーキ</h3><p>オレンジピールをたっぷり混ぜ込んで。</p></li>
+<li class="baked baked--text" data-reveal><h3>カット紅茶パウンドケーキ</h3><p>アールグレイの香り。</p></li>
+<li class="baked baked--text" data-reveal><h3>ケーゼクーヘン</h3><p>チーズの焼き菓子。</p></li>
+<li class="baked baked--text" data-reveal><h3>モーンクーヘン</h3><p>けしの実が入ったドイツのお菓子。</p></li>
+  </ul>
+</section>
+
+<section class="sec sec--paper season-sec" id="season" aria-labelledby="season2-title">
+  <figure class="season-sec__ph" data-reveal><img src="assets/img/unsplash/gift/winter-box-800.webp" srcset="assets/img/unsplash/gift/winter-box-800.webp 640w, assets/img/unsplash/gift/winter-box-1600.webp 1280w" sizes="(min-width: 900px) 40vw, 100vw" width="1280" height="1734" alt="もみの木の枝と焼き菓子の詰め合わせ" loading="lazy" decoding="async"></figure>
+  <div class="season-sec__body">
+    <h2 id="season2-title"><span class="en">Seasonal</span>季節のお菓子</h2>
+    <article class="season-item">
+      <img src="assets/img/stollen.webp" width="450" height="298" alt="マーブル・シュトーレン" loading="lazy" decoding="async">
+      <div>
+        <p class="season__period"><span data-season="11-15/12-31"></span>11月中旬〜12月末</p>
+        <h3>マーブル・シュトーレン</h3>
+        <p>発酵バターと自然酵母を使ったシュトーレン。くるみとヘーゼルナッツの風味が効いています。</p>
+        <p class="note">販売期間は現在のサイトの記載です。価格は確認中です。<span class="tbd">確認中</span></p>
+      </div>
+    </article>
+    <p class="note">季節の商品は、販売期間が終わると自動で表示されなくなる仕組みを提案しています。</p>
   </div>
 </section>
 
-<section class="section" id="gift" aria-labelledby="gift-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">GIFT</p>
-      <h2 id="gift-title">ギフト・詰め合わせ</h2>
-      <p>商品名と価格は現在のサイトのギフトページ（2022年頃の掲載）から転記しています。現在の内容・価格はお店に確認中です <span class="tbd">確認中</span></p>
-    </div>
-    <h3 style="font-size:var(--step-1)">焼き菓子の詰め合わせ</h3>
-    <div class="cards mt-s">
-      <article class="card" data-reveal><div class="ph ph--photo"><img src="assets/img/gift-katarai.webp" alt="焼き菓子の詰め合わせ「語らい」" width="657" height="626" loading="lazy" decoding="async"></div><h3>語らい（かたらい）</h3><p>焼き菓子14個詰め合わせ</p><p class="price">2,743円</p></article>
-      <article class="card" data-reveal style="--i:1"><div class="ph ph--photo"><img src="assets/img/gift-irodori.webp" alt="焼き菓子の詰め合わせ「彩」" width="969" height="537" loading="lazy" decoding="async"></div><h3>彩（いろどり）</h3><p>焼き菓子19個詰め合わせ</p><p class="price">3,704円</p></article>
-      <article class="card" data-reveal style="--i:2"><div class="ph ph--photo"><img src="assets/img/gift-washin.webp" alt="焼き菓子の詰め合わせ「和心」" width="961" height="601" loading="lazy" decoding="async"></div><h3>和心</h3><p>焼き菓子30個詰め合わせ</p><p class="price">5,421円</p></article>
-      <article class="card" data-reveal style="--i:3"><div class="ph ph--photo"><img src="assets/img/gift-ajiwai.webp" alt="焼き菓子の詰め合わせ「あじわい」" width="940" height="554" loading="lazy" decoding="async"></div><h3>あじわい</h3><p>焼き菓子35個詰め合わせ</p><p class="price">6,426円</p></article>
-    </div>
-
-    <h3 class="mt-l" style="font-size:var(--step-1)">箱入りのギフト</h3>
-    <ul class="menu-list mt-s">
-      <li><span class="name">マドレーヌギフト</span><span class="price">1,792円</span><span class="desc">Kのマドレ・Gのマドレ</span></li>
-      <li><span class="name">リーフパイ 11枚入り</span><span class="price">1,879円</span></li>
-      <li><span class="name">フロランタン 10本入り</span><span class="price">1,944円</span></li>
-      <li><span class="name">マドレーヌ＆カステラ</span><span class="price">2,149円</span><span class="desc">Kのマドレ・Gのマドレとカステラ</span></li>
-      <li><span class="name">スティックケーキ 10本入り</span><span class="price">2,160円</span></li>
-      <li><span class="name">しおん 12個入り</span><span class="price">2,322円</span></li>
-      <li><span class="name">マドレーヌ＆バウムクーヘン</span><span class="price">2,354円</span></li>
-      <li><span class="name">しおん 20個入り</span><span class="price">3,736円</span></li>
-    </ul>
-
-    <div class="notice mt-l">
-      <h3>ギフトのご相談</h3>
-      <p class="small">ご予算や個数に合わせた詰め合わせ、のし・包装、配送の可否は、お店に確認して掲載します <span class="tbd">確認中</span></p>
-      <div class="btn-row"><a class="btn btn--dark btn--small" href="tel:0526227890">電話で相談する 052-622-7890</a></div>
-    </div>
+<section class="sec wrap-sec" id="wrap" aria-labelledby="wrap-title">
+  <div class="sec-hd">
+    <h2 id="wrap-title"><span class="en">Wrapping &amp; Delivery</span>包装・のし・配送</h2>
+    <p>贈り物に必要な情報です。お店に確認したうえで掲載します。</p>
   </div>
-</section>
-
-<section class="section section--paper" id="yakigashi" aria-labelledby="yaki-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">BAKED SWEETS</p>
-      <h2 id="yaki-title">焼き菓子</h2>
-      <p>価格、現在の品ぞろえ、1つずつ買えるかどうかは確認中です <span class="tbd">確認中</span></p>
-    </div>
-    <div class="cards">
-      <article class="card" data-reveal><div class="ph ph--photo"><img src="assets/img/madre-k.webp" alt="Kのマドレ" width="450" height="450" loading="lazy" decoding="async"></div><h3>Kのマドレ・Gのマドレ</h3><p>金時芋をのせた金色のマドレーヌ（K）と、大納言小豆を練り込んだ銀色のマドレーヌ（G）。</p></article>
-      <article class="card" data-reveal style="--i:1"><div class="ph ph--photo"><img src="assets/img/madeleine-shell.webp" alt="マドレーヌ・シェル" width="450" height="450" loading="lazy" decoding="async"></div><h3>マドレーヌ・シェル</h3><p>昔ながらの貝の形のマドレーヌ。発酵バターとバニラビーンズを使っています。</p></article>
-      <article class="card" data-reveal style="--i:2"><div class="ph ph--photo"><img src="assets/img/shion.webp" alt="しおん" width="450" height="450" loading="lazy" decoding="async"></div><h3>しおん</h3><p>洋風の栗まんじゅうのような焼き菓子です。</p></article>
-      <article class="card" data-reveal style="--i:3"><div class="ph ph--photo"><img src="assets/img/stick-plain.webp" alt="スティックケーキ（プレーン）" width="450" height="450" loading="lazy" decoding="async"></div><h3>スティックケーキ</h3><p>プレーン（木いちご）、黒豆チーズ、抹茶（大納言小豆）、ショコラの4種類。</p></article>
-    </div>
-    <ul class="menu-list mt-l">
-      <li><span class="name">バウムクーヘン</span><span class="desc">米粉を使って焼き上げています。</span></li>
-      <li><span class="name">フルーツパウンドケーキ</span><span class="desc">自家製の漬け込みレーズンとくるみ入り。</span></li>
-      <li><span class="name">オレンジパウンドケーキ</span><span class="desc">オレンジピールをたっぷり混ぜ込んでいます。</span></li>
-      <li><span class="name">カット紅茶パウンドケーキ</span><span class="desc">アールグレイの香りのパウンドケーキ。</span></li>
-      <li><span class="name">ケーゼクーヘン</span><span class="desc">チーズの焼き菓子。</span></li>
-      <li><span class="name">モーンクーヘン</span><span class="desc">けしの実が入ったドイツのお菓子。</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="season" aria-labelledby="season-title">
-  <div class="wrap split">
-    <div class="ph ph--photo" style="--ratio: 4 / 3" data-reveal><img src="assets/img/stollen.webp" alt="マーブル・シュトーレン" width="450" height="298" loading="lazy" decoding="async"></div>
-    <div class="stack" data-reveal style="--i:1">
-      <p class="eyebrow">SEASONAL</p>
-      <h2 id="season-title" style="font-size:var(--step-3)">季節の焼き菓子</h2>
-      <h3 style="font-size:var(--step-1)">マーブル・シュトーレン</h3>
-      <p>発酵バターと自然酵母を使ったシュトーレン。くるみとヘーゼルナッツの風味が効いています。</p>
-      <p class="small muted">販売期間：11月中旬〜12月末（現在のサイトの記載）<span class="tbd">確認中</span></p>
-      <p class="tbd-note">季節の商品は、販売期間が終わったら自動で非表示になる仕組みを提案します。</p>
-    </div>
-  </div>
+  <ul class="wrap-grid">
+    <li data-reveal><span class="wrap-grid__no">01</span><h3>包装・手提げ袋</h3><p>包装紙・リボン・手提げ袋の有無と料金。</p><span class="tbd">確認中</span></li>
+    <li data-reveal><span class="wrap-grid__no">02</span><h3>のし</h3><p>のし紙の種類（御礼・内祝い・御年賀など）と名入れ。</p><span class="tbd">確認中</span></li>
+    <li data-reveal><span class="wrap-grid__no">03</span><h3>配送</h3><p>配送できる地域・送料・日数。現在のサイトの通販ページはリンク切れのため、通販の有無も確認します。</p><span class="tbd">確認中</span></li>
+  </ul>
+  <div class="btns"><a class="btn btn--berry" href="tel:0526227890">ギフトのご相談 052-622-7890</a></div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="stack">
-        <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-          <span class="logo__mark" aria-hidden="true">LOOP</span>
-          <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
-        </a>
-        <p>〒458-0903 愛知県名古屋市緑区有松愛宕1201<br>
-          TEL <a href="tel:0526227890">052-622-7890</a><br>
-          9:30〜19:00（カフェは18:00まで）<br>
-          定休日：月曜日・火曜日（祝日の場合は営業）<br>
-          駐車場：10台</p>
-      </div>
-      <div>
-        <h2>ページ</h2>
-        <ul>
-          <li><a href="cake.html">ケーキのご予約</a></li>
-          <li><a href="cake.html#gallery">特注ケーキの制作事例</a></li>
-          <li><a href="cafe.html">カフェ</a></li>
-          <li><a href="gift.html">焼き菓子・ギフト</a></li>
-          <li><a href="shop.html">店舗情報・お問い合わせ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>外部サイト</h2>
-        <ul>
-          <li><a class="ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">デコレーションケーキ WEB予約</a></li>
-          <li><a class="ext" href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram @patisserie_loop</a></li>
-        </ul>
-      </div>
+<footer class="ft">
+  <div class="ft__inner">
+    <div class="ft__brand">
+      <p class="logo logo--ft"><span class="logo__mark">Loop</span><span class="logo__sub">パティスリー ループ</span></p>
+      <p class="ft__lead">有松の洋菓子と珈琲の店。<br>ふだんのおやつから、お祝いのケーキまで。</p>
     </div>
-    <p class="copy"><small>&copy; 2010-<span data-year>2026</span> パティスリー ループ</small></p>
+    <dl class="ft__info">
+      <div><dt>営業時間</dt><dd>9:30〜19:00<br><small>カフェ 9:30〜18:00</small></dd></div>
+      <div><dt>定休日</dt><dd>月曜日・火曜日（祝日の場合は営業）</dd></div>
+      <div><dt>住所</dt><dd>〒458-0903<br>愛知県名古屋市緑区有松愛宕1201<br><small>駐車場 10台</small></dd></div>
+      <div><dt>電話</dt><dd><a href="tel:0526227890">052-622-7890</a></dd></div>
+    </dl>
+    <nav class="ft__nav" aria-label="サイト内リンク">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="cake.html">ケーキのご予約</a></li>
+        <li><a href="cake.html#gallery">特注ケーキの制作例</a></li>
+        <li><a href="cafe.html">カフェ・モーニング・ランチ</a></li>
+        <li><a href="gift.html">焼き菓子・ギフト</a></li>
+        <li><a href="shop.html">店舗情報・アクセス</a></li>
+        <li><a href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+        <li><a href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ft__bottom">
+    <p>&copy; patisserie LOOP</p>
+    <p class="ft__note">これは提案用のモックアップです。<a href="admin/index.html">スタッフ用 管理画面（モックアップ）</a></p>
+    <p class="ft__note">雰囲気写真の一部は <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a> の写真を使っています（イメージで、実際の商品ではありません。撮影者は <a href="https://github.com/NISNEK/loop-renewal-mockup/blob/main/docs/image-credits.md" rel="noopener" target="_blank">画像クレジット</a>）。商品写真はパティスリー ループの写真です。</p>
   </div>
 </footer>
-<nav class="quickbar" aria-label="すぐに使うメニュー">
-  <a href="tel:0526227890"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話する</a>
-  <a class="is-primary" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>ケーキWEB予約</a>
-  <a href="shop.html#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+
+<nav class="dock" aria-label="お問い合わせ・ご予約">
+  <a class="dock__item" href="tel:0526227890"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>電話</a>
+  <a class="dock__item dock__item--main" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg>ケーキをWEB予約</a>
+  <a class="dock__item" href="shop.html#access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>アクセス</a>
 </nav>
+
+<dialog class="lb" data-lightbox-dialog aria-label="写真の拡大表示">
+  <div class="lb__inner">
+    <figure class="lb__fig"><img alt="" data-lb-img><figcaption><b data-lb-title></b><span data-lb-note></span></figcaption></figure>
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label="前の写真">←</button>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label="次の写真">→</button>
+    <button type="button" class="lb__close" data-lb-close aria-label="閉じる">×</button>
+  </div>
+</dialog>
 </body>
 </html>

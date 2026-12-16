@@ -1,206 +1,215 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>カフェ（モーニング・ランチ・ケーキセット）｜パティスリー ループ</title>
-<meta name="description" content="パティスリー ループの店内カフェ。ショーケースのケーキを店内で。モーニング、ランチ、ベニエやスコーンのセット、紅茶やカフェラテなどのドリンク。">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="カフェ（モーニング・ランチ・ケーキセット）｜パティスリー ループ">
-<meta property="og:description" content="パティスリー ループの店内カフェ。ショーケースのケーキを店内で。モーニング、ランチ、ベニエやスコーンのセット、紅茶やカフェラテなどのドリンク。">
+<title>カフェ・モーニング・ランチ｜パティスリー ループ</title>
+<meta name="description" content="パティスリー ループの店内カフェ。ショーケースのケーキとドリンク、スコーンやベニエのセット、モーニングとランチ。カフェの営業は9:30〜18:00。">
+<meta name="theme-color" content="#F4EEE4">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbf5ec">
+<meta property="og:site_name" content="パティスリー ループ">
+<meta property="og:title" content="カフェ・モーニング・ランチ｜パティスリー ループ">
+<meta property="og:description" content="パティスリー ループの店内カフェ。ショーケースのケーキとドリンク、スコーンやベニエのセット、モーニングとランチ。カフェの営業は9:30〜18:00。">
+<meta property="og:image" content="assets/img/unsplash/hero/shortcake-window-1600.webp">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<script>/* ページ遷移アニメーションの中断で未処理エラーを出さない（pagereveal より前に登録するため head 内で実行） */
+["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})});</script>
+<link rel="stylesheet" href="assets/css/site.css?v=1502cb4d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"パティスリー ループ","telephone":"052-622-7890","address":{"@type":"PostalAddress","postalCode":"458-0903","addressRegion":"愛知県","addressLocality":"名古屋市緑区","streetAddress":"有松愛宕1201"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"19:00"}]}</script>
+<script type="application/json" id="loop-data">{"shop":{"hours":{"open":"09:30","close":"19:00","cafe_close":"18:00"},"closed_weekdays":[1,2],"holidays":["2027-01-11","2027-02-23"],"special_closed":[],"special_open":[],"weborder":"https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2","tel":"052-622-7890"},"sizes":[{"go":"4","cm":12,"people":"2〜3人"},{"go":"5","cm":15,"people":"4〜6人"},{"go":"6","cm":18,"people":"8人"},{"go":"6.5","cm":19.5,"people":"10人"},{"go":"7","cm":21,"people":"12人"},{"go":"8","cm":24,"people":"16人"},{"go":"9","cm":27,"people":"20人"},{"go":"10","cm":30,"people":"24人"}],"cakes":[{"id":"ichigo","group":"deco","name":"苺デコレーション","desc":"ふわふわのスポンジに苺と生クリーム。","img":"shop:deco-ichigo","prices":{"4":2500,"5":3050,"6":3650,"6.5":4250,"7":4850},"web":true,"lead":3,"public":true},{"id":"deluxe","group":"deco","name":"デラックス苺デコレーション","desc":"苺をたっぷりのせた、白いスポンジのデコレーション。","img":"shop:deco-deluxe","prices":{"4":2800,"5":3500,"6":4200,"6.5":4900,"7":5750},"web":true,"lead":3,"public":true},{"id":"heart","group":"deco","name":"ストロベリーハート","desc":"","img":null,"prices":{"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"chocofraise","group":"deco","name":"ショコラフレーズ","desc":"チョコスポンジに生クリームと苺、削ったチョコレート。","img":"shop:deco-chocofraise","prices":{"4":2850,"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"namachoco","group":"deco","name":"生チョコデコレーション","desc":"チョコクリームと苺をはさみ、生チョコでコーティング。","img":"shop:deco-namachoco","prices":{"4":2950,"5":3600,"6":4300,"6.5":4950,"7":5950},"web":true,"lead":3,"public":true},{"id":"fruit-peach","group":"deco","name":"フルーツデコレーション（黄桃サンド）","desc":"生クリームに黄桃をサンド。","img":"shop:deco-fruit-peach","prices":{"4":2750,"5":3400,"6":4050,"6.5":4900,"7":5500},"web":true,"lead":3,"public":true},{"id":"fruit-pear","group":"deco","name":"フルーツデコレーション（洋梨サンド）","desc":"生チョコクリームに洋梨をサンド。","img":"shop:deco-fruit-pear","prices":{"4":2900,"5":3600,"6":4300,"6.5":5150,"7":6000},"web":true,"lead":3,"public":true},{"id":"marron","group":"deco","name":"ガトーマロン","desc":"自家製の栗ペーストのモンブラン。","img":"shop:deco-marron","prices":{"4":2800,"5":3300,"6":3900,"6.5":4550,"7":5200},"web":true,"lead":3,"public":true},{"id":"tart-ichigo","group":"tart","name":"苺タルト","desc":"","img":null,"prices":{"5":2650,"7":4750},"web":true,"lead":3,"public":true},{"id":"tart-fruit","group":"tart","name":"フルーツタルト","desc":"カスタードクリームと季節のフルーツ。","img":"shop:deco-fruittart","prices":{"5":2800,"7":4950},"web":true,"lead":3,"public":true},{"id":"tart-cheese","group":"tart","name":"タルトチーズ","desc":"クリームチーズのフィリングを焼き上げたタルト。","img":"shop:deco-tartcheese","prices":{"5":2250,"7":4450},"web":true,"lead":3,"public":true}],"custom":[{"id":"chara-photo","cat":"chara","name":"キャラクターデコレーション（写真タイプ）","desc":"写真をケーキにのせるタイプ。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。","prices":{"6":4700,"6.5":5250,"7":5750},"web":true,"lead":4,"img":null},{"id":"chara-hand","cat":"chara","name":"キャラクターデコレーション（手描きタイプ）","desc":"キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。","prices":{"6":4700},"web":false,"lead":5,"img":null},{"id":"chara-choco","cat":"choco","name":"キャラチョコプレート","desc":"キャラクターを描いたチョコレートのプレート。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。","prices":{"option":1300},"web":true,"lead":3,"img":null,"option":true},{"id":"shinkansen","cat":"3d","name":"新幹線シリーズ","desc":"イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。","prices":{"one":5500},"web":true,"lead":5,"img":null},{"id":"animal","cat":"animal","name":"動物シリーズ","desc":"うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。","prices":{"5":2900,"6":4200},"web":true,"lead":3,"img":"shop:deco-usagi"},{"id":"unicorn","cat":"3d","name":"ユニコーンデコレーション","desc":"","prices":{"5":4500},"web":true,"lead":5,"img":null},{"id":"dressdoll","cat":"doll","name":"ドレスドール","desc":"お人形がケーキのドレスを着た立体ケーキ。","prices":{"5":5250},"web":false,"lead":5,"img":null},{"id":"petit3d","cat":"3d","name":"オーダーなんでもプチ立体","desc":"ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。","prices":{"5":4800},"web":false,"lead":6,"img":null},{"id":"award","cat":"award","name":"表彰状ケーキ","desc":"表彰状の形のケーキ。ご注文のあと、文面と画像をメールでお送りください。","prices":{"6":4950,"8":6200},"web":true,"lead":4,"img":null}],"gifts":[{"id":"katarai","cat":"assort","name":"語らい","kana":"かたらい","content":"焼き菓子14個詰め合わせ","price":2743,"img":"shop:gift-katarai","public":true},{"id":"irodori","cat":"assort","name":"彩","kana":"いろどり","content":"焼き菓子19個詰め合わせ","price":3704,"img":"shop:gift-irodori","public":true},{"id":"washin","cat":"assort","name":"和心","kana":"","content":"焼き菓子30個詰め合わせ","price":5421,"img":"shop:gift-washin","public":true},{"id":"ajiwai","cat":"assort","name":"あじわい","kana":"","content":"焼き菓子35個詰め合わせ","price":6426,"img":"shop:gift-ajiwai","public":true},{"id":"madre-gift","cat":"box","name":"マドレーヌギフト","content":"Kのマドレ・Gのマドレ","price":1792,"img":"shop:madre-k","public":true},{"id":"leafpie","cat":"box","name":"リーフパイ","content":"11枚入り","price":1879,"img":null,"public":true},{"id":"florentin","cat":"box","name":"フロランタン","content":"10本入り","price":1944,"img":null,"public":true},{"id":"madre-castella","cat":"box","name":"マドレーヌ＆カステラ","content":"Kのマドレ・Gのマドレとカステラ","price":2149,"img":null,"public":true},{"id":"stick-box","cat":"box","name":"スティックケーキ","content":"10本入り","price":2160,"img":"shop:stick-plain","public":true},{"id":"shion12","cat":"box","name":"しおん","content":"12個入り","price":2322,"img":"shop:shion","public":true},{"id":"madre-baum","cat":"box","name":"マドレーヌ＆バウムクーヘン","content":"","price":2354,"img":null,"public":true},{"id":"shion20","cat":"box","name":"しおん","content":"20個入り","price":3736,"img":"shop:shion","public":true}]}</script>
+<script src="assets/js/site.js?v=19592369" defer></script>
 </head>
-<body>
+<body class="is-cafe">
 <a class="skip" href="#main">本文へ移動</a>
-<p class="mock-bar">これは店舗確認用の提案モックアップです。<span class="tbd">仮</span> の印がある情報と「仮画像」は未確認です。</p>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-      <span class="logo__mark" aria-hidden="true">LOOP</span>
-      <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
+<header class="hd" data-header>
+  <div class="hd__inner">
+    <a class="logo" href="index.html" aria-label="パティスリー ループ トップへ">
+      <span class="logo__mark">Loop</span>
+      <span class="logo__sub">パティスリー ループ</span>
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="cake.html">ケーキのご予約</a></li>
-        <li><a href="cafe.html" aria-current="page">カフェ</a></li>
-        <li><a href="gift.html">焼き菓子・ギフト</a></li>
-        <li><a href="shop.html">店舗情報</a></li>
+        <li><a href="cake.html"><span>ケーキのご予約</span><small>Cake order</small></a></li>
+        <li><a href="cafe.html" aria-current="page"><span>カフェ</span><small>Café</small></a></li>
+        <li><a href="gift.html"><span>焼き菓子・ギフト</span><small>Gift</small></a></li>
+        <li><a href="shop.html"><span>店舗情報</span><small>Shop</small></a></li>
       </ul>
+      <div class="gnav__sp">
+        <p class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+        <a class="btn btn--berry" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約（24時間受付）<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+        <a class="btn btn--line" href="tel:0526227890">電話する 052-622-7890</a>
+      </div>
     </nav>
-    <a class="btn btn--primary btn--small btn--reserve" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="visually-hidden">（別サイトが開きます）</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span></span><b class="visually-hidden">メニューを開く</b></button>
+    <p class="today today--hd" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+    <a class="btn btn--berry btn--sm hd__cta" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" data-menu-btn><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">メニュー</span></button>
   </div>
 </header>
 <main id="main">
-<section class="page-hero">
-  <div class="wrap page-hero__inner">
-    <div>
-      <nav class="crumbs" aria-label="現在地"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">カフェ</li></ol></nav>
-      <h1>カフェ</h1>
-      <p>ショーケースのケーキを選んで、そのまま店内でお召し上がりいただけます。朝はモーニング、お昼はランチもご用意しています。</p>
-      <nav class="page-nav" aria-label="このページの内容">
-        <a href="#morning">モーニング</a><a href="#lunch">ランチ</a><a href="#sweets">スイーツセット</a><a href="#drink">ドリンク</a>
-      </nav>
+<header class="page-hd">
+  <div class="page-hd__body">
+    <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>カフェ</p>
+    <h1><span class="en">Café</span>カフェ</h1>
+    <p>ショーケースで選んだケーキを、そのまま店内で。朝はモーニング、お昼はランチもご用意しています。</p>
+    <p class="hours-chip"><span>カフェ</span><b>9:30〜18:00</b><span class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text></span></span></p>
+    <nav class="toc" aria-label="このページの内容">
+      <a href="#time">提供時間</a><a href="#menu">メニュー</a><a href="#coffee">珈琲</a><a href="#inside">店内</a><a href="#access">アクセス</a>
+    </nav>
+  </div>
+  <figure class="page-hd__ph"><img src="assets/img/unsplash/cafe/window-seat-800.webp" srcset="assets/img/unsplash/cafe/window-seat-800.webp 640w, assets/img/unsplash/cafe/window-seat-1600.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="1920" alt="大きな窓の前に木のカウンター席が並ぶカフェ" fetchpriority="high" decoding="async"></figure>
+</header>
+
+<section class="sec timebar-sec" id="time" aria-labelledby="time-title">
+  <h2 id="time-title" class="sec-title-sm"><span class="en">Today's menu time</span>提供時間</h2>
+  <div class="timebar" role="list">
+    <div class="timebar__scale" aria-hidden="true"><span>9:30</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+    <div class="timebar__row" role="listitem"><span class="timebar__name">モーニング</span><span class="timebar__bar timebar__bar--tbd"><span>時間は確認中</span></span></div>
+    <div class="timebar__row" role="listitem"><span class="timebar__name">ランチ</span><span class="timebar__bar timebar__bar--tbd"><span>時間は確認中</span></span></div>
+    <div class="timebar__row" role="listitem"><span class="timebar__name">ケーキ・ドリンク</span><span class="timebar__bar"><span>9:30〜18:00</span></span></div>
+  </div>
+  <p class="note">カフェは2025年2月19日から営業を再開しています。モーニングとランチの内容・価格・提供時間は、お店に確認したうえで掲載します。<span class="tbd">確認中</span></p>
+</section>
+
+<section class="sec sec--paper menu-sec" id="menu" aria-labelledby="menu-title">
+  <div class="sec-hd">
+    <h2 id="menu-title"><span class="en">Menu</span>メニュー</h2>
+    <p>価格は現在のサイトに掲載されているもの（税込）です。掲載日が分からないため、最新の価格をお店に確認しています。<span class="tbd">確認中</span></p>
+  </div>
+  <div class="filters" data-filter="dish-list line-list" role="group" aria-label="メニューの種類で絞り込む">
+    <button type="button" data-value="all" aria-pressed="true">すべて</button>
+    <button type="button" data-value="morning" aria-pressed="false">モーニング</button>
+    <button type="button" data-value="lunch" aria-pressed="false">ランチ</button>
+    <button type="button" data-value="set" aria-pressed="false">ケーキ・デザートセット</button>
+    <button type="button" data-value="coffee" aria-pressed="false">珈琲</button>
+    <button type="button" data-value="drink" aria-pressed="false">ドリンク</button>
+  </div>
+  <p class="filter-status" aria-live="polite" data-filter-status="dish-list"></p>
+  <ul class="dishes" id="dish-list">
+<li class="dish" id="morning" data-cat="morning" data-reveal>
+  <figure class="dish__media"><img src="assets/img/unsplash/morning/jam-toast-800.webp" srcset="assets/img/unsplash/morning/jam-toast-800.webp 800w, assets/img/unsplash/morning/jam-toast-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 90vw" width="1600" height="1183" alt="モーニング" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>モーニング</h3><p class="dish__price"><span class="tbd">確認中</span></p><p>内容・価格・提供時間をお店に確認中です。</p></div>
+</li>
+<li class="dish" id="lunch" data-cat="lunch" data-reveal>
+  <figure class="dish__media"><img src="assets/img/unsplash/lunch/croissant-sandwich-800.webp" srcset="assets/img/unsplash/lunch/croissant-sandwich-800.webp 800w, assets/img/unsplash/lunch/croissant-sandwich-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 90vw" width="1600" height="1067" alt="ランチ" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>ランチ</h3><p class="dish__price"><span class="tbd">確認中</span></p><p>内容・価格・提供時間をお店に確認中です。</p></div>
+</li>
+<li class="dish" id="beignet" data-cat="set" data-reveal>
+  <figure class="dish__media"><img src="assets/img/cafe-beignet.webp" width="869" height="552" alt="ベニエ" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>ベニエ</h3><p class="dish__price">792円</p><p>イーストを使ったドーナツ生地を、グレープシードオイルとウォールナッツオイルで揚げています。</p></div>
+</li>
+<li class="dish" id="dessertset" data-cat="set" data-reveal>
+  <figure class="dish__media"><img src="assets/img/cafe-dessertset.webp" width="450" height="298" alt="デザートセット" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>デザートセット</h3><p class="dish__price">1,045円</p><p>4種類のデザートを1皿に盛り合わせたセット。</p></div>
+</li>
+<li class="dish" id="mountain" data-cat="set" data-reveal>
+  <figure class="dish__media"><img src="assets/img/cafe-mountain.webp" width="450" height="298" alt="マウンテンショート" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>マウンテンショート</h3><p class="dish__price">792円</p><p>ふわふわのショートケーキに、フルーツのソースを添えて。スプーンもお菓子でできています。</p></div>
+</li>
+<li class="dish" id="scone" data-cat="set" data-reveal>
+  <figure class="dish__media"><img src="assets/img/cafe-scone.webp" width="450" height="298" alt="スコーンセット" loading="lazy" decoding="async"></figure>
+  <div class="dish__body"><h3>スコーンセット</h3><p class="dish__price">748円</p><p>温かいスコーンに、ホイップクリームと自家製ジャムを添えて。</p></div>
+</li>
+  </ul>
+  <ul class="lines" id="line-list">
+<li class="line" data-cat="coffee"><span class="line__name">ホットコーヒー</span><span class="line__dots" aria-hidden="true"></span><span class="line__price"><span class="tbd">確認中</span></span><span class="line__desc">現在のサイトに掲載がないため、内容と価格を確認中です。</span></li>
+<li class="line" data-cat="coffee"><span class="line__name">アイスコーヒー</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">385円</span></li>
+<li class="line" data-cat="coffee"><span class="line__name">カフェラテ／アイスカフェラテ</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">418円</span><span class="line__desc">エスプレッソとミルクに、ミルクフォームをのせて。</span></li>
+<li class="line" data-cat="drink"><span class="line__name">紅茶（ダージリン・アールグレイ・キャンディー）</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">385円</span><span class="line__desc">キャンディーはミルクティー向きのセイロン茶。</span></li>
+<li class="line" data-cat="drink"><span class="line__name">フルーツハーブティー</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">473円</span><span class="line__desc">ローズヒップとハイビスカスのお茶に、フルーツをたっぷり。</span></li>
+<li class="line" data-cat="drink"><span class="line__name">アップルジュース</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">319円</span></li>
+<li class="line" data-cat="drink"><span class="line__name">オレンジジュース</span><span class="line__dots" aria-hidden="true"></span><span class="line__price">319円</span></li>
+  </ul>
+  <p class="soldout-legend"><span class="soldout">本日分は終了しました</span>売り切れたメニューにはこの表示が付きます。スタッフが管理画面から切り替えます。</p>
+</section>
+
+<section class="sec sec--roast coffee-ed" id="coffee" aria-labelledby="coffee2-title">
+  <div class="coffee-ed__grid">
+    <figure class="coffee-ed__ph1" data-reveal><img src="assets/img/unsplash/coffee/pour-cup-800.webp" srcset="assets/img/unsplash/coffee/pour-cup-800.webp 640w, assets/img/unsplash/coffee/pour-cup-1600.webp 1280w" sizes="(min-width: 900px) 40vw, 90vw" width="1280" height="1920" alt="マグカップに珈琲を注ぐ手元" loading="lazy" decoding="async"></figure>
+    <div class="coffee-ed__body">
+      <h2 id="coffee2-title"><span class="en">Coffee</span><span class="phrase">甘いものには、</span><span class="phrase">珈琲を一杯。</span></h2>
+      <p>アイスコーヒー、カフェラテ、紅茶にフルーツハーブティー。ケーキに合わせて選べます。ホットコーヒーの内容と価格は確認中です。<span class="tbd">確認中</span></p>
+      <a class="link-arrow link-arrow--light" href="cafe.html?cat=coffee#menu">珈琲のメニュー</a>
     </div>
-    <div class="ph ph--photo" style="--ratio: 4 / 3"><img src="assets/img/cafe-dessertset.webp" alt="デザートセット" width="450" height="298" fetchpriority="high" decoding="async"></div>
+    <figure class="coffee-ed__ph2" data-reveal><img src="assets/img/unsplash/coffee/pourover-kettle-800.webp" srcset="assets/img/unsplash/coffee/pourover-kettle-800.webp 640w, assets/img/unsplash/coffee/pourover-kettle-1600.webp 1280w" sizes="(min-width: 900px) 26vw, 60vw" width="1280" height="1920" alt="ケトルからドリッパーへお湯を注ぐ様子" loading="lazy" decoding="async"></figure>
   </div>
 </section>
 
-<section class="section section--paper" aria-labelledby="time-title">
-  <div class="wrap">
-    <h2 id="time-title" class="visually-hidden">提供時間</h2>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="時間帯ごとのメニュー">
-      <table class="menu-table">
-        <thead><tr><th scope="col">時間帯</th><th scope="col">メニュー</th><th scope="col">提供時間</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">朝</th><td>モーニング</td><td>確認中 <span class="tbd">仮</span></td></tr>
-          <tr><th scope="row">昼</th><td>ランチ</td><td>確認中 <span class="tbd">仮</span></td></tr>
-          <tr><th scope="row">終日</th><td>ケーキ・スイーツセット・ドリンク</td><td>9:30〜18:00</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt-s">カフェは2025年2月19日から営業を再開しています。</p>
+<section class="sec inside" id="inside" aria-labelledby="inside-title">
+  <figure class="inside__ph" data-reveal><img src="assets/img/unsplash/cafe/interior-warm-800.webp" srcset="assets/img/unsplash/cafe/interior-warm-800.webp 800w, assets/img/unsplash/cafe/interior-warm-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw" width="1600" height="1199" alt="木のテーブルとあたたかい照明のカフェの店内" loading="lazy" decoding="async"></figure>
+  <div class="inside__body">
+    <h2 id="inside-title"><span class="en">Inside</span>カフェのご利用について</h2>
+    <dl class="facts">
+      <div><dt>営業時間</dt><dd>9:30〜18:00</dd></div>
+      <div><dt>定休日</dt><dd>月曜日・火曜日（祝日の場合は営業）</dd></div>
+      <div><dt>席数</dt><dd><span class="tbd">確認中</span></dd></div>
+      <div><dt>席の予約</dt><dd><span class="tbd">確認中</span></dd></div>
+      <div><dt>お子さま連れ</dt><dd><span class="tbd">確認中</span></dd></div>
+      <div><dt>駐車場</dt><dd>10台</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section" id="morning" aria-labelledby="morning-title">
-  <div class="wrap split">
-    <div class="ph ph--butter" style="--ratio: 4 / 3" data-reveal><p class="ph__label">モーニングの写真</p></div>
-    <div class="stack" data-reveal style="--i:1">
-      <p class="eyebrow">MORNING</p>
-      <h2 id="morning-title" style="font-size:var(--step-3)">モーニング</h2>
-      <div class="notice">
-        <h3>掲載準備中 <span class="tbd">仮</span></h3>
-        <p class="small">現在のサイトにモーニングの情報がないため、内容をお店に確認しています。メニュー名・内容・価格・提供時間・写真をここに載せます。</p>
-      </div>
+<section class="sec sec--paper access-mini" id="access" aria-labelledby="access-title">
+  <div class="access-mini__body">
+    <h2 id="access-title"><span class="en">Access</span>アクセス</h2>
+    <p>〒458-0903 愛知県名古屋市緑区有松愛宕1201</p>
+    <ul class="dots"><li>国道1号線の有松から南へ約700m</li>
+<li>国道23号線の有松ICから北へ約1km</li></ul>
+    <div class="btns">
+      <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=パティスリー+ループ+名古屋市緑区有松愛宕1201" target="_blank" rel="noopener">Googleマップで開く<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+      <a class="btn btn--text" href="shop.html">店舗情報<span aria-hidden="true">→</span></a>
     </div>
-  </div>
-</section>
-
-<section class="section section--paper" id="lunch" aria-labelledby="lunch-title">
-  <div class="wrap split split--rev">
-    <div class="ph ph--matcha" style="--ratio: 4 / 3" data-reveal><p class="ph__label">ランチの写真</p></div>
-    <div class="stack" data-reveal style="--i:1">
-      <p class="eyebrow">LUNCH</p>
-      <h2 id="lunch-title" style="font-size:var(--step-3)">ランチ</h2>
-      <div class="notice">
-        <h3>掲載準備中 <span class="tbd">仮</span></h3>
-        <p class="small">ランチも同じく内容を確認中です。日替わりの場合は「今日のランチ」をお店から更新できる形にします。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="sweets" aria-labelledby="sweets-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">SWEETS SET</p>
-      <h2 id="sweets-title">スイーツセット（ドリンク付）</h2>
-      <p>価格は現在のサイトに掲載されているもの（税込）です。掲載日が分からないため、最新の価格をお店に確認しています <span class="tbd">確認中</span></p>
-    </div>
-    <div class="cards">
-      <article class="card" data-reveal>
-        <div class="ph ph--photo"><img src="assets/img/cafe-beignet.webp" alt="ベニエ" width="869" height="552" loading="lazy" decoding="async"></div>
-        <h3>ベニエ</h3>
-        <p>イーストを使ったドーナツ生地を、グレープシードオイルとウォールナッツオイルで揚げています。</p>
-        <p class="price">792円</p>
-      </article>
-      <article class="card" data-reveal style="--i:1">
-        <div class="ph ph--photo"><img src="assets/img/cafe-dessertset.webp" alt="デザートセット" width="450" height="298" loading="lazy" decoding="async"></div>
-        <h3>デザートセット</h3>
-        <p>4種類のデザートを1皿に盛り合わせたセットです。</p>
-        <p class="price">1,045円</p>
-      </article>
-      <article class="card" data-reveal style="--i:2">
-        <div class="ph ph--photo"><img src="assets/img/cafe-mountain.webp" alt="マウンテンショート" width="450" height="298" loading="lazy" decoding="async"></div>
-        <h3>マウンテンショート</h3>
-        <p>ふわふわのショートケーキに、フルーツのソースを添えて。スプーンもお菓子でできています。</p>
-        <p class="price">792円</p>
-      </article>
-      <article class="card" data-reveal style="--i:3">
-        <div class="ph ph--photo"><img src="assets/img/cafe-scone.webp" alt="スコーンセット" width="450" height="298" loading="lazy" decoding="async"></div>
-        <h3>スコーンセット</h3>
-        <p>温かいスコーンに、ホイップクリームと自家製ジャムを添えています。軽食にも。</p>
-        <p class="price">748円</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section--paper" id="drink" aria-labelledby="drink-title">
-  <div class="wrap--narrow">
-    <div class="section-head">
-      <p class="eyebrow">DRINK</p>
-      <h2 id="drink-title">ドリンク</h2>
-      <p>価格は現在のサイトの掲載内容（税込）です <span class="tbd">確認中</span></p>
-    </div>
-    <ul class="menu-list">
-      <li><span class="name">ホットコーヒー</span><span class="price"><span class="tbd">確認中</span></span><span class="desc">現在のサイトに掲載がないため、内容と価格を確認しています。</span></li>
-      <li><span class="name">アイスコーヒー</span><span class="price">385円</span></li>
-      <li><span class="name">カフェラテ／アイスカフェラテ</span><span class="price">418円</span><span class="desc">エスプレッソとミルクに、ミルクフォームをのせています。</span></li>
-      <li><span class="name">紅茶</span><span class="price">各385円</span><span class="desc">ダージリン、アールグレイ、キャンディー（ミルクティー向きのセイロン茶）</span></li>
-      <li><span class="name">フルーツハーブティー</span><span class="price">473円</span><span class="desc">ローズヒップとハイビスカスのお茶に、フルーツをたっぷり入れています。</span></li>
-      <li><span class="name">アップルジュース</span><span class="price">319円</span></li>
-      <li><span class="name">オレンジジュース</span><span class="price">319円</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="cafe-info-title">
-  <div class="wrap--narrow stack center">
-    <h2 id="cafe-info-title" style="font-size:var(--step-2)">カフェのご利用について</h2>
-    <p class="muted">席数・予約の可否・お子さま連れのご利用などは、お店に確認して掲載します <span class="tbd">確認中</span></p>
-    <div class="btn-row" style="justify-content:center"><a class="btn btn--dark" href="shop.html#access">アクセス・駐車場</a></div>
   </div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="stack">
-        <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-          <span class="logo__mark" aria-hidden="true">LOOP</span>
-          <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
-        </a>
-        <p>〒458-0903 愛知県名古屋市緑区有松愛宕1201<br>
-          TEL <a href="tel:0526227890">052-622-7890</a><br>
-          9:30〜19:00（カフェは18:00まで）<br>
-          定休日：月曜日・火曜日（祝日の場合は営業）<br>
-          駐車場：10台</p>
-      </div>
-      <div>
-        <h2>ページ</h2>
-        <ul>
-          <li><a href="cake.html">ケーキのご予約</a></li>
-          <li><a href="cake.html#gallery">特注ケーキの制作事例</a></li>
-          <li><a href="cafe.html">カフェ</a></li>
-          <li><a href="gift.html">焼き菓子・ギフト</a></li>
-          <li><a href="shop.html">店舗情報・お問い合わせ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>外部サイト</h2>
-        <ul>
-          <li><a class="ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">デコレーションケーキ WEB予約</a></li>
-          <li><a class="ext" href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram @patisserie_loop</a></li>
-        </ul>
-      </div>
+<footer class="ft">
+  <div class="ft__inner">
+    <div class="ft__brand">
+      <p class="logo logo--ft"><span class="logo__mark">Loop</span><span class="logo__sub">パティスリー ループ</span></p>
+      <p class="ft__lead">有松の洋菓子と珈琲の店。<br>ふだんのおやつから、お祝いのケーキまで。</p>
     </div>
-    <p class="copy"><small>&copy; 2010-<span data-year>2026</span> パティスリー ループ</small></p>
+    <dl class="ft__info">
+      <div><dt>営業時間</dt><dd>9:30〜19:00<br><small>カフェ 9:30〜18:00</small></dd></div>
+      <div><dt>定休日</dt><dd>月曜日・火曜日（祝日の場合は営業）</dd></div>
+      <div><dt>住所</dt><dd>〒458-0903<br>愛知県名古屋市緑区有松愛宕1201<br><small>駐車場 10台</small></dd></div>
+      <div><dt>電話</dt><dd><a href="tel:0526227890">052-622-7890</a></dd></div>
+    </dl>
+    <nav class="ft__nav" aria-label="サイト内リンク">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="cake.html">ケーキのご予約</a></li>
+        <li><a href="cake.html#gallery">特注ケーキの制作例</a></li>
+        <li><a href="cafe.html">カフェ・モーニング・ランチ</a></li>
+        <li><a href="gift.html">焼き菓子・ギフト</a></li>
+        <li><a href="shop.html">店舗情報・アクセス</a></li>
+        <li><a href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+        <li><a href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ft__bottom">
+    <p>&copy; patisserie LOOP</p>
+    <p class="ft__note">これは提案用のモックアップです。<a href="admin/index.html">スタッフ用 管理画面（モックアップ）</a></p>
+    <p class="ft__note">雰囲気写真の一部は <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a> の写真を使っています（イメージで、実際の商品ではありません。撮影者は <a href="https://github.com/NISNEK/loop-renewal-mockup/blob/main/docs/image-credits.md" rel="noopener" target="_blank">画像クレジット</a>）。商品写真はパティスリー ループの写真です。</p>
   </div>
 </footer>
-<nav class="quickbar" aria-label="すぐに使うメニュー">
-  <a href="tel:0526227890"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話する</a>
-  <a class="is-primary" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>ケーキWEB予約</a>
-  <a href="shop.html#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+
+<nav class="dock" aria-label="お問い合わせ・ご予約">
+  <a class="dock__item" href="tel:0526227890"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>電話</a>
+  <a class="dock__item dock__item--main" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg>ケーキをWEB予約</a>
+  <a class="dock__item" href="shop.html#access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>アクセス</a>
 </nav>
+
+<dialog class="lb" data-lightbox-dialog aria-label="写真の拡大表示">
+  <div class="lb__inner">
+    <figure class="lb__fig"><img alt="" data-lb-img><figcaption><b data-lb-title></b><span data-lb-note></span></figcaption></figure>
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label="前の写真">←</button>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label="次の写真">→</button>
+    <button type="button" class="lb__close" data-lb-close aria-label="閉じる">×</button>
+  </div>
+</dialog>
 </body>
 </html>

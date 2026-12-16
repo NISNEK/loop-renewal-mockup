@@ -1,43 +1,49 @@
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="stack">
-        <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-          <span class="logo__mark" aria-hidden="true">LOOP</span>
-          <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
-        </a>
-        <p>〒458-0903 愛知県名古屋市緑区有松愛宕1201<br>
-          TEL <a href="tel:0526227890">052-622-7890</a><br>
-          9:30〜19:00（カフェは18:00まで）<br>
-          定休日：月曜日・火曜日（祝日の場合は営業）<br>
-          駐車場：10台</p>
-      </div>
-      <div>
-        <h2>ページ</h2>
-        <ul>
-          <li><a href="cake.html">ケーキのご予約</a></li>
-          <li><a href="cake.html#gallery">特注ケーキの制作事例</a></li>
-          <li><a href="cafe.html">カフェ</a></li>
-          <li><a href="gift.html">焼き菓子・ギフト</a></li>
-          <li><a href="shop.html">店舗情報・お問い合わせ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>外部サイト</h2>
-        <ul>
-          <li><a class="ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">デコレーションケーキ WEB予約</a></li>
-          <li><a class="ext" href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram @patisserie_loop</a></li>
-        </ul>
-      </div>
+<footer class="ft">
+  <div class="ft__inner">
+    <div class="ft__brand">
+      <p class="logo logo--ft"><span class="logo__mark">Loop</span><span class="logo__sub">パティスリー ループ</span></p>
+      <p class="ft__lead">有松の洋菓子と珈琲の店。<br>ふだんのおやつから、お祝いのケーキまで。</p>
     </div>
-    <p class="copy"><small>&copy; 2010-<span data-year>2026</span> パティスリー ループ</small></p>
+    <dl class="ft__info">
+      <div><dt>営業時間</dt><dd>{{shop.hours_text}}<br><small>カフェ {{shop.cafe_text}}</small></dd></div>
+      <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
+      <div><dt>住所</dt><dd>{{shop.postal}}<br>{{shop.address}}<br><small>駐車場 {{shop.parking}}台</small></dd></div>
+      <div><dt>電話</dt><dd><a href="{{shop.tel_link}}">{{shop.tel}}</a></dd></div>
+    </dl>
+    <nav class="ft__nav" aria-label="サイト内リンク">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="cake.html">ケーキのご予約</a></li>
+        <li><a href="cake.html#gallery">特注ケーキの制作例</a></li>
+        <li><a href="cafe.html">カフェ・モーニング・ランチ</a></li>
+        <li><a href="gift.html">焼き菓子・ギフト</a></li>
+        <li><a href="shop.html">店舗情報・アクセス</a></li>
+        <li><a href="{{shop.weborder}}" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+        <li><a href="{{shop.instagram}}" target="_blank" rel="noopener">Instagram<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ft__bottom">
+    <p>&copy; {{shop.name_en}}</p>
+    <p class="ft__note">これは提案用のモックアップです。<a href="admin/index.html">スタッフ用 管理画面（モックアップ）</a></p>
+    <p class="ft__note">雰囲気写真の一部は <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a> の写真を使っています（イメージで、実際の商品ではありません。撮影者は <a href="https://github.com/NISNEK/loop-renewal-mockup/blob/main/docs/image-credits.md" rel="noopener" target="_blank">画像クレジット</a>）。商品写真はパティスリー ループの写真です。</p>
   </div>
 </footer>
-<nav class="quickbar" aria-label="すぐに使うメニュー">
-  <a href="tel:0526227890"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話する</a>
-  <a class="is-primary" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>ケーキWEB予約</a>
-  <a href="shop.html#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+
+<nav class="dock" aria-label="お問い合わせ・ご予約">
+  <a class="dock__item" href="{{shop.tel_link}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>電話</a>
+  <a class="dock__item dock__item--main" href="{{shop.weborder}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg>ケーキをWEB予約</a>
+  <a class="dock__item" href="shop.html#access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>アクセス</a>
 </nav>
+
+<dialog class="lb" data-lightbox-dialog aria-label="写真の拡大表示">
+  <div class="lb__inner">
+    <figure class="lb__fig"><img alt="" data-lb-img><figcaption><b data-lb-title></b><span data-lb-note></span></figcaption></figure>
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label="前の写真">←</button>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label="次の写真">→</button>
+    <button type="button" class="lb__close" data-lb-close aria-label="閉じる">×</button>
+  </div>
+</dialog>
 </body>
 </html>

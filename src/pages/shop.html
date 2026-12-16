@@ -1,90 +1,76 @@
 <!--
-title: 店舗情報・アクセス・お問い合わせ｜パティスリー ループ
-description: パティスリー ループの所在地（名古屋市緑区有松愛宕）、営業時間、定休日、駐車場、電話番号、WEB予約、Instagram、お問い合わせ方法。
+title: 店舗情報・アクセス・営業日カレンダー｜パティスリー ループ
+description: パティスリー ループ（名古屋市緑区有松愛宕）の営業時間、定休日、営業日カレンダー、駐車場、アクセス、お問い合わせ。
 current: shop
+body_class: is-shop
 -->
-<section class="page-hero">
-  <div class="wrap page-hero__inner">
+<header class="page-hd">
+  <div class="page-hd__body">
+    <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>店舗情報</p>
+    <h1><span class="en">Shop</span>店舗情報</h1>
+    <p>名古屋市緑区有松の洋菓子店です。ケーキと焼き菓子のお持ち帰り、店内のカフェ、ケーキのご予約を承っています。</p>
+    <p class="today today--lg" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
+    <nav class="toc" aria-label="このページの内容">
+      <a href="#info">営業時間</a><a href="#calendar">営業日カレンダー</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a>
+    </nav>
+  </div>
+  <figure class="page-hd__ph"><x-img src="u:craft/piping" alt="クリームを絞ってお菓子を仕上げる手元" sizes="(min-width: 900px) 50vw, 100vw" eager></figure>
+</header>
+
+<section class="sec shop-about" aria-labelledby="concept-title">
+  <h2 id="concept-title" class="shop-about__title"><span class="phrase">手に取りやすい値段の、</span><span class="phrase">おいしい洋菓子と珈琲で、</span><span class="phrase">地域の方々に寄り添う。</span></h2>
+  <p class="shop-about__text">ショーケースのケーキと焼き菓子、店内のカフェ、お誕生日やお祝いのケーキ。ふだんのおやつから特別な日まで、いろいろな場面で使っていただける洋菓子店でありたいと考えています。</p>
+</section>
+
+<section class="sec sec--paper" id="info" aria-labelledby="info-title">
+  <div class="info-grid">
     <div>
-      <nav class="crumbs" aria-label="現在地"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">店舗情報</li></ol></nav>
-      <h1>店舗情報</h1>
-      <p>名古屋市緑区有松の洋菓子店です。駐車場は10台分あります。</p>
-      <nav class="page-nav" aria-label="このページの内容"><a href="#about">お店について</a><a href="#access">アクセス</a><a href="#contact">お問い合わせ</a></nav>
-    </div>
-    <div class="ph ph--photo" style="--ratio: 4 / 3"><img src="assets/img/exterior.webp" alt="パティスリー ループの外観" width="800" height="600" fetchpriority="high" decoding="async"></div>
-  </div>
-</section>
-
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap split">
-    <div class="stack" data-reveal>
-      <p class="eyebrow">ABOUT</p>
-      <h2 id="about-title" style="font-size:var(--step-3)">お店について</h2>
-      <p>おいしい洋菓子と珈琲を、手に取りやすい値段で。地域の方が気軽に立ち寄れる洋菓子店でありたいと考えています。</p>
-      <p>季節のフルーツを使ったケーキ、焼き菓子、お誕生日のデコレーションケーキやキャラクターケーキ、店内のカフェまで、ふだんのおやつから特別な日まで使っていただけるお店です。</p>
-      <p class="tbd-note">この文章は、お店からいただいたコンセプトと現在のサイトの記載をもとに作成しました。お店の方の言葉で書き直していただくことを想定しています <span class="tbd">確認中</span></p>
-    </div>
-    <div class="ph" style="--ratio: 4 / 3; --i:1" data-reveal><p class="ph__label">店内・スタッフの写真</p></div>
-  </div>
-</section>
-
-<section class="section section--paper" id="access" aria-labelledby="access-title">
-  <div class="wrap info">
-    <div class="stack">
-      <p class="eyebrow">ACCESS</p>
-      <h2 id="access-title" style="font-size:var(--step-3)">アクセス・営業時間</h2>
-      <dl>
-        <dt>店名</dt><dd>パティスリー ループ（patisserie LOOP）</dd>
-        <dt>住所</dt><dd>〒458-0903<br>愛知県名古屋市緑区有松愛宕1201</dd>
-        <dt>電話</dt><dd><a href="tel:0526227890">052-622-7890</a></dd>
-        <dt>営業時間</dt><dd>9:30〜19:00<br>カフェは18:00まで</dd>
-        <dt>定休日</dt><dd>月曜日・火曜日<br>祝日の場合は営業します</dd>
-        <dt>駐車場</dt><dd>10台</dd>
-        <dt>お支払い</dt><dd>店頭でのお支払い方法 <span class="tbd">確認中</span></dd>
+      <h2 id="info-title"><span class="en">Information</span>営業時間・定休日</h2>
+      <dl class="facts facts--lg">
+        <div><dt>店名</dt><dd>{{shop.name}}（{{shop.name_en}}）</dd></div>
+        <div><dt>営業時間</dt><dd>{{shop.hours_text}}<br><small>カフェ {{shop.cafe_text}}</small></dd></div>
+        <div><dt>定休日</dt><dd>{{shop.closed_note}}</dd></div>
+        <div><dt>住所</dt><dd>{{shop.postal}}<br>{{shop.address}}</dd></div>
+        <div><dt>駐車場</dt><dd>{{shop.parking}}台</dd></div>
+        <div><dt>電話</dt><dd><a href="{{shop.tel_link}}">{{shop.tel}}</a></dd></div>
+        <div><dt>メール</dt><dd><a href="mailto:{{shop.email}}">{{shop.email}}</a></dd></div>
       </dl>
+      <p class="note">年末年始の営業日はお店に確認中です。<span class="tbd">確認中</span></p>
     </div>
-    <div class="map-card">
-      <div class="ph ph--matcha"><p class="ph__label">地図（公開時に Googleマップを表示）</p></div>
-      <h3 style="font-size:var(--step-1)">お車でお越しの方</h3>
-      <ul style="padding-left:1.2em" class="small">
-        <li>国道1号線の有松から南へ約700m</li>
-        <li>国道23号線の有松ICから北へ約1km</li>
-      </ul>
-      <p class="small muted">電車・バスでのアクセス <span class="tbd">確認中</span></p>
-      <a class="btn btn--primary ext" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E7%B7%91%E5%8C%BA%E6%9C%89%E6%9D%BE%E6%84%9B%E5%AE%951201" target="_blank" rel="noopener">Googleマップで開く</a>
+    <div id="calendar" class="cal-wrap">
+      <h2 class="sec-title-sm"><span class="en">Calendar</span>営業日カレンダー</h2>
+      <div class="cals" data-calendar></div>
+      <p class="cal-legend"><span class="cal-legend__closed"></span>定休日　<span class="cal-legend__today"></span>今日</p>
+      <p class="note">臨時休業や祝日の営業は、スタッフが管理画面から登録するとカレンダーに反映されます。</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">CONTACT</p>
-      <h2 id="contact-title">ご予約・お問い合わせ</h2>
-      <p>ご用件に合わせてお選びください。</p>
+<section class="sec access" id="access" aria-labelledby="access2-title">
+  <div class="access__grid">
+    <div class="access__body">
+      <h2 id="access2-title"><span class="en">Access</span>アクセス</h2>
+      <p>{{shop.postal}} {{shop.address}}</p>
+      <ul class="dots">{{block:access}}</ul>
+      <p>駐車場は {{shop.parking}}台分あります。</p>
+      <p class="note">電車・バスでのアクセスは確認中です。<span class="tbd">確認中</span></p>
+      <div class="btns"><a class="btn btn--line" href="{{shop.map_link}}" target="_blank" rel="noopener">Googleマップで開く<span class="ext" aria-label="（別のサイトが開きます）"></span></a></div>
+      <figure class="access__ext" data-reveal><x-img src="shop:exterior" alt="パティスリー ループの外観"><figcaption>お店の外観</figcaption></figure>
     </div>
-    <div class="cards">
-      <article class="card notice">
-        <h3>ケーキのWEB予約</h3>
-        <p>デコレーションケーキ・キャラクターケーキなど。24時間受付、クレジットカード払い。</p>
-        <a class="btn btn--primary ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約ページへ</a>
-      </article>
-      <article class="card notice">
-        <h3>お電話</h3>
-        <p>当日・翌日のケーキのご予約、WEB予約にない商品、ギフトのご相談など。</p>
-        <a class="btn btn--dark" href="tel:0526227890">052-622-7890</a>
-        <p class="small muted">電話がつながりやすい時間帯 <span class="tbd">確認中</span></p>
-      </article>
-      <article class="card notice">
-        <h3>メール</h3>
-        <p>キャラクターケーキ・表彰状ケーキの画像や文面の送付など。</p>
-        <a class="btn btn--ghost" href="mailto:loop@looploop.net">loop@looploop.net</a>
-      </article>
-      <article class="card notice">
-        <h3>Instagram</h3>
-        <p>お店の Instagram アカウントです。</p>
-        <a class="btn btn--ghost ext" href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">@patisserie_loop</a>
-      </article>
-    </div>
+    <div class="access__map"><iframe title="パティスリー ループの地図（Googleマップ）" src="{{shop.map_embed}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </div>
+</section>
+
+<section class="sec sec--roast contact" id="contact" aria-labelledby="contact-title">
+  <div class="sec-hd">
+    <h2 id="contact-title"><span class="en">Contact</span>お問い合わせ・ご予約</h2>
+    <p>ご用件に合わせてお選びください。</p>
+  </div>
+  <ul class="contact__grid">
+    <li><a href="{{shop.weborder}}" target="_blank" rel="noopener"><span class="en">Web order</span><b>WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>デコレーションケーキ・キャラクターケーキなど。24時間受付、クレジットカード払い。</span></a></li>
+    <li><a href="{{shop.tel_link}}"><span class="en">Telephone</span><b>{{shop.tel}}</b><span>当日・翌日のケーキのご相談、WEB予約にない商品、ギフトのご相談など。</span></a></li>
+    <li><a href="mailto:{{shop.email}}"><span class="en">Mail</span><b>メール</b><span>キャラクターケーキ・表彰状ケーキの画像や文面の送付など。</span></a></li>
+    <li><a href="{{shop.instagram}}" target="_blank" rel="noopener"><span class="en">Instagram</span><b>{{shop.instagram_id}}<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>季節のケーキやお知らせ。</span></a></li>
+  </ul>
+  <p class="note contact__note">LINE 公式アカウントの有無はお店に確認中です。ある場合はここに追加します。<span class="tbd">確認中</span></p>
 </section>

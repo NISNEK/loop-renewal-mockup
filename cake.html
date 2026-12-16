@@ -1,339 +1,398 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ケーキのご予約（デコレーション・キャラクター・立体）｜パティスリー ループ</title>
-<meta name="description" content="パティスリー ループのデコレーションケーキ、キャラクターデコレーション、キャラチョコプレート、新幹線やドレスドールなどの立体ケーキの価格・サイズ・ご予約方法。">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="ケーキのご予約（デコレーション・キャラクター・立体）｜パティスリー ループ">
-<meta property="og:description" content="パティスリー ループのデコレーションケーキ、キャラクターデコレーション、キャラチョコプレート、新幹線やドレスドールなどの立体ケーキの価格・サイズ・ご予約方法。">
+<title>ケーキのご予約（デコレーション・キャラクター・立体ケーキ）｜パティスリー ループ</title>
+<meta name="description" content="パティスリー ループのデコレーションケーキ、キャラクターデコレーション、キャラチョコプレート、新幹線・動物・ドレスドールなどの立体ケーキ。価格・サイズの目安・注文方法・受け取りまでの日数。">
+<meta name="theme-color" content="#F4EEE4">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#fbf5ec">
+<meta property="og:site_name" content="パティスリー ループ">
+<meta property="og:title" content="ケーキのご予約（デコレーション・キャラクター・立体ケーキ）｜パティスリー ループ">
+<meta property="og:description" content="パティスリー ループのデコレーションケーキ、キャラクターデコレーション、キャラチョコプレート、新幹線・動物・ドレスドールなどの立体ケーキ。価格・サイズの目安・注文方法・受け取りまでの日数。">
+<meta property="og:image" content="assets/img/unsplash/hero/shortcake-window-1600.webp">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<script>/* ページ遷移アニメーションの中断で未処理エラーを出さない（pagereveal より前に登録するため head 内で実行） */
+["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})});</script>
+<link rel="stylesheet" href="assets/css/site.css?v=1502cb4d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"パティスリー ループ","telephone":"052-622-7890","address":{"@type":"PostalAddress","postalCode":"458-0903","addressRegion":"愛知県","addressLocality":"名古屋市緑区","streetAddress":"有松愛宕1201"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"19:00"}]}</script>
+<script type="application/json" id="loop-data">{"shop":{"hours":{"open":"09:30","close":"19:00","cafe_close":"18:00"},"closed_weekdays":[1,2],"holidays":["2027-01-11","2027-02-23"],"special_closed":[],"special_open":[],"weborder":"https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2","tel":"052-622-7890"},"sizes":[{"go":"4","cm":12,"people":"2〜3人"},{"go":"5","cm":15,"people":"4〜6人"},{"go":"6","cm":18,"people":"8人"},{"go":"6.5","cm":19.5,"people":"10人"},{"go":"7","cm":21,"people":"12人"},{"go":"8","cm":24,"people":"16人"},{"go":"9","cm":27,"people":"20人"},{"go":"10","cm":30,"people":"24人"}],"cakes":[{"id":"ichigo","group":"deco","name":"苺デコレーション","desc":"ふわふわのスポンジに苺と生クリーム。","img":"shop:deco-ichigo","prices":{"4":2500,"5":3050,"6":3650,"6.5":4250,"7":4850},"web":true,"lead":3,"public":true},{"id":"deluxe","group":"deco","name":"デラックス苺デコレーション","desc":"苺をたっぷりのせた、白いスポンジのデコレーション。","img":"shop:deco-deluxe","prices":{"4":2800,"5":3500,"6":4200,"6.5":4900,"7":5750},"web":true,"lead":3,"public":true},{"id":"heart","group":"deco","name":"ストロベリーハート","desc":"","img":null,"prices":{"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"chocofraise","group":"deco","name":"ショコラフレーズ","desc":"チョコスポンジに生クリームと苺、削ったチョコレート。","img":"shop:deco-chocofraise","prices":{"4":2850,"5":3500,"6":4100,"6.5":4750,"7":5500},"web":true,"lead":3,"public":true},{"id":"namachoco","group":"deco","name":"生チョコデコレーション","desc":"チョコクリームと苺をはさみ、生チョコでコーティング。","img":"shop:deco-namachoco","prices":{"4":2950,"5":3600,"6":4300,"6.5":4950,"7":5950},"web":true,"lead":3,"public":true},{"id":"fruit-peach","group":"deco","name":"フルーツデコレーション（黄桃サンド）","desc":"生クリームに黄桃をサンド。","img":"shop:deco-fruit-peach","prices":{"4":2750,"5":3400,"6":4050,"6.5":4900,"7":5500},"web":true,"lead":3,"public":true},{"id":"fruit-pear","group":"deco","name":"フルーツデコレーション（洋梨サンド）","desc":"生チョコクリームに洋梨をサンド。","img":"shop:deco-fruit-pear","prices":{"4":2900,"5":3600,"6":4300,"6.5":5150,"7":6000},"web":true,"lead":3,"public":true},{"id":"marron","group":"deco","name":"ガトーマロン","desc":"自家製の栗ペーストのモンブラン。","img":"shop:deco-marron","prices":{"4":2800,"5":3300,"6":3900,"6.5":4550,"7":5200},"web":true,"lead":3,"public":true},{"id":"tart-ichigo","group":"tart","name":"苺タルト","desc":"","img":null,"prices":{"5":2650,"7":4750},"web":true,"lead":3,"public":true},{"id":"tart-fruit","group":"tart","name":"フルーツタルト","desc":"カスタードクリームと季節のフルーツ。","img":"shop:deco-fruittart","prices":{"5":2800,"7":4950},"web":true,"lead":3,"public":true},{"id":"tart-cheese","group":"tart","name":"タルトチーズ","desc":"クリームチーズのフィリングを焼き上げたタルト。","img":"shop:deco-tartcheese","prices":{"5":2250,"7":4450},"web":true,"lead":3,"public":true}],"custom":[{"id":"chara-photo","cat":"chara","name":"キャラクターデコレーション（写真タイプ）","desc":"写真をケーキにのせるタイプ。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。","prices":{"6":4700,"6.5":5250,"7":5750},"web":true,"lead":4,"img":null},{"id":"chara-hand","cat":"chara","name":"キャラクターデコレーション（手描きタイプ）","desc":"キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。","prices":{"6":4700},"web":false,"lead":5,"img":null},{"id":"chara-choco","cat":"choco","name":"キャラチョコプレート","desc":"キャラクターを描いたチョコレートのプレート。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。","prices":{"option":1300},"web":true,"lead":3,"img":null,"option":true},{"id":"shinkansen","cat":"3d","name":"新幹線シリーズ","desc":"イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。","prices":{"one":5500},"web":true,"lead":5,"img":null},{"id":"animal","cat":"animal","name":"動物シリーズ","desc":"うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。","prices":{"5":2900,"6":4200},"web":true,"lead":3,"img":"shop:deco-usagi"},{"id":"unicorn","cat":"3d","name":"ユニコーンデコレーション","desc":"","prices":{"5":4500},"web":true,"lead":5,"img":null},{"id":"dressdoll","cat":"doll","name":"ドレスドール","desc":"お人形がケーキのドレスを着た立体ケーキ。","prices":{"5":5250},"web":false,"lead":5,"img":null},{"id":"petit3d","cat":"3d","name":"オーダーなんでもプチ立体","desc":"ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。","prices":{"5":4800},"web":false,"lead":6,"img":null},{"id":"award","cat":"award","name":"表彰状ケーキ","desc":"表彰状の形のケーキ。ご注文のあと、文面と画像をメールでお送りください。","prices":{"6":4950,"8":6200},"web":true,"lead":4,"img":null}],"gifts":[{"id":"katarai","cat":"assort","name":"語らい","kana":"かたらい","content":"焼き菓子14個詰め合わせ","price":2743,"img":"shop:gift-katarai","public":true},{"id":"irodori","cat":"assort","name":"彩","kana":"いろどり","content":"焼き菓子19個詰め合わせ","price":3704,"img":"shop:gift-irodori","public":true},{"id":"washin","cat":"assort","name":"和心","kana":"","content":"焼き菓子30個詰め合わせ","price":5421,"img":"shop:gift-washin","public":true},{"id":"ajiwai","cat":"assort","name":"あじわい","kana":"","content":"焼き菓子35個詰め合わせ","price":6426,"img":"shop:gift-ajiwai","public":true},{"id":"madre-gift","cat":"box","name":"マドレーヌギフト","content":"Kのマドレ・Gのマドレ","price":1792,"img":"shop:madre-k","public":true},{"id":"leafpie","cat":"box","name":"リーフパイ","content":"11枚入り","price":1879,"img":null,"public":true},{"id":"florentin","cat":"box","name":"フロランタン","content":"10本入り","price":1944,"img":null,"public":true},{"id":"madre-castella","cat":"box","name":"マドレーヌ＆カステラ","content":"Kのマドレ・Gのマドレとカステラ","price":2149,"img":null,"public":true},{"id":"stick-box","cat":"box","name":"スティックケーキ","content":"10本入り","price":2160,"img":"shop:stick-plain","public":true},{"id":"shion12","cat":"box","name":"しおん","content":"12個入り","price":2322,"img":"shop:shion","public":true},{"id":"madre-baum","cat":"box","name":"マドレーヌ＆バウムクーヘン","content":"","price":2354,"img":null,"public":true},{"id":"shion20","cat":"box","name":"しおん","content":"20個入り","price":3736,"img":"shop:shion","public":true}]}</script>
+<script src="assets/js/site.js?v=19592369" defer></script>
 </head>
-<body>
+<body class="is-cake">
 <a class="skip" href="#main">本文へ移動</a>
-<p class="mock-bar">これは店舗確認用の提案モックアップです。<span class="tbd">仮</span> の印がある情報と「仮画像」は未確認です。</p>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-      <span class="logo__mark" aria-hidden="true">LOOP</span>
-      <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
+<header class="hd" data-header>
+  <div class="hd__inner">
+    <a class="logo" href="index.html" aria-label="パティスリー ループ トップへ">
+      <span class="logo__mark">Loop</span>
+      <span class="logo__sub">パティスリー ループ</span>
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="index.html">トップ</a></li>
-        <li><a href="cake.html" aria-current="page">ケーキのご予約</a></li>
-        <li><a href="cafe.html">カフェ</a></li>
-        <li><a href="gift.html">焼き菓子・ギフト</a></li>
-        <li><a href="shop.html">店舗情報</a></li>
+        <li><a href="cake.html" aria-current="page"><span>ケーキのご予約</span><small>Cake order</small></a></li>
+        <li><a href="cafe.html"><span>カフェ</span><small>Café</small></a></li>
+        <li><a href="gift.html"><span>焼き菓子・ギフト</span><small>Gift</small></a></li>
+        <li><a href="shop.html"><span>店舗情報</span><small>Shop</small></a></li>
       </ul>
+      <div class="gnav__sp">
+        <p class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+        <a class="btn btn--berry" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約（24時間受付）<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+        <a class="btn btn--line" href="tel:0526227890">電話する 052-622-7890</a>
+      </div>
     </nav>
-    <a class="btn btn--primary btn--small btn--reserve" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="visually-hidden">（別サイトが開きます）</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span></span><b class="visually-hidden">メニューを開く</b></button>
+    <p class="today today--hd" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 9:30〜19:00</span></p>
+    <a class="btn btn--berry btn--sm hd__cta" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" data-menu-btn><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">メニュー</span></button>
   </div>
 </header>
 <main id="main">
-<section class="page-hero">
-  <div class="wrap page-hero__inner">
-    <div>
-      <nav class="crumbs" aria-label="現在地"><ol><li><a href="index.html">トップ</a></li><li aria-current="page">ケーキのご予約</li></ol></nav>
-      <h1>ケーキのご予約</h1>
-      <p>誕生日やお祝いのデコレーションケーキ、キャラクターケーキ、立体ケーキのご予約を承っています。WEB予約は24時間受付です。</p>
-      <nav class="page-nav" aria-label="このページの内容">
-        <a href="#flow">注文の流れ</a><a href="#deco">デコレーションケーキ</a><a href="#character">キャラクターケーキ</a><a href="#order">立体・オーダー</a><a href="#gallery">制作事例</a><a href="#notes">注意事項</a>
-      </nav>
-    </div>
-    <div class="ph ph--photo" style="--ratio: 4 / 3"><img src="assets/img/deco-fruit-peach.webp" alt="フルーツデコレーション" width="1400" height="932" fetchpriority="high" decoding="async"></div>
+<header class="page-hd">
+  <div class="page-hd__body">
+    <p class="crumbs"><a href="index.html">トップ</a><span aria-hidden="true">/</span>ケーキのご予約</p>
+    <h1><span class="en">Cake order</span>ケーキのご予約</h1>
+    <p>お誕生日やお祝いのデコレーションケーキ、キャラクターケーキ、新幹線やドレスドールの立体ケーキ。WEB予約は24時間受け付けています。</p>
+    <nav class="toc" aria-label="このページの内容">
+      <a href="#flow">注文の流れ</a><a href="#price">価格表</a><a href="#size">サイズの目安</a><a href="#sim">金額と受け取り日</a><a href="#custom">特注ケーキ</a><a href="#gallery">制作例</a><a href="#faq">よくある質問</a>
+    </nav>
+  </div>
+  <figure class="page-hd__ph"><img src="assets/img/unsplash/cake/cake-stand-800.webp" srcset="assets/img/unsplash/cake/cake-stand-800.webp 640w, assets/img/unsplash/cake/cake-stand-1600.webp 1280w" sizes="(min-width: 900px) 50vw, 100vw" width="1280" height="1920" alt="ミントグリーンのケーキスタンドにのった苺のケーキ" fetchpriority="high" decoding="async"></figure>
+</header>
+
+<section class="sec flow" id="flow" aria-labelledby="flow-title">
+  <div class="sec-hd">
+    <h2 id="flow-title"><span class="en">How to order</span>注文の流れ</h2>
+    <p>WEB予約・お電話・ご来店のどれでも注文できます。キャラクターの手描き・ドレスドール・プチ立体は、ご希望を伺って作るため、お電話か店頭でご注文ください。</p>
+  </div>
+  <ol class="flow__steps">
+    <li data-reveal>
+      <span class="flow__no">1</span>
+      <h3>ケーキとサイズを選ぶ</h3>
+      <p>下の価格表や制作例から。人数に合う大きさは「サイズの目安」で確かめられます。</p>
+    </li>
+    <li data-reveal>
+      <span class="flow__no">2</span>
+      <h3>予約する</h3>
+      <p>WEB予約は、クレジットカードのお支払いが済んだ時点で予約完了です。写真タイプのキャラクターケーキと表彰状ケーキは、注文後に画像と文面をメールでお送りください。</p>
+    </li>
+    <li data-reveal>
+      <span class="flow__no">3</span>
+      <h3>お店で受け取る</h3>
+      <p>ご予約の日に店頭で。営業時間は 9:30〜19:00、月曜日・火曜日（祝日の場合は営業）は定休日です。</p>
+    </li>
+  </ol>
+  <div class="btns flow__cta">
+    <a class="btn btn--berry" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約ページへ<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+    <a class="btn btn--line" href="tel:0526227890">電話で注文・相談する 052-622-7890</a>
   </div>
 </section>
 
-<section class="section" id="flow" aria-labelledby="flow-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">ORDER</p>
-      <h2 id="flow-title">注文の流れ</h2>
-      <p>WEB予約・お電話・ご来店のどれでも注文できます。ケーキによってはWEB予約ができないものがあります（下の表に記載しています）。</p>
-    </div>
-    <ol class="steps">
-      <li data-reveal><h3>ケーキとサイズを選ぶ</h3><p>下の価格表や制作事例からお選びください。人数に合うサイズは「サイズの目安」をご覧ください。</p></li>
-      <li data-reveal style="--i:1"><h3>予約する</h3><p>WEB予約はクレジットカード（Stripe）でのお支払いが済んだ時点で予約完了です。お電話・ご来店の場合は、当日・翌日のお渡しも承っています（対象のケーキは確認中 <span class="tbd">確認中</span>）。</p></li>
-      <li data-reveal style="--i:2"><h3>お店で受け取る</h3><p>ご予約の日に店頭でお受け取りください。営業時間は 9:30〜19:00、月曜・火曜は定休日です（祝日は営業）。</p></li>
-    </ol>
-    <div class="btn-row mt-m">
-      <a class="btn btn--primary ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約ページへ</a>
-      <a class="btn btn--ghost" href="tel:0526227890">電話で予約する 052-622-7890</a>
-    </div>
+<section class="sec sec--paper" id="price" aria-labelledby="price-title">
+  <div class="sec-hd">
+    <h2 id="price-title"><span class="en">Price list</span>デコレーションケーキ・タルトの価格</h2>
+    <p>WEB予約ページの掲載内容です（2026年12月16日確認）。税込・税抜の表記はお店に確認中です。<span class="tbd">確認中</span></p>
   </div>
+  <ul class="cake-strip" aria-label="デコレーションケーキの写真">
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-ichigo.webp" width="591" height="393" alt="苺デコレーション" loading="lazy" decoding="async"><span class="plate__name">苺デコレーション</span><span class="plate__price">2,500円〜</span></a></li>
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-deluxe.webp" width="1200" height="799" alt="デラックス苺デコレーション" loading="lazy" decoding="async"><span class="plate__name">デラックス苺デコレーション</span><span class="plate__price">2,800円〜</span></a></li>
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-chocofraise.webp" width="900" height="599" alt="ショコラフレーズ" loading="lazy" decoding="async"><span class="plate__name">ショコラフレーズ</span><span class="plate__price">2,850円〜</span></a></li>
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-namachoco.webp" width="900" height="599" alt="生チョコデコレーション" loading="lazy" decoding="async"><span class="plate__name">生チョコデコレーション</span><span class="plate__price">2,950円〜</span></a></li>
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-fruit-peach.webp" width="1400" height="932" alt="フルーツデコレーション（黄桃サンド）" loading="lazy" decoding="async"><span class="plate__name">フルーツデコレーション（黄桃サンド）</span><span class="plate__price">2,750円〜</span></a></li>
+<li class="plate" data-reveal><a href="cake.html#price"><img src="assets/img/deco-fruit-pear.webp" width="900" height="599" alt="フルーツデコレーション（洋梨サンド）" loading="lazy" decoding="async"><span class="plate__name">フルーツデコレーション（洋梨サンド）</span><span class="plate__price">2,900円〜</span></a></li>
+  </ul>
+<div class="price-block">
+  <h3 class="price-block__title">デコレーションケーキ</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="デコレーションケーキの価格表（横にスクロールできます）">
+    <table class="price-table"><thead><tr><th scope="col">ケーキ</th><th scope="col" class="num">4号<small>12cm</small></th><th scope="col" class="num">5号<small>15cm</small></th><th scope="col" class="num">6号<small>18cm</small></th><th scope="col" class="num">6.5号<small>19.5cm</small></th><th scope="col" class="num">7号<small>21cm</small></th></tr></thead><tbody><tr><th scope="row">苺デコレーション<span class="sub">ふわふわのスポンジに苺と生クリーム。</span></th><td class="num">2,500円</td><td class="num">3,050円</td><td class="num">3,650円</td><td class="num">4,250円</td><td class="num">4,850円</td></tr><tr><th scope="row">デラックス苺デコレーション<span class="sub">苺をたっぷりのせた、白いスポンジのデコレーション。</span></th><td class="num">2,800円</td><td class="num">3,500円</td><td class="num">4,200円</td><td class="num">4,900円</td><td class="num">5,750円</td></tr><tr><th scope="row">ストロベリーハート</th><td class="num">—</td><td class="num">3,500円</td><td class="num">4,100円</td><td class="num">4,750円</td><td class="num">5,500円</td></tr><tr><th scope="row">ショコラフレーズ<span class="sub">チョコスポンジに生クリームと苺、削ったチョコレート。</span></th><td class="num">2,850円</td><td class="num">3,500円</td><td class="num">4,100円</td><td class="num">4,750円</td><td class="num">5,500円</td></tr><tr><th scope="row">生チョコデコレーション<span class="sub">チョコクリームと苺をはさみ、生チョコでコーティング。</span></th><td class="num">2,950円</td><td class="num">3,600円</td><td class="num">4,300円</td><td class="num">4,950円</td><td class="num">5,950円</td></tr><tr><th scope="row">フルーツデコレーション（黄桃サンド）<span class="sub">生クリームに黄桃をサンド。</span></th><td class="num">2,750円</td><td class="num">3,400円</td><td class="num">4,050円</td><td class="num">4,900円</td><td class="num">5,500円</td></tr><tr><th scope="row">フルーツデコレーション（洋梨サンド）<span class="sub">生チョコクリームに洋梨をサンド。</span></th><td class="num">2,900円</td><td class="num">3,600円</td><td class="num">4,300円</td><td class="num">5,150円</td><td class="num">6,000円</td></tr><tr><th scope="row">ガトーマロン<span class="sub">自家製の栗ペーストのモンブラン。</span></th><td class="num">2,800円</td><td class="num">3,300円</td><td class="num">3,900円</td><td class="num">4,550円</td><td class="num">5,200円</td></tr></tbody></table>
+  </div>
+</div>
+<div class="price-block">
+  <h3 class="price-block__title">タルト</h3>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="タルトの価格表（横にスクロールできます）">
+    <table class="price-table"><thead><tr><th scope="col">ケーキ</th><th scope="col" class="num">5号<small>15cm</small></th><th scope="col" class="num">7号<small>21cm</small></th></tr></thead><tbody><tr><th scope="row">苺タルト</th><td class="num">2,650円</td><td class="num">4,750円</td></tr><tr><th scope="row">フルーツタルト<span class="sub">カスタードクリームと季節のフルーツ。</span></th><td class="num">2,800円</td><td class="num">4,950円</td></tr><tr><th scope="row">タルトチーズ<span class="sub">クリームチーズのフィリングを焼き上げたタルト。</span></th><td class="num">2,250円</td><td class="num">4,450円</td></tr></tbody></table>
+  </div>
+</div>
+  <p class="note price-note">WEB予約の場合、受け取りは注文日の3日後からです。8号以上や表にないサイズは、お電話か店頭でご相談ください。</p>
 </section>
 
-<section class="section section--paper" aria-labelledby="size-title">
-  <div class="wrap--narrow">
-    <div class="section-head"><p class="eyebrow">SIZE</p><h2 id="size-title">サイズの目安</h2></div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="サイズの目安の表">
-      <table class="menu-table" style="min-width:0">
-        <thead><tr><th scope="col">号数</th><th scope="col">直径</th><th scope="col">人数</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">4号</th><td>12cm</td><td>2〜3人</td></tr>
-          <tr><th scope="row">5号</th><td>15cm</td><td>4〜6人</td></tr>
-          <tr><th scope="row">6号</th><td>18cm</td><td>8人</td></tr>
-          <tr><th scope="row">6.5号</th><td>19.5cm</td><td>10人</td></tr>
-          <tr><th scope="row">7号</th><td>21cm</td><td>12人</td></tr>
-          <tr><th scope="row">8号</th><td>24cm</td><td>16人</td></tr>
-          <tr><th scope="row">9号</th><td>27cm</td><td>20人</td></tr>
-          <tr><th scope="row">10号</th><td>30cm</td><td>24人</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt-s">8号以上や表にないサイズは、お電話か店頭でご相談ください。</p>
+<section class="sec size" id="size" aria-labelledby="size-title">
+  <div class="sec-hd">
+    <h2 id="size-title"><span class="en">Size guide</span>何号を選べばいい？</h2>
+    <p>号数を押すと、ケーキの直径を A4 用紙（21×29.7cm）と同じ縮尺で比べられます。人数はお店の目安です。</p>
   </div>
-</section>
-
-<section class="section" id="deco" aria-labelledby="deco-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">DECORATION</p>
-      <h2 id="deco-title">デコレーションケーキ</h2>
-      <p>価格はWEB予約ページの掲載内容です（2026年12月16日時点）。税込・税抜の表記はお店に確認中です <span class="tbd">確認中</span></p>
-    </div>
-    <ul class="deco-photos" aria-label="デコレーションケーキの写真">
-      <li><figure><img src="assets/img/deco-ichigo.webp" alt="苺デコレーション" width="591" height="393" loading="lazy" decoding="async"><figcaption>苺デコレーション</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-chocofraise.webp" alt="ショコラフレーズ" width="900" height="599" loading="lazy" decoding="async"><figcaption>ショコラフレーズ</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-namachoco.webp" alt="生チョコデコレーション" width="900" height="599" loading="lazy" decoding="async"><figcaption>生チョコデコレーション</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-fruit-pear.webp" alt="フルーツデコレーション（生チョコクリーム・洋梨サンド）" width="900" height="599" loading="lazy" decoding="async"><figcaption>フルーツデコレーション</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-marron.webp" alt="ガトーマロン" width="900" height="599" loading="lazy" decoding="async"><figcaption>ガトーマロン</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-fruittart.webp" alt="フルーツタルト" width="900" height="599" loading="lazy" decoding="async"><figcaption>フルーツタルト</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-tartcheese.webp" alt="タルトチーズ" width="900" height="599" loading="lazy" decoding="async"><figcaption>タルトチーズ</figcaption></figure></li>
-      <li><figure><img src="assets/img/deco-deluxe.webp" alt="デラックス苺デコレーション" width="1200" height="799" loading="lazy" decoding="async"><figcaption>デラックス苺デコレーション</figcaption></figure></li>
-    </ul>
-    <p class="tbd-note">写真は現在のサイトに掲載されているものです。季節によって飾りのフルーツが変わる場合があります <span class="tbd">確認中</span></p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="デコレーションケーキの価格表（横にスクロールできます）">
-      <table class="menu-table">
-        <thead><tr><th scope="col">ケーキ</th><th scope="col" class="num">4号</th><th scope="col" class="num">5号</th><th scope="col" class="num">6号</th><th scope="col" class="num">6.5号</th><th scope="col" class="num">7号</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">苺デコレーション<span class="sub">ふわふわのスポンジに苺と生クリーム</span></th><td class="num">2,500円</td><td class="num">3,050円</td><td class="num">3,650円</td><td class="num">4,250円</td><td class="num">4,850円</td></tr>
-          <tr><th scope="row">デラックス苺デコレーション<span class="sub">苺と白いスポンジのデコレーション</span></th><td class="num">2,800円</td><td class="num">3,500円</td><td class="num">4,200円</td><td class="num">4,900円</td><td class="num">5,750円</td></tr>
-          <tr><th scope="row">ストロベリーハート</th><td class="num">—</td><td class="num">3,500円</td><td class="num">4,100円</td><td class="num">4,750円</td><td class="num">5,500円</td></tr>
-          <tr><th scope="row">ショコラフレーズ<span class="sub">チョコスポンジに生クリームと苺、削ったチョコレート</span></th><td class="num">2,850円</td><td class="num">3,500円</td><td class="num">4,100円</td><td class="num">4,750円</td><td class="num">5,500円</td></tr>
-          <tr><th scope="row">生チョコデコレーション<span class="sub">チョコクリームと苺をはさみ、生チョコでコーティング</span></th><td class="num">2,950円</td><td class="num">3,600円</td><td class="num">4,300円</td><td class="num">4,950円</td><td class="num">5,950円</td></tr>
-          <tr><th scope="row">フルーツデコレーション<span class="sub">生クリーム・黄桃サンド</span></th><td class="num">2,750円</td><td class="num">3,400円</td><td class="num">4,050円</td><td class="num">4,900円</td><td class="num">5,500円</td></tr>
-          <tr><th scope="row">フルーツデコレーション<span class="sub">生チョコクリーム・洋梨サンド</span></th><td class="num">2,900円</td><td class="num">3,600円</td><td class="num">4,300円</td><td class="num">5,150円</td><td class="num">6,000円</td></tr>
-          <tr><th scope="row">ガトーマロン<span class="sub">自家製の栗ペーストのモンブラン</span></th><td class="num">2,800円</td><td class="num">3,300円</td><td class="num">3,900円</td><td class="num">4,550円</td><td class="num">5,200円</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3 class="mt-l" style="font-size:var(--step-1)">タルト</h3>
-    <div class="table-scroll mt-s" tabindex="0" role="region" aria-label="タルトの価格表">
-      <table class="menu-table" style="min-width:0">
-        <thead><tr><th scope="col">ケーキ</th><th scope="col" class="num">5号</th><th scope="col" class="num">7号</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">苺タルト</th><td class="num">2,650円</td><td class="num">4,750円</td></tr>
-          <tr><th scope="row">フルーツタルト<span class="sub">カスタードクリームと季節のフルーツ</span></th><td class="num">2,800円</td><td class="num">4,950円</td></tr>
-          <tr><th scope="row">タルトチーズ<span class="sub">クリームチーズのフィリングを焼き上げたタルト</span></th><td class="num">2,250円</td><td class="num">4,450円</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted mt-s">WEB予約の場合、受け取りは注文日の3日後からです。</p>
-  </div>
-</section>
-
-<section class="section section--paper" id="character" aria-labelledby="chara-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">CHARACTER</p>
-      <h2 id="chara-title">キャラクターケーキ・キャラチョコ</h2>
-      <p>お好きなキャラクターを、ケーキやチョコプレートにします。</p>
-    </div>
-    <div class="cards">
-      <article class="card" data-reveal>
-        <div class="ph"><p class="ph__label">写真タイプの制作例</p></div>
-        <div class="tags"><span class="tag tag--web">WEB予約OK</span><span class="tag">受取4日後〜</span></div>
-        <h3>キャラクターデコレーション（写真タイプ）</h3>
-        <p>写真をケーキにのせるタイプです。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。</p>
-        <p class="price">6号 4,700円／6.5号 5,250円／7号 5,750円</p>
-      </article>
-      <article class="card" data-reveal style="--i:1">
-        <div class="ph ph--butter"><p class="ph__label">手描きタイプの制作例</p></div>
-        <div class="tags"><span class="tag tag--tel">電話・店頭のみ</span><span class="tag">受取5日後〜</span></div>
-        <h3>キャラクターデコレーション（手描きタイプ）</h3>
-        <p>キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。</p>
-        <p class="price">6号 4,700円</p>
-      </article>
-      <article class="card" data-reveal style="--i:2">
-        <div class="ph ph--matcha"><p class="ph__label">キャラチョコプレートの制作例</p></div>
-        <div class="tags"><span class="tag">デコレーションケーキのオプション</span></div>
-        <h3>キャラチョコプレート</h3>
-        <p>キャラクターを描いたチョコレートのプレートです。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。</p>
-        <p class="price">1,300円</p>
-      </article>
-      <article class="card" data-reveal style="--i:3">
-        <div class="ph ph--cocoa"><p class="ph__label">表彰状ケーキの制作例</p></div>
-        <div class="tags"><span class="tag tag--web">WEB予約OK</span><span class="tag">受取4日後〜</span></div>
-        <h3>表彰状ケーキ</h3>
-        <p>表彰状の形のケーキです。ご注文のあと、文面と画像をメールでお送りください。</p>
-        <p class="price">6号 4,950円／8号 6,200円</p>
-      </article>
-    </div>
-    <p class="tbd-note mt-m">画像の送り先：<a href="mailto:loop@looploop.net">loop@looploop.net</a>。画像や文面が届いていない場合は、お店からお電話することがあります。キャラクターの画像の扱い（著作権）についての案内文は、お店と相談して追加します <span class="tbd">確認中</span></p>
-  </div>
-</section>
-
-<section class="section" id="order" aria-labelledby="order-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">3D &amp; ORDER</p>
-      <h2 id="order-title">立体ケーキ・オーダーケーキ</h2>
-      <p>新幹線や動物、ドレスを着たお人形など、形のあるケーキです。</p>
-    </div>
-    <div class="cards">
-      <article class="card" data-reveal>
-        <div class="ph ph--butter"><p class="ph__label">新幹線シリーズ</p></div>
-        <div class="tags"><span class="tag tag--web">WEB予約OK</span><span class="tag">受取5日後〜</span></div>
-        <h3>新幹線シリーズ</h3>
-        <p>イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。</p>
-        <p class="price">各 5,500円</p>
-      </article>
-      <article class="card" data-reveal style="--i:1">
-        <div class="ph ph--photo"><img src="assets/img/deco-usagi.webp" alt="うさぎちゃんの生クリームデコレーション" width="1000" height="665" loading="lazy" decoding="async"></div>
-        <div class="tags"><span class="tag tag--web">WEB予約OK</span><span class="tag">受取3日後〜</span></div>
-        <h3>動物シリーズ</h3>
-        <p>うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。</p>
-        <p class="price">5号 2,900円／6号 4,200円</p>
-      </article>
-      <article class="card" data-reveal style="--i:2">
-        <div class="ph ph--matcha"><p class="ph__label">ユニコーン</p></div>
-        <div class="tags"><span class="tag tag--web">WEB予約OK</span><span class="tag">受取5日後〜</span></div>
-        <h3>ユニコーンデコレーション</h3>
-        <p class="price">5号 4,500円</p>
-      </article>
-      <article class="card" data-reveal style="--i:3">
-        <div class="ph ph--cocoa"><p class="ph__label">ドレスドール</p></div>
-        <div class="tags"><span class="tag tag--tel">電話・店頭のみ</span><span class="tag">受取5日後〜</span></div>
-        <h3>ドレスドール</h3>
-        <p>お人形がケーキのドレスを着た立体ケーキです。</p>
-        <p class="price">5号 5,250円</p>
-      </article>
-      <article class="card" data-reveal style="--i:4">
-        <div class="ph ph--butter"><p class="ph__label">なんでもプチ立体の制作例</p></div>
-        <div class="tags"><span class="tag tag--tel">電話・店頭のみ</span><span class="tag">受取6日後〜</span></div>
-        <h3>オーダーなんでもプチ立体</h3>
-        <p>ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。</p>
-        <p class="price">5号 4,800円</p>
-      </article>
+  <div class="sz" data-size>
+    <div class="sz__stage"><svg data-size-svg role="img" aria-label="選んだ号数のケーキの直径と A4 用紙の大きさの比較"></svg></div>
+    <div class="sz__panel">
+      <div class="sz__btns" data-size-btns role="group" aria-label="号数を選ぶ"></div>
+      <div class="sz__out" data-size-out aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<section class="section section--paper" id="gallery" aria-labelledby="gallery-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">GALLERY</p>
-      <h2 id="gallery-title">これまでの制作事例</h2>
-      <p>デコレーションと動物シリーズは現在のサイトの写真です。キャラクター・キャラチョコ・立体・季節の事例は、お店から写真をいただいて差し替えます <span class="tbd">仮画像</span></p>
-    </div>
-    <div class="filters" data-filter-group="gallery-list" role="group" aria-label="制作事例の絞り込み">
-      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" data-filter="deco" aria-pressed="false">デコレーション</button>
-      <button type="button" data-filter="animal" aria-pressed="false">動物シリーズ</button>
-      <button type="button" data-filter="chara" aria-pressed="false">キャラクター</button>
-      <button type="button" data-filter="choco" aria-pressed="false">キャラチョコ</button>
-      <button type="button" data-filter="3d" aria-pressed="false">立体</button>
-      <button type="button" data-filter="season" aria-pressed="false">季節・行事</button>
-    </div>
-    <p class="visually-hidden" aria-live="polite" data-filter-status="gallery-list"></p>
-    <ul class="gallery" id="gallery-list">
-      <li data-cat="animal"><figure><img src="assets/img/deco-usagi.webp" alt="うさぎちゃんの生クリームデコレーション" width="1000" height="665" loading="lazy" decoding="async"><figcaption>動物シリーズ うさぎちゃん（生クリーム）</figcaption></figure></li>
-      <li data-cat="animal"><figure><img src="assets/img/deco-kuma.webp" alt="くまさんのチョコレートデコレーション" width="1000" height="665" loading="lazy" decoding="async"><figcaption>動物シリーズ くまさん（チョコレート）</figcaption></figure></li>
-      <li data-cat="animal"><figure><img src="assets/img/deco-buta.webp" alt="ぶたくんの苺デコレーション" width="1000" height="665" loading="lazy" decoding="async"><figcaption>動物シリーズ こぶたくん（苺）</figcaption></figure></li>
-      <li data-cat="deco"><figure><img src="assets/img/deco-fruit-peach.webp" alt="フルーツデコレーション（生クリーム・黄桃サンド）" width="1400" height="932" loading="lazy" decoding="async"><figcaption>フルーツデコレーション（黄桃サンド）</figcaption></figure></li>
-      <li data-cat="deco"><figure><img src="assets/img/deco-souffle.webp" alt="スフレチーズケーキのデコレーション" width="900" height="599" loading="lazy" decoding="async"><figcaption>スフレチーズケーキ</figcaption></figure></li>
-      <li data-cat="deco"><figure><img src="assets/img/deco-classic.webp" alt="クラシックショコラのデコレーション" width="900" height="599" loading="lazy" decoding="async"><figcaption>クラシックショコラ</figcaption></figure></li>
-      <li data-cat="chara"><figure><div class="ph"><p class="ph__label">キャラクターデコ（写真タイプ）</p></div><figcaption>キャラクターデコ・6号</figcaption></figure></li>
-      <li data-cat="chara"><figure><div class="ph ph--butter"><p class="ph__label">キャラクターデコ（手描き）</p></div><figcaption>キャラクターデコ（手描き）・6号</figcaption></figure></li>
-      <li data-cat="choco"><figure><div class="ph ph--matcha"><p class="ph__label">キャラチョコプレート</p></div><figcaption>キャラチョコプレート</figcaption></figure></li>
-      <li data-cat="3d"><figure><div class="ph ph--cocoa"><p class="ph__label">新幹線ケーキ</p></div><figcaption>新幹線シリーズ</figcaption></figure></li>
-      <li data-cat="3d"><figure><div class="ph"><p class="ph__label">ドレスドール</p></div><figcaption>ドレスドール・5号</figcaption></figure></li>
-      <li data-cat="3d"><figure><div class="ph ph--butter"><p class="ph__label">なんでもプチ立体</p></div><figcaption>オーダーなんでもプチ立体</figcaption></figure></li>
-      <li data-cat="choco"><figure><div class="ph ph--cocoa"><p class="ph__label">キャラチョコプレート（別デザイン）</p></div><figcaption>キャラチョコプレート</figcaption></figure></li>
-      <li data-cat="season"><figure><div class="ph ph--matcha"><p class="ph__label">ひなまつりのケーキ</p></div><figcaption>ひなまつり</figcaption></figure></li>
-      <li data-cat="season"><figure><div class="ph"><p class="ph__label">クリスマスケーキ</p></div><figcaption>クリスマス</figcaption></figure></li>
-    </ul>
-    <p class="tbd-note mt-m">写真を見て「これと同じように」と注文できるように、各事例に商品名とサイズを添えます。お客様の写真を載せる場合は、掲載の許可をいただいたものに限ります。</p>
+<section class="sec sec--roast sim-sec" id="sim" aria-labelledby="sim-title">
+  <div class="sec-hd">
+    <h2 id="sim-title"><span class="en">Simulator</span>金額と受け取り日の目安</h2>
+    <p>ケーキとサイズを選ぶと、目安の金額といちばん早い受け取り日がわかります。<b>この画面では注文は完了しません。</b>注文は WEB予約かお電話でお願いします。</p>
+  </div>
+  <div class="sim" data-sim>
+    <form class="sim__form" onsubmit="return false">
+      <label class="field"><span>ケーキ</span><select name="sim-cake"></select></label>
+      <label class="field"><span>サイズ</span><select name="sim-size"></select></label>
+      <label class="check"><input type="checkbox" name="sim-plate"><span>キャラチョコプレートを追加する（<span data-sim-plate-price></span>）</span></label>
+      <p class="note">金額は価格表の合計です。税込・税抜の表記、季節による変更はお店に確認中です。</p>
+    </form>
+    <div class="sim__out" data-sim-out aria-live="polite"></div>
   </div>
 </section>
 
-<section class="section" id="notes" aria-labelledby="notes-title">
-  <div class="wrap--narrow stack">
-    <div class="section-head" style="margin-bottom:0"><p class="eyebrow">NOTES</p><h2 id="notes-title">ご予約の前に</h2></div>
-    <div class="notice">
+<section class="sec custom-sec" id="custom" aria-labelledby="custom-title">
+  <div class="sec-hd">
+    <h2 id="custom-title"><span class="en">Made to order</span>キャラクター・立体・特注ケーキ</h2>
+    <p>写真をのせるキャラクターケーキ、手描きのキャラクター、チョコプレート、新幹線や動物の立体ケーキ、ドレスドール、表彰状ケーキ。</p>
+  </div>
+  <div class="custom-list">
+<article class="custom" id="item-chara-photo" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>キャラクター</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">キャラクター</p>
+    <h3>キャラクターデコレーション（写真タイプ）</h3>
+    <p class="custom__price">6号 4,700円／6.5号 5,250円／7号 5,750円</p>
+    <p>写真をケーキにのせるタイプ。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。</p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span><span class="pill">受け取りは注文日の4日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-chara-hand" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>キャラクター</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">キャラクター</p>
+    <h3>キャラクターデコレーション（手描きタイプ）</h3>
+    <p class="custom__price">6号 4,700円</p>
+    <p>キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。</p>
+    <p class="pills"><span class="pill pill--tel">電話・店頭で注文</span><span class="pill">受け取りは注文日の5日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-chara-choco" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>キャラチョコ</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">キャラチョコ</p>
+    <h3>キャラチョコプレート</h3>
+    <p class="custom__price">ケーキに追加 1,300円</p>
+    <p>キャラクターを描いたチョコレートのプレート。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。</p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span></p>
+  </div>
+</article>
+<article class="custom" id="item-shinkansen" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>立体ケーキ</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">立体ケーキ</p>
+    <h3>新幹線シリーズ</h3>
+    <p class="custom__price">1台 5,500円</p>
+    <p>イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。</p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span><span class="pill">受け取りは注文日の5日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-animal" data-reveal>
+  <div class="custom__media"><img src="assets/img/deco-usagi.webp" width="1000" height="665" alt="動物シリーズ" loading="lazy" decoding="async"></div>
+  <div class="custom__body">
+    <p class="custom__cat">動物シリーズ</p>
+    <h3>動物シリーズ</h3>
+    <p class="custom__price">5号 2,900円／6号 4,200円</p>
+    <p>うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。</p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span><span class="pill">受け取りは注文日の3日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-unicorn" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>立体ケーキ</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">立体ケーキ</p>
+    <h3>ユニコーンデコレーション</h3>
+    <p class="custom__price">5号 4,500円</p>
+    <p></p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span><span class="pill">受け取りは注文日の5日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-dressdoll" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>ドレスドール</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">ドレスドール</p>
+    <h3>ドレスドール</h3>
+    <p class="custom__price">5号 5,250円</p>
+    <p>お人形がケーキのドレスを着た立体ケーキ。</p>
+    <p class="pills"><span class="pill pill--tel">電話・店頭で注文</span><span class="pill">受け取りは注文日の5日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-petit3d" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>立体ケーキ</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">立体ケーキ</p>
+    <h3>オーダーなんでもプチ立体</h3>
+    <p class="custom__price">5号 4,800円</p>
+    <p>ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。</p>
+    <p class="pills"><span class="pill pill--tel">電話・店頭で注文</span><span class="pill">受け取りは注文日の6日後から</span></p>
+  </div>
+</article>
+<article class="custom" id="item-award" data-reveal>
+  <div class="custom__media custom__media--type" aria-hidden="true"><span>表彰状ケーキ</span></div>
+  <div class="custom__body">
+    <p class="custom__cat">表彰状ケーキ</p>
+    <h3>表彰状ケーキ</h3>
+    <p class="custom__price">6号 4,950円／8号 6,200円</p>
+    <p>表彰状の形のケーキ。ご注文のあと、文面と画像をメールでお送りください。</p>
+    <p class="pills"><span class="pill pill--web">WEB予約できます</span><span class="pill">受け取りは注文日の4日後から</span></p>
+  </div>
+</article>
+  </div>
+  <p class="note">キャラクターの画像の扱い（著作権など）についてのご案内は、お店と相談して追加します。<span class="tbd">確認中</span></p>
+</section>
+
+<section class="sec sec--sage gallery-sec" id="gallery" aria-labelledby="gallery-title">
+  <div class="sec-hd">
+    <h2 id="gallery-title"><span class="en">Gallery</span>これまでの制作例</h2>
+    <p>写真を押すと大きく表示します。「これと同じように」と、写真を見せてご注文いただけます。</p>
+  </div>
+  <div class="filters" data-filter="gallery-list" role="group" aria-label="制作例の種類で絞り込む">
+    <button type="button" data-value="all" aria-pressed="true">すべて</button>
+    <button type="button" data-value="deco" aria-pressed="false">デコレーション</button>
+    <button type="button" data-value="animal" aria-pressed="false">動物シリーズ</button>
+    <button type="button" data-value="chara" aria-pressed="false">キャラクター</button>
+    <button type="button" data-value="choco" aria-pressed="false">キャラチョコ</button>
+    <button type="button" data-value="3d" aria-pressed="false">立体・新幹線</button>
+    <button type="button" data-value="doll" aria-pressed="false">ドレスドール</button>
+    <button type="button" data-value="award" aria-pressed="false">表彰状</button>
+  </div>
+  <p class="filter-status" aria-live="polite" data-filter-status="gallery-list"></p>
+  <ul class="gallery" id="gallery-list">
+<li class="g-item" data-cat="animal"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-usagi.webp" data-title="動物シリーズ うさぎちゃん" data-note="生クリーム・5号／6号" aria-label="動物シリーズ うさぎちゃんの写真を拡大"><img src="assets/img/deco-usagi.webp" width="1000" height="665" alt="動物シリーズ うさぎちゃん" loading="lazy" decoding="async"><span class="g-cap"><small>動物シリーズ</small>動物シリーズ うさぎちゃん</span></button></li>
+<li class="g-item" data-cat="animal"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-kuma.webp" data-title="動物シリーズ くまさん" data-note="チョコレート・5号／6号" aria-label="動物シリーズ くまさんの写真を拡大"><img src="assets/img/deco-kuma.webp" width="1000" height="665" alt="動物シリーズ くまさん" loading="lazy" decoding="async"><span class="g-cap"><small>動物シリーズ</small>動物シリーズ くまさん</span></button></li>
+<li class="g-item" data-cat="animal"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-buta.webp" data-title="動物シリーズ こぶたくん" data-note="苺・5号／6号" aria-label="動物シリーズ こぶたくんの写真を拡大"><img src="assets/img/deco-buta.webp" width="1000" height="665" alt="動物シリーズ こぶたくん" loading="lazy" decoding="async"><span class="g-cap"><small>動物シリーズ</small>動物シリーズ こぶたくん</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-deluxe.webp" data-title="デラックス苺デコレーション" data-note="4号〜7号" aria-label="デラックス苺デコレーションの写真を拡大"><img src="assets/img/deco-deluxe.webp" width="1200" height="799" alt="デラックス苺デコレーション" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>デラックス苺デコレーション</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-fruit-peach.webp" data-title="フルーツデコレーション（黄桃サンド）" data-note="4号〜7号" aria-label="フルーツデコレーション（黄桃サンド）の写真を拡大"><img src="assets/img/deco-fruit-peach.webp" width="1400" height="932" alt="フルーツデコレーション（黄桃サンド）" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>フルーツデコレーション（黄桃サンド）</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-namachoco.webp" data-title="生チョコデコレーション" data-note="4号〜7号" aria-label="生チョコデコレーションの写真を拡大"><img src="assets/img/deco-namachoco.webp" width="900" height="599" alt="生チョコデコレーション" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>生チョコデコレーション</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-chocofraise.webp" data-title="ショコラフレーズ" data-note="4号〜7号" aria-label="ショコラフレーズの写真を拡大"><img src="assets/img/deco-chocofraise.webp" width="900" height="599" alt="ショコラフレーズ" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>ショコラフレーズ</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-marron.webp" data-title="ガトーマロン" data-note="4号〜7号" aria-label="ガトーマロンの写真を拡大"><img src="assets/img/deco-marron.webp" width="900" height="599" alt="ガトーマロン" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>ガトーマロン</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-fruittart.webp" data-title="フルーツタルト" data-note="5号・7号" aria-label="フルーツタルトの写真を拡大"><img src="assets/img/deco-fruittart.webp" width="900" height="599" alt="フルーツタルト" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>フルーツタルト</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-souffle.webp" data-title="スフレチーズケーキ" data-note="サイズ・価格は確認中" aria-label="スフレチーズケーキの写真を拡大"><img src="assets/img/deco-souffle.webp" width="900" height="599" alt="スフレチーズケーキ" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>スフレチーズケーキ</span></button></li>
+<li class="g-item" data-cat="deco"><button type="button" class="g-btn" data-lightbox data-full="assets/img/deco-classic.webp" data-title="クラシックショコラ" data-note="サイズ・価格は確認中" aria-label="クラシックショコラの写真を拡大"><img src="assets/img/deco-classic.webp" width="900" height="599" alt="クラシックショコラ" loading="lazy" decoding="async"><span class="g-cap"><small>デコレーション</small>クラシックショコラ</span></button></li>
+<li class="g-item g-item--type" data-cat="chara"><div class="g-type"><small>キャラクター</small><b>キャラクターデコ（写真タイプ）</b><span>6号〜7号・WEB予約OK</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="chara"><div class="g-type"><small>キャラクター</small><b>キャラクターデコ（手描き）</b><span>6号・電話／店頭</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="choco"><div class="g-type"><small>キャラチョコ</small><b>キャラチョコプレート</b><span>ケーキに追加 1,300円</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="3d"><div class="g-type"><small>立体ケーキ</small><b>新幹線シリーズ</b><span>4種類・各5,500円</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="3d"><div class="g-type"><small>立体ケーキ</small><b>ユニコーンデコレーション</b><span>5号</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="3d"><div class="g-type"><small>立体ケーキ</small><b>オーダーなんでもプチ立体</b><span>5号・要相談</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="doll"><div class="g-type"><small>ドレスドール</small><b>ドレスドール</b><span>5号・電話／店頭</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+<li class="g-item g-item--type" data-cat="award"><div class="g-type"><small>表彰状ケーキ</small><b>表彰状ケーキ</b><span>6号・8号</span><em>制作写真はお店から届きしだい掲載</em></div></li>
+  </ul>
+</section>
+
+<section class="sec notes" id="notes" aria-labelledby="notes-title">
+  <div class="sec-hd">
+    <h2 id="notes-title"><span class="en">Before you order</span>ご予約の前に</h2>
+    <p>WEB予約で選べないときは、お電話か店頭でご相談ください。</p>
+  </div>
+  <div class="notes__grid">
+    <div class="notes__item" data-reveal>
       <h3>お電話・店頭でご注文ください</h3>
       <ul>
-        <li>ご希望のサイズ（号数）がWEB予約に表示されていないとき</li>
+        <li>ご希望のサイズ（号数）が WEB予約に表示されていないとき</li>
         <li>受け取りの日が近く、WEB予約で希望の日を選べないとき</li>
         <li>パンフレットに載っていて、WEB予約にないケーキ</li>
         <li>オプションの変更をご希望のとき</li>
       </ul>
     </div>
-    <div class="notice">
+    <div class="notes__item" data-reveal>
       <h3>WEB予約について</h3>
       <ul>
-        <li>クレジットカード（Stripe）でのお支払いが済んだ時点で、ご予約完了です。お支払いが済んでいない場合は予約されていません。</li>
+        <li>クレジットカード（Stripe）でのお支払いが済んだ時点で、ご予約完了です。</li>
         <li>ご予約後のキャンセルは、お電話でお問い合わせください。</li>
-        <li>キャンセル料や変更の期限 <span class="tbd">確認中</span></li>
+        <li>キャンセル料と変更の期限 <span class="tbd">確認中</span></li>
       </ul>
     </div>
-    <div class="btn-row">
-      <a class="btn btn--primary ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約ページへ</a>
-      <a class="btn btn--ghost" href="tel:0526227890">052-622-7890 に電話する</a>
+    <div class="notes__item" data-reveal>
+      <h3>画像・文面の送り先</h3>
+      <ul>
+        <li>写真タイプのキャラクターケーキ・表彰状ケーキは、ご注文のあと <a href="mailto:loop@looploop.net">loop@looploop.net</a> へ、お名前・お電話番号と画像（文面）をお送りください。</li>
+        <li>届いていない場合は、お店からお電話することがあります。</li>
+      </ul>
     </div>
   </div>
 </section>
+
+<section class="sec sec--paper faq" id="faq" aria-labelledby="faq-title">
+  <div class="sec-hd">
+    <h2 id="faq-title"><span class="en">FAQ</span>よくある質問</h2>
+    <p>ここにない質問は、お電話でお気軽にどうぞ。</p>
+  </div>
+  <div class="faq__list">
+    <details><summary>何日前までに予約すればいいですか？</summary>
+      <p>WEB予約の場合、デコレーションケーキ・タルト・動物シリーズは注文日の3日後から、写真タイプのキャラクターケーキと表彰状ケーキは4日後から、新幹線・ユニコーン・ドレスドール・手描きのキャラクターは5日後から、なんでもプチ立体は6日後から受け取れます。</p></details>
+    <details><summary>何号を選べばいいですか？</summary>
+      <p>4号（12cm）が2〜3人、5号（15cm）が4〜6人、6号（18cm）が8人ほどが目安です。<a href="#size">サイズの目安</a>で大きさを比べられます。</p></details>
+    <details><summary>支払い方法は？</summary>
+      <p>WEB予約はクレジットカード（Stripe）でのお支払いです。お支払いが済んだ時点で予約完了になります。店頭での支払い方法は確認中です。<span class="tbd">確認中</span></p></details>
+    <details><summary>キャラクターケーキの画像はどう送ればいいですか？</summary>
+      <p>ご注文のあと、<a href="mailto:loop@looploop.net">loop@looploop.net</a> へ、お名前・お電話番号と使いたい画像をお送りください。</p></details>
+    <details><summary>表にない大きさや形のケーキは作れますか？</summary>
+      <p>8号以上や表にないサイズ、ご希望の形の立体ケーキ（なんでもプチ立体）は、お電話か店頭でご相談ください。作れるかどうかも含めてお答えします。</p></details>
+    <details><summary>予約をキャンセル・変更したいときは？</summary>
+      <p>お電話（<a href="tel:0526227890">052-622-7890</a>）でお問い合わせください。キャンセル料と期限はお店に確認中です。<span class="tbd">確認中</span></p></details>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <h2 id="cta-title">ご予約・ご相談はこちらから</h2>
+  <div class="cta-band__grid">
+    <a class="cta-band__card" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><span class="en">Web order</span><b>WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></b><span>24時間受付・クレジットカード払い</span></a>
+    <a class="cta-band__card" href="tel:0526227890"><span class="en">Telephone</span><b>052-622-7890</b><span>営業時間 9:30〜19:00（月曜日・火曜日（祝日の場合は営業）は定休日）</span></a>
+  </div>
+</section>
 </main>
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer__grid">
-      <div class="stack">
-        <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-          <span class="logo__mark" aria-hidden="true">LOOP</span>
-          <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
-        </a>
-        <p>〒458-0903 愛知県名古屋市緑区有松愛宕1201<br>
-          TEL <a href="tel:0526227890">052-622-7890</a><br>
-          9:30〜19:00（カフェは18:00まで）<br>
-          定休日：月曜日・火曜日（祝日の場合は営業）<br>
-          駐車場：10台</p>
-      </div>
-      <div>
-        <h2>ページ</h2>
-        <ul>
-          <li><a href="cake.html">ケーキのご予約</a></li>
-          <li><a href="cake.html#gallery">特注ケーキの制作事例</a></li>
-          <li><a href="cafe.html">カフェ</a></li>
-          <li><a href="gift.html">焼き菓子・ギフト</a></li>
-          <li><a href="shop.html">店舗情報・お問い合わせ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>外部サイト</h2>
-        <ul>
-          <li><a class="ext" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">デコレーションケーキ WEB予約</a></li>
-          <li><a class="ext" href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram @patisserie_loop</a></li>
-        </ul>
-      </div>
+<footer class="ft">
+  <div class="ft__inner">
+    <div class="ft__brand">
+      <p class="logo logo--ft"><span class="logo__mark">Loop</span><span class="logo__sub">パティスリー ループ</span></p>
+      <p class="ft__lead">有松の洋菓子と珈琲の店。<br>ふだんのおやつから、お祝いのケーキまで。</p>
     </div>
-    <p class="copy"><small>&copy; 2010-<span data-year>2026</span> パティスリー ループ</small></p>
+    <dl class="ft__info">
+      <div><dt>営業時間</dt><dd>9:30〜19:00<br><small>カフェ 9:30〜18:00</small></dd></div>
+      <div><dt>定休日</dt><dd>月曜日・火曜日（祝日の場合は営業）</dd></div>
+      <div><dt>住所</dt><dd>〒458-0903<br>愛知県名古屋市緑区有松愛宕1201<br><small>駐車場 10台</small></dd></div>
+      <div><dt>電話</dt><dd><a href="tel:0526227890">052-622-7890</a></dd></div>
+    </dl>
+    <nav class="ft__nav" aria-label="サイト内リンク">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="cake.html">ケーキのご予約</a></li>
+        <li><a href="cake.html#gallery">特注ケーキの制作例</a></li>
+        <li><a href="cafe.html">カフェ・モーニング・ランチ</a></li>
+        <li><a href="gift.html">焼き菓子・ギフト</a></li>
+        <li><a href="shop.html">店舗情報・アクセス</a></li>
+        <li><a href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+        <li><a href="https://www.instagram.com/patisserie_loop/" target="_blank" rel="noopener">Instagram<span class="ext" aria-label="（別のサイトが開きます）"></span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ft__bottom">
+    <p>&copy; patisserie LOOP</p>
+    <p class="ft__note">これは提案用のモックアップです。<a href="admin/index.html">スタッフ用 管理画面（モックアップ）</a></p>
+    <p class="ft__note">雰囲気写真の一部は <a href="https://unsplash.com/" rel="noopener" target="_blank">Unsplash</a> の写真を使っています（イメージで、実際の商品ではありません。撮影者は <a href="https://github.com/NISNEK/loop-renewal-mockup/blob/main/docs/image-credits.md" rel="noopener" target="_blank">画像クレジット</a>）。商品写真はパティスリー ループの写真です。</p>
   </div>
 </footer>
-<nav class="quickbar" aria-label="すぐに使うメニュー">
-  <a href="tel:0526227890"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話する</a>
-  <a class="is-primary" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>ケーキWEB予約</a>
-  <a href="shop.html#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+
+<nav class="dock" aria-label="お問い合わせ・ご予約">
+  <a class="dock__item" href="tel:0526227890"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>電話</a>
+  <a class="dock__item dock__item--main" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14zM7 11h5v5H7z"/></svg>ケーキをWEB予約</a>
+  <a class="dock__item" href="shop.html#access"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>アクセス</a>
 </nav>
+
+<dialog class="lb" data-lightbox-dialog aria-label="写真の拡大表示">
+  <div class="lb__inner">
+    <figure class="lb__fig"><img alt="" data-lb-img><figcaption><b data-lb-title></b><span data-lb-note></span></figcaption></figure>
+    <button type="button" class="lb__nav lb__nav--prev" data-lb-prev aria-label="前の写真">←</button>
+    <button type="button" class="lb__nav lb__nav--next" data-lb-next aria-label="次の写真">→</button>
+    <button type="button" class="lb__close" data-lb-close aria-label="閉じる">×</button>
+  </div>
+</dialog>
 </body>
 </html>

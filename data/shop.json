@@ -1,0 +1,34 @@
+{
+  "_note": "店舗の基本情報。ここを1か所直せば全ページに反映される（tools/build.py）。管理画面モックアップも同じ形のデータを編集する。",
+  "name": "パティスリー ループ",
+  "name_en": "patisserie LOOP",
+  "postal": "〒458-0903",
+  "address": "愛知県名古屋市緑区有松愛宕1201",
+  "tel": "052-622-7890",
+  "email": "loop@looploop.net",
+  "instagram": "https://www.instagram.com/patisserie_loop/",
+  "instagram_id": "@patisserie_loop",
+  "weborder": "https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2",
+  "map_query": "パティスリー ループ 名古屋市緑区有松愛宕1201",
+  "hours": {
+    "open": "09:30",
+    "close": "19:00",
+    "cafe_close": "18:00"
+  },
+  "closed_weekdays": [1, 2],
+  "closed_note": "月曜日・火曜日（祝日の場合は営業）",
+  "holidays": ["2027-01-11", "2027-02-23"],
+  "special_closed": [],
+  "special_open": [],
+  "parking": 10,
+  "access": [
+    "国道1号線の有松から南へ約700m",
+    "国道23号線の有松ICから北へ約1km"
+  ],
+  "news": [
+    { "date": "2026-10-14", "title": "2026年 クリスマスケーキのパンフレットを公開しました", "tag": "季節" },
+    { "date": "2026-09-11", "title": "ハロウィンのケーキ（2026）", "tag": "季節" },
+    { "date": "2026-02-14", "title": "ひなまつりのデコレーションケーキ（2026）", "tag": "季節" },
+    { "date": "2025-02-19", "title": "カフェの営業を再開しました", "tag": "お店" }
+  ]
+}

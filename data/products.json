@@ -1,0 +1,102 @@
+{
+  "_note": "商品データ。価格は現在のサイト・WEB予約ページの掲載内容（2026-12-16 確認）。税込/税抜の表記は確認中。checked=false の商品は「確認中」と表示する。",
+  "sizes": [
+    { "go": "4", "cm": 12, "people": "2〜3人" },
+    { "go": "5", "cm": 15, "people": "4〜6人" },
+    { "go": "6", "cm": 18, "people": "8人" },
+    { "go": "6.5", "cm": 19.5, "people": "10人" },
+    { "go": "7", "cm": 21, "people": "12人" },
+    { "go": "8", "cm": 24, "people": "16人" },
+    { "go": "9", "cm": 27, "people": "20人" },
+    { "go": "10", "cm": 30, "people": "24人" }
+  ],
+  "cakes": [
+    { "id": "ichigo", "group": "deco", "name": "苺デコレーション", "desc": "ふわふわのスポンジに苺と生クリーム。", "img": "shop:deco-ichigo", "prices": { "4": 2500, "5": 3050, "6": 3650, "6.5": 4250, "7": 4850 }, "web": true, "lead": 3, "public": true },
+    { "id": "deluxe", "group": "deco", "name": "デラックス苺デコレーション", "desc": "苺をたっぷりのせた、白いスポンジのデコレーション。", "img": "shop:deco-deluxe", "prices": { "4": 2800, "5": 3500, "6": 4200, "6.5": 4900, "7": 5750 }, "web": true, "lead": 3, "public": true },
+    { "id": "heart", "group": "deco", "name": "ストロベリーハート", "desc": "", "img": null, "prices": { "5": 3500, "6": 4100, "6.5": 4750, "7": 5500 }, "web": true, "lead": 3, "public": true },
+    { "id": "chocofraise", "group": "deco", "name": "ショコラフレーズ", "desc": "チョコスポンジに生クリームと苺、削ったチョコレート。", "img": "shop:deco-chocofraise", "prices": { "4": 2850, "5": 3500, "6": 4100, "6.5": 4750, "7": 5500 }, "web": true, "lead": 3, "public": true },
+    { "id": "namachoco", "group": "deco", "name": "生チョコデコレーション", "desc": "チョコクリームと苺をはさみ、生チョコでコーティング。", "img": "shop:deco-namachoco", "prices": { "4": 2950, "5": 3600, "6": 4300, "6.5": 4950, "7": 5950 }, "web": true, "lead": 3, "public": true },
+    { "id": "fruit-peach", "group": "deco", "name": "フルーツデコレーション（黄桃サンド）", "desc": "生クリームに黄桃をサンド。", "img": "shop:deco-fruit-peach", "prices": { "4": 2750, "5": 3400, "6": 4050, "6.5": 4900, "7": 5500 }, "web": true, "lead": 3, "public": true },
+    { "id": "fruit-pear", "group": "deco", "name": "フルーツデコレーション（洋梨サンド）", "desc": "生チョコクリームに洋梨をサンド。", "img": "shop:deco-fruit-pear", "prices": { "4": 2900, "5": 3600, "6": 4300, "6.5": 5150, "7": 6000 }, "web": true, "lead": 3, "public": true },
+    { "id": "marron", "group": "deco", "name": "ガトーマロン", "desc": "自家製の栗ペーストのモンブラン。", "img": "shop:deco-marron", "prices": { "4": 2800, "5": 3300, "6": 3900, "6.5": 4550, "7": 5200 }, "web": true, "lead": 3, "public": true },
+    { "id": "tart-ichigo", "group": "tart", "name": "苺タルト", "desc": "", "img": null, "prices": { "5": 2650, "7": 4750 }, "web": true, "lead": 3, "public": true },
+    { "id": "tart-fruit", "group": "tart", "name": "フルーツタルト", "desc": "カスタードクリームと季節のフルーツ。", "img": "shop:deco-fruittart", "prices": { "5": 2800, "7": 4950 }, "web": true, "lead": 3, "public": true },
+    { "id": "tart-cheese", "group": "tart", "name": "タルトチーズ", "desc": "クリームチーズのフィリングを焼き上げたタルト。", "img": "shop:deco-tartcheese", "prices": { "5": 2250, "7": 4450 }, "web": true, "lead": 3, "public": true }
+  ],
+  "custom": [
+    { "id": "chara-photo", "cat": "chara", "name": "キャラクターデコレーション（写真タイプ）", "desc": "写真をケーキにのせるタイプ。ご注文のあと、お名前・お電話番号と使いたい画像をメールでお送りください。", "prices": { "6": 4700, "6.5": 5250, "7": 5750 }, "web": true, "lead": 4, "img": null },
+    { "id": "chara-hand", "cat": "chara", "name": "キャラクターデコレーション（手描きタイプ）", "desc": "キャラクターを手で描いて仕上げます。ご希望を伺って作るため、お電話か店頭でご注文ください。", "prices": { "6": 4700 }, "web": false, "lead": 5, "img": null },
+    { "id": "chara-choco", "cat": "choco", "name": "キャラチョコプレート", "desc": "キャラクターを描いたチョコレートのプレート。お好きなデコレーションケーキに追加できます（WEB予約ではケーキのオプションから選べます）。", "prices": { "option": 1300 }, "web": true, "lead": 3, "img": null, "option": true },
+    { "id": "shinkansen", "cat": "3d", "name": "新幹線シリーズ", "desc": "イエロートレイン・ホワイトトレイン・グリーントレイン・レッドトレインの4種類。", "prices": { "one": 5500 }, "web": true, "lead": 5, "img": null },
+    { "id": "animal", "cat": "animal", "name": "動物シリーズ", "desc": "うさぎちゃん（生クリーム）・くまさん（チョコレート）・こぶたくん（苺）。", "prices": { "5": 2900, "6": 4200 }, "web": true, "lead": 3, "img": "shop:deco-usagi" },
+    { "id": "unicorn", "cat": "3d", "name": "ユニコーンデコレーション", "desc": "", "prices": { "5": 4500 }, "web": true, "lead": 5, "img": null },
+    { "id": "dressdoll", "cat": "doll", "name": "ドレスドール", "desc": "お人形がケーキのドレスを着た立体ケーキ。", "prices": { "5": 5250 }, "web": false, "lead": 5, "img": null },
+    { "id": "petit3d", "cat": "3d", "name": "オーダーなんでもプチ立体", "desc": "ご希望の形を立体で作ります。作れるかどうかも含めて、まずはご相談ください。", "prices": { "5": 4800 }, "web": false, "lead": 6, "img": null },
+    { "id": "award", "cat": "award", "name": "表彰状ケーキ", "desc": "表彰状の形のケーキ。ご注文のあと、文面と画像をメールでお送りください。", "prices": { "6": 4950, "8": 6200 }, "web": true, "lead": 4, "img": null }
+  ],
+  "gallery": [
+    { "img": "shop:deco-usagi", "cat": "animal", "title": "動物シリーズ うさぎちゃん", "note": "生クリーム・5号／6号" },
+    { "img": "shop:deco-kuma", "cat": "animal", "title": "動物シリーズ くまさん", "note": "チョコレート・5号／6号" },
+    { "img": "shop:deco-buta", "cat": "animal", "title": "動物シリーズ こぶたくん", "note": "苺・5号／6号" },
+    { "img": "shop:deco-deluxe", "cat": "deco", "title": "デラックス苺デコレーション", "note": "4号〜7号" },
+    { "img": "shop:deco-fruit-peach", "cat": "deco", "title": "フルーツデコレーション（黄桃サンド）", "note": "4号〜7号" },
+    { "img": "shop:deco-namachoco", "cat": "deco", "title": "生チョコデコレーション", "note": "4号〜7号" },
+    { "img": "shop:deco-chocofraise", "cat": "deco", "title": "ショコラフレーズ", "note": "4号〜7号" },
+    { "img": "shop:deco-marron", "cat": "deco", "title": "ガトーマロン", "note": "4号〜7号" },
+    { "img": "shop:deco-fruittart", "cat": "deco", "title": "フルーツタルト", "note": "5号・7号" },
+    { "img": "shop:deco-souffle", "cat": "deco", "title": "スフレチーズケーキ", "note": "サイズ・価格は確認中" },
+    { "img": "shop:deco-classic", "cat": "deco", "title": "クラシックショコラ", "note": "サイズ・価格は確認中" },
+    { "img": null, "cat": "chara", "title": "キャラクターデコ（写真タイプ）", "note": "6号〜7号・WEB予約OK" },
+    { "img": null, "cat": "chara", "title": "キャラクターデコ（手描き）", "note": "6号・電話／店頭" },
+    { "img": null, "cat": "choco", "title": "キャラチョコプレート", "note": "ケーキに追加 1,300円" },
+    { "img": null, "cat": "3d", "title": "新幹線シリーズ", "note": "4種類・各5,500円" },
+    { "img": null, "cat": "3d", "title": "ユニコーンデコレーション", "note": "5号" },
+    { "img": null, "cat": "3d", "title": "オーダーなんでもプチ立体", "note": "5号・要相談" },
+    { "img": null, "cat": "doll", "title": "ドレスドール", "note": "5号・電話／店頭" },
+    { "img": null, "cat": "award", "title": "表彰状ケーキ", "note": "6号・8号" }
+  ],
+  "cafe": [
+    { "id": "morning", "cat": "morning", "name": "モーニング", "desc": "内容・価格・提供時間をお店に確認中です。", "price": null, "img": "u:morning/jam-toast", "checked": false, "soldout": false, "public": true },
+    { "id": "lunch", "cat": "lunch", "name": "ランチ", "desc": "内容・価格・提供時間をお店に確認中です。", "price": null, "img": "u:lunch/croissant-sandwich", "checked": false, "soldout": false, "public": true },
+    { "id": "beignet", "cat": "set", "name": "ベニエ", "desc": "イーストを使ったドーナツ生地を、グレープシードオイルとウォールナッツオイルで揚げています。", "price": 792, "img": "shop:cafe-beignet", "checked": true, "soldout": false, "public": true },
+    { "id": "dessertset", "cat": "set", "name": "デザートセット", "desc": "4種類のデザートを1皿に盛り合わせたセット。", "price": 1045, "img": "shop:cafe-dessertset", "checked": true, "soldout": false, "public": true },
+    { "id": "mountain", "cat": "set", "name": "マウンテンショート", "desc": "ふわふわのショートケーキに、フルーツのソースを添えて。スプーンもお菓子でできています。", "price": 792, "img": "shop:cafe-mountain", "checked": true, "soldout": false, "public": true },
+    { "id": "scone", "cat": "set", "name": "スコーンセット", "desc": "温かいスコーンに、ホイップクリームと自家製ジャムを添えて。", "price": 748, "img": "shop:cafe-scone", "checked": true, "soldout": false, "public": true },
+    { "id": "hot", "cat": "coffee", "name": "ホットコーヒー", "desc": "現在のサイトに掲載がないため、内容と価格を確認中です。", "price": null, "img": null, "checked": false, "soldout": false, "public": true },
+    { "id": "ice", "cat": "coffee", "name": "アイスコーヒー", "desc": "", "price": 385, "img": null, "checked": true, "soldout": false, "public": true },
+    { "id": "latte", "cat": "coffee", "name": "カフェラテ／アイスカフェラテ", "desc": "エスプレッソとミルクに、ミルクフォームをのせて。", "price": 418, "img": null, "checked": true, "soldout": false, "public": true },
+    { "id": "tea", "cat": "drink", "name": "紅茶（ダージリン・アールグレイ・キャンディー）", "desc": "キャンディーはミルクティー向きのセイロン茶。", "price": 385, "img": null, "checked": true, "soldout": false, "public": true },
+    { "id": "herb", "cat": "drink", "name": "フルーツハーブティー", "desc": "ローズヒップとハイビスカスのお茶に、フルーツをたっぷり。", "price": 473, "img": null, "checked": true, "soldout": false, "public": true },
+    { "id": "apple", "cat": "drink", "name": "アップルジュース", "desc": "", "price": 319, "img": null, "checked": true, "soldout": false, "public": true },
+    { "id": "orange", "cat": "drink", "name": "オレンジジュース", "desc": "", "price": 319, "img": null, "checked": true, "soldout": false, "public": true }
+  ],
+  "gifts": [
+    { "id": "katarai", "cat": "assort", "name": "語らい", "kana": "かたらい", "content": "焼き菓子14個詰め合わせ", "price": 2743, "img": "shop:gift-katarai", "public": true },
+    { "id": "irodori", "cat": "assort", "name": "彩", "kana": "いろどり", "content": "焼き菓子19個詰め合わせ", "price": 3704, "img": "shop:gift-irodori", "public": true },
+    { "id": "washin", "cat": "assort", "name": "和心", "kana": "", "content": "焼き菓子30個詰め合わせ", "price": 5421, "img": "shop:gift-washin", "public": true },
+    { "id": "ajiwai", "cat": "assort", "name": "あじわい", "kana": "", "content": "焼き菓子35個詰め合わせ", "price": 6426, "img": "shop:gift-ajiwai", "public": true },
+    { "id": "madre-gift", "cat": "box", "name": "マドレーヌギフト", "content": "Kのマドレ・Gのマドレ", "price": 1792, "img": "shop:madre-k", "public": true },
+    { "id": "leafpie", "cat": "box", "name": "リーフパイ", "content": "11枚入り", "price": 1879, "img": null, "public": true },
+    { "id": "florentin", "cat": "box", "name": "フロランタン", "content": "10本入り", "price": 1944, "img": null, "public": true },
+    { "id": "madre-castella", "cat": "box", "name": "マドレーヌ＆カステラ", "content": "Kのマドレ・Gのマドレとカステラ", "price": 2149, "img": null, "public": true },
+    { "id": "stick-box", "cat": "box", "name": "スティックケーキ", "content": "10本入り", "price": 2160, "img": "shop:stick-plain", "public": true },
+    { "id": "shion12", "cat": "box", "name": "しおん", "content": "12個入り", "price": 2322, "img": "shop:shion", "public": true },
+    { "id": "madre-baum", "cat": "box", "name": "マドレーヌ＆バウムクーヘン", "content": "", "price": 2354, "img": null, "public": true },
+    { "id": "shion20", "cat": "box", "name": "しおん", "content": "20個入り", "price": 3736, "img": "shop:shion", "public": true }
+  ],
+  "baked": [
+    { "id": "madre-kg", "name": "Kのマドレ・Gのマドレ", "desc": "金時芋をのせた金色のマドレーヌ（K）と、大納言小豆を練り込んだ銀色のマドレーヌ（G）。", "img": "shop:madre-k" },
+    { "id": "shell", "name": "マドレーヌ・シェル", "desc": "昔ながらの貝の形のマドレーヌ。発酵バターとバニラビーンズを使っています。", "img": "shop:madeleine-shell" },
+    { "id": "shion", "name": "しおん", "desc": "洋風の栗まんじゅうのような焼き菓子。", "img": "shop:shion" },
+    { "id": "stick", "name": "スティックケーキ", "desc": "プレーン（木いちご）、黒豆チーズ、抹茶（大納言小豆）、ショコラの4種類。", "img": "shop:stick-plain" },
+    { "id": "baum", "name": "バウムクーヘン", "desc": "米粉を使って焼き上げています。", "img": null },
+    { "id": "pound-fruit", "name": "フルーツパウンドケーキ", "desc": "自家製の漬け込みレーズンとくるみ入り。", "img": null },
+    { "id": "pound-orange", "name": "オレンジパウンドケーキ", "desc": "オレンジピールをたっぷり混ぜ込んで。", "img": null },
+    { "id": "pound-tea", "name": "カット紅茶パウンドケーキ", "desc": "アールグレイの香り。", "img": null },
+    { "id": "kase", "name": "ケーゼクーヘン", "desc": "チーズの焼き菓子。", "img": null },
+    { "id": "mohn", "name": "モーンクーヘン", "desc": "けしの実が入ったドイツのお菓子。", "img": null }
+  ],
+  "seasonal": [
+    { "id": "stollen", "name": "マーブル・シュトーレン", "desc": "発酵バターと自然酵母を使ったシュトーレン。くるみとヘーゼルナッツの風味。", "period": "11月中旬〜12月末", "from": "11-15", "to": "12-31", "img": "shop:stollen", "checked": false }
+  ]
+}

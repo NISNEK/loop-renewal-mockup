@@ -1,42 +1,51 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EEE4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{shop.name}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#fbf5ec">
+<meta property="og:image" content="assets/img/unsplash/hero/shortcake-window-1600.webp">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<script src="assets/js/main.js" defer></script>
-{{head_extra}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@600&display=swap">
+<script>/* ページ遷移アニメーションの中断で未処理エラーを出さない（pagereveal より前に登録するため head 内で実行） */
+["pagereveal","pageswap"].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})})});</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"{{shop.name}}","telephone":"{{shop.tel}}","address":{"@type":"PostalAddress","postalCode":"458-0903","addressRegion":"愛知県","addressLocality":"名古屋市緑区","streetAddress":"有松愛宕1201"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:30","closes":"19:00"}]}</script>
+<script type="application/json" id="loop-data">{{data_json}}</script>
+<script src="assets/js/site.js" defer></script>
 </head>
-<body>
+<body class="{{body_class}}">
 <a class="skip" href="#main">本文へ移動</a>
-<p class="mock-bar">これは店舗確認用の提案モックアップです。<span class="tbd">仮</span> の印がある情報と「仮画像」は未確認です。</p>
-<header class="site-header">
-  <div class="wrap site-header__inner">
-    <a class="logo" href="index.html" aria-label="パティスリー ループ トップページ">
-      <span class="logo__mark" aria-hidden="true">LOOP</span>
-      <span class="logo__text"><small>patisserie</small><strong>LOOP</strong></span>
+<header class="hd" data-header>
+  <div class="hd__inner">
+    <a class="logo" href="index.html" aria-label="{{shop.name}} トップへ">
+      <span class="logo__mark">Loop</span>
+      <span class="logo__sub">パティスリー ループ</span>
     </a>
     <nav class="gnav" id="gnav" aria-label="メインメニュー">
       <ul>
-        <li><a href="index.html"{{cur_index}}>トップ</a></li>
-        <li><a href="cake.html"{{cur_cake}}>ケーキのご予約</a></li>
-        <li><a href="cafe.html"{{cur_cafe}}>カフェ</a></li>
-        <li><a href="gift.html"{{cur_gift}}>焼き菓子・ギフト</a></li>
-        <li><a href="shop.html"{{cur_shop}}>店舗情報</a></li>
+        <li><a href="cake.html"{{cur_cake}}><span>ケーキのご予約</span><small>Cake order</small></a></li>
+        <li><a href="cafe.html"{{cur_cafe}}><span>カフェ</span><small>Café</small></a></li>
+        <li><a href="gift.html"{{cur_gift}}><span>焼き菓子・ギフト</span><small>Gift</small></a></li>
+        <li><a href="shop.html"{{cur_shop}}><span>店舗情報</span><small>Shop</small></a></li>
       </ul>
+      <div class="gnav__sp">
+        <p class="today" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
+        <a class="btn btn--berry" href="{{shop.weborder}}" target="_blank" rel="noopener">WEB予約（24時間受付）<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+        <a class="btn btn--line" href="{{shop.tel_link}}">電話する {{shop.tel}}</a>
+      </div>
     </nav>
-    <a class="btn btn--primary btn--small btn--reserve" href="https://cakesystem.net/weborder/?rest=In87PdwoDCO0Es8jzQi75hbt8Au2" target="_blank" rel="noopener">WEB予約<span class="visually-hidden">（別サイトが開きます）</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav"><span></span><b class="visually-hidden">メニューを開く</b></button>
+    <p class="today today--hd" data-today><span class="today__dot" aria-hidden="true"></span><span data-today-text>営業時間 {{shop.hours_text}}</span></p>
+    <a class="btn btn--berry btn--sm hd__cta" href="{{shop.weborder}}" target="_blank" rel="noopener">WEB予約<span class="ext" aria-label="（別のサイトが開きます）"></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" data-menu-btn><span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">メニュー</span></button>
   </div>
 </header>
 <main id="main">
