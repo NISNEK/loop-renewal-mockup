@@ -3,7 +3,7 @@
 名古屋市緑区有松にある洋菓子店「パティスリー ループ」の、Webサイト全面リニューアル提案モックアップです。お店に見ていただくためのもので、検索エンジンには載らない設定（`noindex`）にしています。
 
 - 公開URL（GitHub Pages）：https://nisnek.github.io/loop-renewal-mockup/
-  - **v2 はまだ公開していません。** 公開中のURLは v1（Git タグ `v1-mockup`）のままです。
+  - 2026-12-16 に v2 を公開しました。以前の v1 は Git タグ `v1-mockup` に残しています。
 - 情報の確認日：2026年12月16日。現在のサイト https://www.looploop.net/ と WEB予約ページ（cakesystem.net）の掲載内容を確認しました。
 - デザインの考え方：[docs/art-direction.md](docs/art-direction.md)（3案の比較と採用理由）
 - 調査メモ：[docs/research.md](docs/research.md)
