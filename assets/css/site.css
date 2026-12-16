@@ -854,3 +854,7 @@ h2 { font-size: var(--t-h2); line-height: 1.38; margin-bottom: .9em; }
   .sz__stage { padding: 12px; }
   .sz__stage svg { max-width: 200px; }
 }
+/* 見出しを文節の途中で折り返さない。列が狭いときは列幅に合わせて文字を小さくする */
+.hero__copy { container-type: inline-size; align-self: stretch; }
+.hero__title { font-size: min(var(--t-hero), 12.4cqi); }
+.hero__title .phrase { white-space: nowrap; }
