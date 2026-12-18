@@ -19,6 +19,17 @@
     try { DRAFT = JSON.parse(localStorage.getItem("loop-admin-draft") || "null"); } catch (e) { DRAFT = null; }
     if (DRAFT && DRAFT.shop && DATA.shop) Object.keys(DRAFT.shop).forEach(function (k) { DATA.shop[k] = DRAFT.shop[k]; });
     if (DRAFT && DRAFT.theme) document.documentElement.dataset.theme = DRAFT.theme;
+    if (DRAFT && DRAFT.items) Object.keys(DRAFT.items).forEach(function (pid) {
+      var p = pid.split(":"), list = DATA[p[0]], d = DRAFT.items[pid];
+      if (!Array.isArray(list)) return;
+      list.forEach(function (c) {
+        if (String(c.id) !== p[1]) return;
+        if (d.soldout != null) c.soldout = d.soldout;
+        if (d.public != null) c.public = d.public;
+        if (d.name != null) c.name = d.name;
+        if (d.prices) c.prices = Object.assign({}, c.prices, d.prices);
+      });
+    });
     if (params.get("date")) window.__LOOP_TODAY = params.get("date");
   }
 
@@ -99,6 +110,7 @@
     $$("[data-show]").forEach(function (el) { var r = el.dataset.show.split("/"); el.hidden = !(TODAY >= r[0] && TODAY <= r[1]); });
     $$("[data-months]").forEach(function (el) { el.hidden = el.dataset.months.split(",").map(Number).indexOf(m) < 0; });
     $$("[data-until]").forEach(function (el) { var r = el.dataset.until.split("/"); el.hidden = !(TODAY > r[0] && TODAY <= r[1]); });
+    $$("[data-show-else]").forEach(function (el) { var r = el.dataset.showElse.split("/"); el.hidden = TODAY >= r[0] && TODAY <= r[1]; });
     var themes = seasonThemes(), md = TODAY.slice(5), th = "";
     themes.forEach(function (x) {
       if (x.on === false) return;
@@ -162,7 +174,9 @@
     if (!d) return;
     var ns = "http://www.w3.org/2000/svg";
     $$(".hero, .phd, .sec--feature, .ft").forEach(function (host) {
-      var W = host.clientWidth, sp = W < 600 ? 2 : W < 1100 ? 3 : 4, H = W < 600 ? 74 : 92, sag = W < 600 ? 26 : 34;
+      var W = host.clientWidth;
+      if (W < 120) return; /* 非表示（hidden）の区画は幅0なので飾らない */
+      var sp = W < 600 ? 2 : W < 1100 ? 3 : 4, H = W < 600 ? 74 : 92, sag = W < 600 ? 26 : 34;
       var svg = document.createElementNS(ns, "svg"), R = rnd(11), i = 0;
       svg.setAttribute("class", "garland"); svg.setAttribute("aria-hidden", "true");
       svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
@@ -373,6 +387,10 @@
         var so = $(".soldout", el);
         if (it.soldout && !so) { so = document.createElement("span"); so.className = "soldout"; so.textContent = "本日完売"; so.style.cssText = "position:absolute;right:8px;top:8px;background:#1C1A19;color:#fff;font-weight:700;font-size:.8rem;padding:.15em .8em;border-radius:999px;z-index:2"; var ph = el.querySelector("[class$='__ph']") || el; ph.style.position = "relative"; ph.appendChild(so); }
         if (!it.soldout && so) so.remove();
+        $$(".cake__go a", el).forEach(function (a) {
+          if (it.soldout) { a.dataset.href = a.dataset.href || a.getAttribute("href"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "ただいまWEB予約を休止しています"; }
+          else if (a.dataset.href) { a.setAttribute("href", a.dataset.href); a.removeAttribute("aria-disabled"); a.textContent = "このケーキをWEB予約"; }
+        });
         if (it.price != null && el.dataset.price) el.dataset.price = it.price;
       });
     });
@@ -398,13 +416,30 @@
     function fill(el, n, dt) { $("time", el).textContent = dt; $(".tag", el).textContent = n.tag; $("[class$='__title']", el).textContent = n.title; var b = $(".nb__body", el); if (b) b.textContent = n.body; }
   }
 
+  /* ---------- サイズの目安：号数を選ぶと、重ねた円で大きさを比べる ---------- */
+  function sizeCompare() {
+    var box = $("[data-szc]");
+    if (!box) return;
+    function pick(b) {
+      $$(".szc__btns button", box).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      var go = b.dataset.go;
+      $$("circle", box).forEach(function (c) { c.classList.toggle("is-on", c.dataset.go === go); c.classList.toggle("is-in", parseFloat(c.dataset.go) < parseFloat(go)); });
+      $("[data-szc-go]", box).textContent = go + "号";
+      $("[data-szc-text]", box).textContent = "直径" + b.dataset.cm + "cm・" + b.dataset.people;
+      $("[data-szc-cm]", box).textContent = b.dataset.cm + "cm";
+      $("[data-szc-web]", box).textContent = b.dataset.web === "1" ? "WEB予約で選べる大きさです（ケーキによって選べる号数が違います）。" : "この大きさはお電話・店頭で承ります。";
+    }
+    box.addEventListener("click", function (e) { var b = e.target.closest(".szc__btns button"); if (b) pick(b); });
+    pick($('.szc__btns [aria-pressed="true"]', box) || $(".szc__btns button", box));
+  }
+
   function init() {
     seasonal();
     if (PREVIEW) { applyDraft(); draftNews(); }
     renderToday(); renderNotice();
     buildWreath(); garland(); particles();
     var gw = innerWidth; addEventListener("resize", function () { if (Math.abs(innerWidth - gw) > 40) { gw = innerWidth; garland(); } });
-    menu(); fab(); lightbox(); tabs(); budget(); calendars(); reveal();
+    menu(); fab(); lightbox(); tabs(); budget(); calendars(); sizeCompare(); reveal();
     if (PREVIEW) previewBanner();
     setInterval(renderToday, 60000);
   }

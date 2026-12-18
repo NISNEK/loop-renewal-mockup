@@ -54,7 +54,10 @@ def img_tag(src, alt="", sizes="100vw", cls="", eager=False, extra=""):
     c = f' class="{cls}"' if cls else ""
     key = src.split(":", 1)[1]
     w, h = SIZES[key]
-    return f'<img{c} src="assets/img/{key}.webp" width="{w}" height="{h}" alt="{escape(alt)}" {load}{extra}>'
+    srcset = ""
+    if (ROOT / "assets" / "img" / f"{key}-640.webp").exists():
+        srcset = f' srcset="assets/img/{key}-640.webp 640w, assets/img/{key}.webp {w}w" sizes="{sizes}"'
+    return f'<img{c} src="assets/img/{key}.webp"{srcset} width="{w}" height="{h}" alt="{escape(alt)}" {load}{extra}>'
 
 
 def size_label(go):
@@ -68,6 +71,45 @@ def badge(b):
 def web_mark(ok):
     return ('<span class="webmark webmark--ok">WEB予約OK</span>' if ok
             else '<span class="webmark webmark--tel">電話・店頭のみ</span>')
+
+
+def web_sizes(c):
+    if isinstance(c["web"], list):
+        gos = c["web"]
+    elif c["web"]:
+        gos = [g for g in c["prices"] if g not in ("add", "one")]
+    else:
+        gos = []
+    if not gos:
+        return ""
+    return f"{gos[0]}号" if len(gos) == 1 else f"{gos[0]}～{gos[-1]}号"
+
+
+def rsv_rows(c):
+    """商品ごとの予約条件。WEB予約と電話・店頭の違いを同じ形で出す。"""
+    ok = bool(c["web"])
+    phone = {"today": "当日も承ります", "day": "前日まで", "3day": "3日前まで"}[c["badge"]]
+    if ok:
+        lead = c.get("lead") or (3 if c["badge"] == "3day" else 2)
+        sz = web_sizes(c)
+        web = f'受け取りの<b>{lead}日前</b>まで' + (f'<small>（{sz}）</small>' if sz else "")
+    else:
+        web = '<b class="rcond__no">できません</b>'
+    return (f'<dl class="rcond"><div class="rcond__row{"" if ok else " is-no"}"><dt>WEB予約</dt><dd>{web}</dd></div>'
+            f'<div class="rcond__row"><dt>電話・店頭</dt><dd>{badge(c["badge"])}<span>{phone}</span></dd></div></dl>')
+
+
+def months_label(m):
+    """[12,1,2,3,4,5] → 12月～5月"""
+    if not m:
+        return ""
+    ms = list(m)
+    # 連続の始まり（前の月が含まれない月）を探す
+    start = next((x for x in ms if ((x - 2) % 12) + 1 not in ms), ms[0])
+    end = start
+    while (end % 12) + 1 in ms and (end % 12) + 1 != start:
+        end = (end % 12) + 1
+    return f"{start}月" if start == end else f"{start}月～{end}月"
 
 
 def low_price(p):
@@ -127,6 +169,25 @@ def b_feature_status():
     return "".join(out)
 
 
+def b_default_hero():
+    d = season["default_hero"]
+    f = season["feature"]["show"]
+    return f'''<div class="hero__feature" data-show-else="{f[0]}/{f[1]}"{"" if not (f[0] <= TODAY.isoformat() <= f[1]) else " hidden"}>
+      <figure class="hero__photo">{img_tag(d["img"], d["alt"], "(min-width: 900px) 34vw, 100vw", eager=True)}</figure>
+      <div class="hero__card">
+        <h2 class="hero__title">{escape(d["title"])}</h2>
+        <div class="fstatus"><span class="fstatus__label fstatus__label--ok">{escape(d["label"])}</span><p class="fstatus__text">{escape(d["text"])}</p></div>
+        <p class="hero__links"><a class="arrow" href="{d["link"]}">{escape(d["link_text"])}</a></p>
+      </div>
+    </div>'''
+
+
+def b_feature_method():
+    m = season["feature"].get("method")
+    end = season["feature"]["status"][-2]["until"]
+    return f'<p class="fmethod" data-until="0000-00-00/{end}"{"" if TODAY.isoformat() <= end else " hidden"}><b>ご予約方法</b>{escape(m)}</p>' if m else ""
+
+
 def b_feature_pamphlet():
     btns = []
     for i, k in enumerate(season["feature"]["pamphlet"]):
@@ -141,13 +202,22 @@ def b_picks():
     for p in season["picks"]:
         media = (f'<span class="pick__ph">{img_tag(p["img"], "", "120px")}</span>' if p["img"]
                  else '<span class="pick__ph pick__ph--cal" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>')
+        if p.get("status"):
+            labs, prev = [], "0000-00-00"
+            for stt in p["status"]:
+                hid = "" if prev < TODAY.isoformat() <= stt["until"] else " hidden"
+                labs.append(f'<span class="pick__label" data-until="{prev}/{stt["until"]}"{hid}>{escape(stt["label"])}</span>')
+                prev = stt["until"]
+            label = "".join(labs)
+        else:
+            label = f'<span class="pick__label">{escape(p["label"])}</span>'
         out.append(f'''<li class="pick" data-pick="{p["id"]}"{show_attr(p["show"])}><a href="{p["link"]}">
-  {media}<span class="pick__body"><span class="pick__label">{escape(p["label"])}</span>
+  {media}<span class="pick__body">{label}
   <b class="pick__title">{escape(p["title"])}</b><span class="pick__text">{escape(p["text"])}</span></span></a></li>''')
     return "\n".join(out)
 
 
-def b_ticker():
+def _ticker_unused():
     k = TODAY.isoformat()
     words = []
     st = next((s for s in season["feature"]["status"] if k <= s["until"]), None)
@@ -166,10 +236,16 @@ def b_deco_rings():
     for c in [c for c in prod["cakes"] if c["id"] in ids]:
         out.append(f'''<li class="ring" data-pid="cakes:{c["id"]}"><a href="decoration.html#{c["id"]}">
   <span class="ring__ph">{img_tag(c["img"], "", "(min-width: 900px) 18vw, 40vw")}</span>
-  <span class="ring__badge">{badge(c["badge"])}</span>
+  <span class="ring__badge">{web_mark(bool(c["web"]))}</span>
   <b class="ring__name" data-f="name">{escape(c["name"])}</b>
   <span class="ring__price"><span data-f="low">{yen(low_price(c["prices"]))}</span>〜</span></a></li>''')
     return "\n".join(out)
+
+
+def bub_price(c):
+    if c["prices"].get("add"):
+        return "ケーキに＋" + yen(c["prices"]["add"])
+    return yen(low_price(c["prices"])) + "～"
 
 
 def b_custom_collage():
@@ -180,8 +256,21 @@ def b_custom_collage():
         c = by[k]
         out.append(f'''<li class="bub bub--{i}" data-pid="custom:{k}"><a href="decoration.html#{k}">
   <span class="bub__ph">{img_tag(c["img"], "", "(min-width: 900px) 22vw, 45vw")}</span>
-  <span class="bub__cap"><b data-f="name">{escape(c["name"])}</b>{web_mark(c["web"])}</span></a></li>''')
+  <span class="bub__cap"><b data-f="name">{escape(c["name"])}</b><span class="bub__price">{bub_price(c)}</span>{web_mark(c["web"])}</span></a></li>''')
     return "\n".join(out)
+
+
+def b_menu_nav():
+    items = [("decoration.html", "c-ichigo", "デコレーションケーキ", "4号から・WEB予約"),
+             ("decoration.html#custom", "c-chara-photo", "キャラクター・立体", "写真やイラストで"),
+             ("menu.html#gateau", "g-short", "ガトー", "ショーケースのケーキ"),
+             ("menu.html#yakigashi", "madre-k", "焼菓子", "マドレーヌ・しおん"),
+             ("menu.html#cafe", "cafe-morning", "カフェ", "モーニング・ランチ"),
+             ("gift.html", "gift-irodori", "ギフト", "詰め合わせ12種類")]
+    out = []
+    for href, img, name, sub in items:
+        out.append(f'<li><a href="{href}"><span class="mnav__ph">{img_tag("shop:" + img, "", "(min-width: 900px) 160px, 30vw")}</span><b>{name}</b><span>{sub}</span></a></li>')
+    return "".join(out)
 
 
 def b_news_top():
@@ -216,16 +305,16 @@ def b_deco_catalog():
     for g in [g for g in prod["groups"] if g["id"] != "custom"]:
         cards = []
         for c in [c for c in prod["cakes"] if c["group"] == g["id"]]:
-            period = f'<p class="cake__period">{escape(c["period"])}</p>' if c.get("period") else ""
+            period = f'<p class="cake__period">販売期間　{escape(months_label(c["months"]) if c.get("months") else c["period"])}</p>' if c.get("period") or c.get("months") else ""
             hid = "" if c.get("public", True) else " hidden"
             cards.append(f'''<article class="cake" id="{c["id"]}" data-pid="cakes:{c["id"]}"{hid}>
   <figure class="cake__ph">{img_tag(c["img"], c["name"], "(min-width: 900px) 26vw, 92vw")}</figure>
   <div class="cake__body">
-    <p class="cake__marks">{badge(c["badge"])}{web_mark(bool(c["web"]))}</p>
-    <h3 class="cake__name" data-f="name">{escape(c["name"])}</h3>
+    <h3 class="cake__name" data-f="name">{escape(c["name"])}</h3>{period}
     <p class="cake__catch">{escape(c["catch"])}</p>
-    <p class="cake__desc" data-f="desc">{escape(c["desc"])}</p>{period}
-    <ul class="chips" aria-label="サイズと価格">{price_chips(c)}</ul>{reserve_btn(c)}
+    <p class="cake__desc" data-f="desc">{escape(c["desc"])}</p>
+    <ul class="chips" aria-label="サイズと価格">{price_chips(c)}</ul>
+    {rsv_rows(c)}{reserve_btn(c)}
   </div>
 </article>''')
         out.append(f'<section class="cgroup" id="g-{g["id"]}" aria-labelledby="h-{g["id"]}"><h2 class="cgroup__title" id="h-{g["id"]}">{escape(g["name"])}</h2>'
@@ -254,11 +343,11 @@ def b_custom_catalog():
         out.append(f'''<article class="cake cake--custom{"" if c["web"] else " is-telonly"}" id="{c["id"]}" data-pid="custom:{c["id"]}">
   <figure class="cake__ph">{img_tag(c["img"], c["name"], "(min-width: 900px) 26vw, 92vw")}</figure>
   <div class="cake__body">
-    <p class="cake__marks">{badge(c["badge"])}{web_mark(c["web"])}</p>
     <h3 class="cake__name" data-f="name">{escape(c["name"])}</h3>
     <p class="cake__catch">{escape(c["catch"])}</p>
     <p class="cake__desc" data-f="desc">{escape(c["desc"])}</p>{spec}{variants}
-    <ul class="chips" aria-label="サイズと価格">{chips}</ul>{notes}{how}
+    <ul class="chips" aria-label="サイズと価格">{chips}</ul>
+    {rsv_rows(c)}{notes}{how}
   </div>
 </article>''')
     return "\n".join(out)
@@ -275,6 +364,31 @@ def b_size_table():
                    f'<td aria-hidden="true"><span class="sizedot" style="--d:{s["cm"]}"></span></td></tr>' for s in prod["sizes"])
     return (f'<table class="sizes"><caption class="sr-only">ケーキの大きさの目安</caption><thead><tr><th scope="col">号数</th>'
             f'<th scope="col">直径</th><th scope="col">人数の目安</th><th scope="col" aria-hidden="true"></th></tr></thead><tbody>{rows}</tbody></table>')
+
+
+def b_telonly_names():
+    items = [c for c in prod["custom"] if not c["web"]] + [c for c in prod["cakes"] if not c["web"]]
+    return "・".join(escape(c["name"]) for c in items)
+
+
+def b_size_compare():
+    """号数を重ねて比べる図（直径の比率は実際と同じ）。"""
+    sizes = prod["sizes"]
+    web = sorted({g for c in prod["cakes"] for g in (c["web"] or [])}, key=float)
+    rings = []
+    for s in reversed(sizes):
+        r = s["cm"] / 30 * 148
+        rings.append(f'<circle cx="160" cy="160" r="{r:.1f}" data-go="{s["go"]}"/>')
+    btns = "".join(f'<button type="button" data-go="{s["go"]}" data-cm="{s["cm"]}" data-people="{escape(s["people"])}" '
+                   f'data-web="{1 if s["go"] in web else 0}" aria-pressed="{"true" if s["go"] == "5" else "false"}">{s["go"]}号</button>' for s in sizes)
+    return f'''<div class="szc" data-szc>
+  <svg class="szc__fig" viewBox="0 0 320 320" aria-hidden="true">{"".join(rings)}<text x="160" y="166" text-anchor="middle" data-szc-cm></text></svg>
+  <div class="szc__panel">
+    <div class="szc__btns" role="group" aria-label="号数を選ぶ">{btns}</div>
+    <p class="szc__now" aria-live="polite"><b data-szc-go>5号</b><span data-szc-text>直径15cm・4～6人</span></p>
+    <p class="szc__web" data-szc-web></p>
+  </div>
+</div>'''
 
 
 def b_telonly_list():
@@ -294,8 +408,9 @@ def menu_card(kind, it, sizes="(min-width: 900px) 22vw, 45vw"):
           else f'<span class="noimg" aria-hidden="true">{escape(it["name"][:1])}</span>')
     tag = f'<span class="mc__tag">{escape(it["tag"])}</span>' if it.get("tag") else ""
     price = it.get("price_text") or (yen(it["price"]) if it.get("price") else "")
+    period = f'<span class="mc__period">{months_label(it["months"])}の販売</span>' if it.get("months") else ""
     return f'''<li class="mc" data-pid="{kind}:{it["id"]}"{months_attr(it)}>
-  <span class="mc__ph">{ph}{tag}</span>
+  <span class="mc__ph">{ph}{tag}</span>{period}
   <b class="mc__name" data-f="name">{escape(it["name"])}</b>
   <span class="mc__price" data-f="price">{price}</span>
   <span class="mc__desc" data-f="desc">{escape(it["desc"])}</span>

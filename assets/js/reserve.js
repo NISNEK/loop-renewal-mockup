@@ -36,13 +36,14 @@
     }
     function renderCakes() {
       $("[data-rcakes]").innerHTML = items.map(function (it, i) {
-        var c = it.c, off = c.public === false || c.soldout;
+        var c = it.c, out = c.months && c.months.indexOf(new Date(L.parse(L.today)).getMonth() + 1) < 0 && c.months.indexOf((L.parse(L.today).getMonth() + 1) % 12 + 1) < 0;
+        var off = c.public === false || c.soldout || out;
         var low = Math.min.apply(null, it.sizes.map(function (s) { return c.prices[s]; }));
-        var badge = '<span class="badge badge--' + c.badge + '">' + D.badges[c.badge].label + "</span>";
+        var badge = '<span class="rcake__lead">受け取りの' + (c.lead || (c.badge === "3day" ? 3 : 2)) + "日前まで</span>";
         return '<li class="rcake" data-g="' + it.group + '"' + (st.filter !== "all" && st.filter !== it.group ? " hidden" : "") + '><button type="button" data-i="' + i + '" aria-pressed="' + (st.item === it) + '"' + (off ? " disabled" : "") + ">" +
           '<span class="rcake__ph"><img src="assets/img/' + c.img.split(":")[1] + '.webp" alt="" loading="lazy"></span>' +
           "<b>" + esc(c.name) + '</b><span class="rcake__meta">' + badge + '<span class="rcake__price">' + yen(low) + "〜</span></span>" +
-          (off ? '<span class="rcake__off">' + (c.soldout ? "ただいま受付を休止しています" : "受付していません") + "</span>" : "") + "</button></li>";
+          (off ? '<span class="rcake__off">' + (c.soldout ? "ただいま受付を休止しています" : out ? "販売期間外です" : "受付していません") + "</span>" : "") + "</button></li>";
       }).join("");
     }
     root.addEventListener("click", function (e) {
@@ -106,6 +107,8 @@
     function dateState(key) {
       var info = L.dayInfo(key), id = st.item.c.id, b = feature.blackout;
       if (info.closed) return "お休み";
+      var ms = st.item.c.months;
+      if (ms && ms.indexOf(+key.slice(5, 7)) < 0) return "販売期間外";
       var min = L.parse(L.today); min.setDate(min.getDate() + lead());
       if (key < L.iso(min)) return "受付期間外";
       if (b && key >= b.from && key <= b.to) {

@@ -28,6 +28,7 @@ body_class: page-deco
     <li><a href="#custom">キャラクター・立体</a></li>
     <li><a href="#size">サイズの目安</a></li>
     <li><a href="#howto">ご予約方法</a></li>
+    <li><a href="#faq">よくある質問</a></li>
   </ul>
 </nav>
 
@@ -71,6 +72,7 @@ body_class: page-deco
     <div>
       <h2 class="sec-hd__title" id="size-title">サイズの目安</h2>
       <p class="sec-hd__lead">号数は直径の目安です。1号＝3cm。人数は1人1切れで切り分けた場合の目安です。</p>
+      {{block:size_compare}}
     </div>
     {{block:size_table}}
   </div>
@@ -79,6 +81,30 @@ body_class: page-deco
 <section class="sec sec--howto" id="howto" aria-labelledby="howto-title">
   <div class="wrap">
     <h2 class="sec-hd__title" id="howto-title">ご予約方法</h2>
+    <div class="mcmp-wrap">
+      <div class="mcmp">
+        <section class="mcmp__card mcmp__card--web" aria-labelledby="mc-web">
+          <h3 id="mc-web">WEB予約</h3>
+          <dl>
+            <div><dt>受付</dt><dd>24時間</dd></div>
+            <div><dt>ご注文できるケーキ</dt><dd>「WEB予約」欄に日数が書いてあるケーキ（4〜7号など）</dd></div>
+            <div><dt>受け取り日</dt><dd>ケーキごとに「受け取りの○日前まで」</dd></div>
+            <div><dt>お支払い</dt><dd>ご予約時にクレジットカード</dd></div>
+          </dl>
+          <a class="btn btn--reserve btn--block" href="reserve.html">WEB予約へ進む</a>
+        </section>
+        <section class="mcmp__card" aria-labelledby="mc-tel">
+          <h3 id="mc-tel">お電話・店頭</h3>
+          <dl>
+            <div><dt>受付</dt><dd>お電話 <a href="{{shop.tel_link}}">{{shop.tel}}</a>／店頭は営業時間内</dd></div>
+            <div><dt>ご注文できるケーキ</dt><dd>WEB予約できないケーキ・サイズも承ります</dd></div>
+            <div><dt>受け取り日</dt><dd>「電話・店頭」欄の目安（当日も承るケーキがあります）</dd></div>
+          </dl>
+          <a class="btn btn--tel btn--block" href="{{shop.tel_link}}">電話する</a>
+        </section>
+      </div>
+      <p class="small" data-show="{{season.show_str}}">クリスマスケーキ（2026）のご予約は店頭のみです（お電話・WEBでのご予約はできません）。</p>
+    </div>
     <div class="howto">
       <div class="howto__col">
         <h3>ご予約の目安</h3>
@@ -108,6 +134,19 @@ body_class: page-deco
         <p><a class="btn btn--tel" href="{{shop.tel_link}}">電話 {{shop.tel}}</a></p>
       </div>
     </div>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="sec-hd__title" id="faq-title">よくある質問</h2>
+      <div class="faq__list">
+        <details><summary>当日でもケーキを用意してもらえますか？</summary><p>「電話・店頭」欄が<span class="badge badge--today">当日予約可</span>のケーキは、当日のご予約、または店頭で10〜15分ほどでお作りできます。お電話か店頭でお申し付けください。WEB予約は、ケーキごとに決まった日数前までのご予約です。</p></details>
+        <details><summary>WEB予約にないサイズは注文できますか？</summary><p>8号以上など、WEB予約にないサイズはお電話・店頭で承ります。<a href="#size">サイズの目安</a>もご覧ください。</p></details>
+        <details><summary>WEB予約のお支払いは？</summary><p>ご予約時にクレジットカードでお支払いいただきます。お支払いが済むとご予約完了で、当日は受け取るだけです。</p></details>
+        <details><summary>WEB予約できないケーキはどれですか？</summary><p>{{block:telonly_names}}は、お電話か店頭でご注文ください。一覧の<span class="di__mark is-tel" aria-hidden="true"></span>の印が目印です。</p></details>
+        <details><summary>キャラクターケーキの写真や文面はどう送ればいいですか？</summary><p>キャラクターデコ（写真タイプ）・表彰状ケーキは、ご注文後にお名前・お電話番号を書いたメールで、画像や文面を <a href="mailto:{{shop.email}}">{{shop.email}}</a> へお送りください。</p></details>
+        <details><summary>予約をキャンセルしたいときは？</summary><p>お電話（<a href="{{shop.tel_link}}">{{shop.tel}}</a>）でご連絡ください。</p></details>
+        <details data-show="{{season.show_str}}"><summary>クリスマスケーキはWEBで予約できますか？</summary><p>クリスマスケーキ（2026）のご予約は店頭のみで、ご予約時にお支払いです。お電話・WEBでのご予約はできません。受け取りの際は、申込書の控え（伝票）をお持ちください。</p></details>
+        <details><summary>駐車場はありますか？</summary><p>{{shop.parking}}台あります。<a href="info.html#access">アクセス</a>をご覧ください。</p></details>
+      </div>
+    </section>
     <div class="pams">
       <h3 class="pams__title">デコレーションケーキのパンフレット</h3>
       <div class="pams__list">
