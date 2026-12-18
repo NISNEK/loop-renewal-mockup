@@ -159,8 +159,8 @@ h2 { font-size: 1.1rem; }
   .app { grid-template-columns: 1fr; }
   .side { position: fixed; bottom: 0; top: auto; left: 0; right: 0; height: auto; z-index: 45; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); flex-direction: row; }
   .brand, .side__site { display: none; }
-  .nav { grid-template-columns: repeat(7, 1fr); width: 100%; gap: 2px; }
-  .nav button { flex-direction: column; gap: 2px; padding: 6px 2px; font-size: .62rem; justify-content: center; position: relative; }
+  .nav { grid-template-columns: repeat(8, 1fr); width: 100%; gap: 1px; }
+  .nav button { flex-direction: column; gap: 2px; padding: 6px 0; font-size: .58rem; letter-spacing: -.02em; white-space: nowrap; justify-content: center; position: relative; }
   .nav__count { position: absolute; top: 0; right: 4px; min-width: 18px; height: 18px; font-size: .65rem; }
   .main { padding: 18px 14px 150px; }
   .pvbtn { bottom: 84px; }
@@ -181,3 +181,67 @@ h2 { font-size: 1.1rem; }
   .order { break-inside: avoid; border: 1px solid #999; }
   .order__act button { display: none; }
 }
+
+/* ---------- 予約：ケーキ別 ---------- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.bycake { background: #fff; border-radius: var(--r); overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tbl th, .tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl thead th { font-size: .8rem; color: var(--mute); }
+.tbl td:nth-child(2), .tbl td:nth-child(3), .tbl td:nth-child(6) { font-variant-numeric: tabular-nums; }
+.tag--sample { background: #FFF3C4; color: #6B5200; margin-right: 6px; }
+.tag--now { background: var(--green); color: #fff; }
+
+/* ---------- 集計 ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.kpis .stat b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; stroke: none; fill: none; }
+.ch__grid { stroke: #ECE7E1; stroke-width: 1; }
+.ch__base { stroke: #BDB5AD; stroke-width: 1; }
+.ch__ax { font-size: 12px; fill: var(--mute); font-variant-numeric: tabular-nums; }
+.ch__bar { fill: #2E5A46; }
+.ch__hit { fill: transparent; cursor: pointer; }
+.ch__hit.is-on, .ch__hit:hover { fill: rgb(46 90 70 / .07); }
+.ch__tip { position: absolute; top: -6px; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tview summary { cursor: pointer; font-weight: 700; font-size: .9rem; }
+.tview .tbl { margin-top: 8px; }
+.rank { display: grid; gap: 8px; }
+.rank__row { display: grid; grid-template-columns: minmax(0, 13em) 1fr 7em; gap: 10px; align-items: center; font-size: .9rem; }
+.rank__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank__bar { height: 14px; background: #F1EDE8; border-radius: 4px; overflow: hidden; }
+.rank__bar i { display: block; height: 100%; background: #2E5A46; border-radius: 0 4px 4px 0; }
+.rank__row b { text-align: right; font-variant-numeric: tabular-nums; }
+.card--sample { background: #FFFBEB; }
+
+/* ---------- 季節ごとの設定 ---------- */
+.seasons { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.season { background: #fff; border-radius: var(--r); padding: 16px; display: grid; gap: 12px; border: 1.5px solid transparent; }
+.season.is-now { border-color: var(--green); }
+.season.is-changed { border-color: var(--blue); }
+.season.is-off { opacity: .6; }
+.season__hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.season__hd h3 { margin: 0; font-size: 1.05rem; }
+.season__hd .switch { margin-left: auto; }
+.switch--sm { font-size: .85rem; }
+.season__when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; }
+.season__when > span:first-child { font-weight: 700; margin-right: 4px; }
+.md { display: inline-flex; gap: 2px; }
+.md select { min-height: 40px; padding: 4px 6px; border: 1.5px solid #CFC7BF; border-radius: 8px; background: #fff; }
+.season__fx { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.season__fx legend { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+.check--sm { font-size: .85rem; font-weight: 500; }
+.check--sm input { width: 18px; height: 18px; }
+.season__act { display: flex; gap: 8px; }
+.pv__theme { margin: 0; font-size: .8rem; font-weight: 700; background: #FFF3C4; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+.pv__theme button { border: 0; background: none; text-decoration: underline; cursor: pointer; font-weight: 700; font-size: inherit; }
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .rank__row { grid-template-columns: minmax(0, 1fr) 5.5em; }
+  .rank__bar { grid-column: 1 / -1; grid-row: 2; }
+  .season__fx { grid-template-columns: 1fr; }
+}
+@media print { .bycake { overflow: visible; } }
+.view > * { min-width: 0; }
+.field--inline { max-width: 100%; min-width: 0; white-space: nowrap; }
+.field--inline select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="admin.css?v=3">
-<script src="admin.js?v=3" defer></script>
+<link rel="stylesheet" href="admin.css?v=4">
+<script src="admin.js?v=4" defer></script>
 </head>
 <body>
 <div class="app" data-app>
@@ -19,6 +19,7 @@
     <nav class="nav" aria-label="管理メニュー">
       <button type="button" data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
       <button type="button" data-tab="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>予約一覧</span><b class="nav__count" data-order-count hidden></b></button>
+      <button type="button" data-tab="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg><span>集計</span></button>
       <button type="button" data-tab="items"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><span>商品</span></button>
       <button type="button" data-tab="notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>お知らせ</span></button>
       <button type="button" data-tab="days"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>営業日</span></button>
@@ -44,6 +45,8 @@
         <button type="button" class="quick__btn" data-go="notice"><b>お知らせを出す</b><span>サイトの一番上に表示</span></button>
         <button type="button" class="quick__btn" data-go="days"><b>臨時休業を登録</b><span>カレンダーと「今日の営業」に反映</span></button>
         <button type="button" class="quick__btn" data-go="items" data-go-kind="cakes"><b>ケーキの価格を直す</b><span>号数ごとの価格</span></button>
+        <button type="button" class="quick__btn" data-go="orders"><b>ケーキ別の予約を見る</b><span>予約一覧で「ケーキ別」</span></button>
+        <button type="button" class="quick__btn" data-go="stats"><b>売れた数をグラフで見る</b><span>日・月・年ごと</span></button>
       </div>
       <h2>今日・明日の受け取り</h2>
       <ul class="olist" data-home-orders></ul>
@@ -54,11 +57,54 @@
       <h1 id="h-orders">予約一覧</h1>
       <p class="lead">WEB予約で受け付けた内容です。受け取り日の近い順に並びます。</p>
       <div class="bar">
+        <div class="seg" role="group" aria-label="並べ方">
+          <button type="button" data-order-mode="date" aria-pressed="true">日付順</button>
+          <button type="button" data-order-mode="cake" aria-pressed="false">ケーキ別</button>
+        </div>
         <label class="field field--inline">表示<select data-order-filter><option value="future">これからの予約</option><option value="all">すべて</option><option value="done">お渡し済み</option></select></label>
+        <label class="field field--inline">ケーキ<select data-order-cake><option value="">すべてのケーキ</option></select></label>
         <button type="button" class="btn btn--ghost" data-order-print>受け取り表を印刷</button>
       </div>
+      <div class="bycake" data-bycake hidden></div>
       <ul class="olist" data-orders></ul>
       <p class="empty" data-orders-empty hidden>予約はまだありません。サイトの「WEB予約」から試しに予約すると、ここに表示されます。</p>
+    </section>
+
+    <!-- 集計 -->
+    <section class="view" data-view="stats" hidden aria-labelledby="h-stats">
+      <h1 id="h-stats">集計</h1>
+      <p class="lead">WEB予約の数を、日・月・年ごとにグラフで見られます。受け取り日で数えます。</p>
+      <div class="bar">
+        <div class="seg" role="group" aria-label="期間の単位">
+          <button type="button" data-st-unit="day" aria-pressed="false">日ごと</button>
+          <button type="button" data-st-unit="month" aria-pressed="true">月ごと</button>
+          <button type="button" data-st-unit="year" aria-pressed="false">年ごと</button>
+        </div>
+        <label class="field field--inline" data-st-range-wrap>期間<select data-st-range></select></label>
+        <div class="seg" role="group" aria-label="数えるもの">
+          <button type="button" data-st-metric="orders" aria-pressed="true">注文数</button>
+          <button type="button" data-st-metric="qty" aria-pressed="false">個数</button>
+          <button type="button" data-st-metric="total" aria-pressed="false">売上（税込）</button>
+        </div>
+        <label class="field field--inline">ケーキ<select data-st-cake><option value="">すべてのケーキ</option></select></label>
+      </div>
+      <div class="kpis" data-st-kpis></div>
+      <div class="card">
+        <h2 data-st-title></h2>
+        <div class="chart" data-st-chart></div>
+        <details class="tview"><summary>表で見る</summary><div data-st-table></div></details>
+      </div>
+      <div class="card">
+        <h2 data-st-rank-title>ケーキ別</h2>
+        <div class="rank" data-st-rank></div>
+      </div>
+      <div class="card card--sample">
+        <p class="hint" data-st-note></p>
+        <div class="bar">
+          <button type="button" class="btn btn--ghost btn--sm" data-st-sample>見本データを入れる（グラフの確認用）</button>
+          <button type="button" class="btn btn--danger btn--sm" data-st-sample-del>見本データを消す</button>
+        </div>
+      </div>
     </section>
 
     <!-- 商品 -->
@@ -118,8 +164,15 @@
     <!-- 季節 -->
     <section class="view" data-view="season" hidden aria-labelledby="h-season">
       <h1 id="h-season">季節の飾り</h1>
-      <p class="lead">ふだんは日付で自動的に切り替わります。お店の飾りつけに合わせて早めたいときだけ選んでください。</p>
-      <div class="themes" data-themes></div>
+      <p class="lead" data-season-now></p>
+      <div class="card">
+        <h2>いま出す飾り</h2>
+        <p class="hint">ふだんは「日付で自動」のままにします。お店の飾りつけを早めたときなどに選ぶと、すぐその季節の飾りになります。</p>
+        <div class="themes" data-themes></div>
+      </div>
+      <h2>季節ごとの設定</h2>
+      <p class="hint">期間と、出す飾りを季節ごとに変えられます。「プレビュー」で、その季節の見た目を右に表示します（サイトはまだ変わりません）。</p>
+      <div class="seasons" data-seasons></div>
     </section>
 
     <!-- 公開 -->
@@ -140,6 +193,7 @@
       <select data-pv-page aria-label="プレビューするページ">
         <option value="index.html">トップ</option><option value="decoration.html">デコレーションケーキ</option><option value="menu.html">メニュー</option><option value="gift.html">ギフト</option><option value="news.html">新着情報</option><option value="info.html">店舗情報</option><option value="reserve.html">WEB予約</option>
       </select>
+      <p class="pv__theme" data-pv-theme hidden></p>
       <div class="seg seg--sm" role="group" aria-label="画面の幅">
         <button type="button" data-pv-w="pc" aria-pressed="false">PC</button>
         <button type="button" data-pv-w="sp" aria-pressed="true">スマホ</button>

@@ -152,16 +152,44 @@
     var cls = o.status === "お渡し済み" ? " is-done" : o.date === TODAY ? " is-today" : "";
     return '<li class="order' + cls + '" data-no="' + esc(o.no) + '"><p class="order__when"><b>' + esc(jp(o.date)) + "</b>" + esc(o.time) + "</p>" +
       '<div class="order__what"><b>' + esc(o.name) + (o.variant ? "（" + esc(o.variant) + "）" : "") + " " + size + (o.qty > 1 ? " ×" + o.qty : "") + (o.choco ? " ＋キャラチョコ" : "") + "</b>" +
-      "<span>" + esc(o.customer) + " 様・" + esc(o.tel) + (o.msg ? "・プレート「" + esc(o.msg) + "」" : "") + "・予約番号 " + esc(o.no) + "</span></div>" +
+      (o.sample ? '<span class="tag tag--sample">見本</span>' : "") + "<span>" + esc(o.customer) + " 様・" + esc(o.tel) + (o.msg ? "・プレート「" + esc(o.msg) + "」" : "") + "・予約番号 " + esc(o.no) + "</span></div>" +
       '<div class="order__act"><span class="order__total">' + yen(o.total) + '</span><button type="button" class="btn btn--sm' + (o.status === "お渡し済み" ? " btn--ghost" : "") + '" data-done>' + (o.status === "お渡し済み" ? "お渡し済みを取り消す" : "お渡し済みにする") + "</button></div></li>";
   }
+  var orderMode = "date";
+  function cakeOptions(sel) {
+    var cur = sel.value, seen = {}, opts = [];
+    [].concat(P.cakes, P.custom).forEach(function (c) { if (!seen[c.id]) { seen[c.id] = 1; opts.push([c.id, c.name]); } });
+    sel.innerHTML = '<option value="">すべてのケーキ</option>' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; }).join("");
+    sel.value = cur;
+  }
+  function sizeLabel(s) { return s === "one" ? "1本" : s + "号"; }
+  function renderByCake(list) {
+    var by = {};
+    list.forEach(function (o) {
+      var b = by[o.id] = by[o.id] || { id: o.id, name: o.name, orders: 0, qty: 0, total: 0, sizes: {}, next: "" };
+      b.orders++; b.qty += o.qty || 1; b.total += o.total || 0;
+      var sz = sizeLabel(o.size); b.sizes[sz] = (b.sizes[sz] || 0) + (o.qty || 1);
+      if (o.date >= TODAY && o.status !== "お渡し済み" && (!b.next || o.date < b.next)) b.next = o.date;
+    });
+    var rows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.qty - a.qty; });
+    $("[data-bycake]").innerHTML = rows.length ? '<table class="tbl"><thead><tr><th scope="col">ケーキ</th><th scope="col">予約</th><th scope="col">個数</th><th scope="col">サイズの内訳</th><th scope="col">次の受け取り</th><th scope="col">金額</th><th scope="col"><span class="vh">一覧</span></th></tr></thead><tbody>' +
+      rows.map(function (b) {
+        return '<tr><th scope="row">' + esc(b.name) + "</th><td>" + b.orders + "件</td><td>" + b.qty + "個</td><td>" +
+          Object.keys(b.sizes).map(function (s) { return esc(s) + "×" + b.sizes[s]; }).join("　") + "</td><td>" + (b.next ? esc(jp(b.next)) : "—") + "</td><td>" + yen(b.total) +
+          '</td><td><button type="button" class="btn btn--ghost btn--sm" data-cake-pick="' + esc(b.id) + '">予約を見る</button></td></tr>';
+      }).join("") + "</tbody></table>" : "";
+  }
   function renderOrders() {
-    var all = orders(), f = $("[data-order-filter]").value;
+    var all = orders(), f = $("[data-order-filter]").value, cake = $("[data-order-cake]").value;
     var list = all.filter(function (o) {
+      if (cake && o.id !== cake) return false;
       if (f === "future") return o.date >= TODAY && o.status !== "お渡し済み";
       if (f === "done") return o.status === "お渡し済み";
       return true;
     }).sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+    $("[data-bycake]").hidden = orderMode !== "cake";
+    if (orderMode === "cake") renderByCake(list);
+    $("[data-orders]").hidden = orderMode === "cake";
     $("[data-orders]").innerHTML = list.map(orderHTML).join("");
     $("[data-orders-empty]").hidden = list.length > 0;
     var tm = new Date(); tm.setDate(tm.getDate() + 1);
@@ -174,6 +202,21 @@
   }
   function bindOrders() {
     $("[data-order-filter]").addEventListener("change", renderOrders);
+    cakeOptions($("[data-order-cake]"));
+    $("[data-order-cake]").addEventListener("change", renderOrders);
+    $$("[data-order-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        orderMode = b.dataset.orderMode;
+        $$("[data-order-mode]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        renderOrders();
+      });
+    });
+    $("[data-bycake]").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cake-pick]"); if (!b) return;
+      $("[data-order-cake]").value = b.dataset.cakePick; orderMode = "date";
+      $$("[data-order-mode]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.orderMode === "date"); });
+      renderOrders();
+    });
     $("[data-order-print]").addEventListener("click", function () { print(); });
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-done]"); if (!b) return;
@@ -316,12 +359,211 @@
       return '<button type="button" class="theme" data-theme="' + t.id + '" aria-pressed="' + (now === t.id) + '"><span class="theme__sw">' + sw + "</span><b>" + esc(t.name) + "</b><small>" + when + "</small></button>";
     }).join("");
   }
+  var FX = [["wreath", "ロゴのリース"], ["garland", "上につるす飾り"], ["snow", "舞う雪・花びら"], ["pattern", "背景の柄"], ["mark", "見出しの小さなリース"], ["stripe", "ヘッダー下の縞"], ["band", "区切りの帯"]];
+  function season(t) {
+    var o = (draft.seasons || {})[t.id] || {}, r = Object.assign({}, t, o);
+    r.fx = Object.assign({}, t.fx || {}, o.fx || {});
+    return r;
+  }
+  function activeTheme() {
+    if (draft.theme) return draft.theme;
+    var md = TODAY.slice(5), th = "";
+    SE.themes.forEach(function (t) { var x = season(t); if (x.on === false || th) return; if (x.from <= x.to ? (md >= x.from && md <= x.to) : (md >= x.from || md <= x.to)) th = x.id; });
+    return th;
+  }
+  function setSeason(id, key, val) {
+    var t = SE.themes.filter(function (x) { return x.id === id; })[0];
+    draft.seasons = draft.seasons || {};
+    var o = draft.seasons[id] = draft.seasons[id] || {};
+    if (key.indexOf("fx:") === 0) {
+      var k = key.slice(3), orig = (t.fx || {})[k] !== false;
+      o.fx = o.fx || {};
+      if (val === orig) delete o.fx[k]; else o.fx[k] = val;
+      if (!Object.keys(o.fx).length) delete o.fx;
+    } else {
+      var orig2 = key === "on" ? t.on !== false : t[key];
+      if (val === orig2) delete o[key]; else o[key] = val;
+    }
+    if (!Object.keys(o).length) delete draft.seasons[id];
+    if (!Object.keys(draft.seasons).length) delete draft.seasons;
+  }
+  function mdSelect(name, v) {
+    var p = v.split("-"), m = "", d = "";
+    for (var i = 1; i <= 12; i++) m += '<option value="' + pad(i) + '"' + (pad(i) === p[0] ? " selected" : "") + ">" + i + "月</option>";
+    for (var j = 1; j <= 31; j++) d += '<option value="' + pad(j) + '"' + (pad(j) === p[1] ? " selected" : "") + ">" + j + "日</option>";
+    return '<span class="md"><select data-md="' + name + ':m" aria-label="月">' + m + '</select><select data-md="' + name + ':d" aria-label="日">' + d + "</select></span>";
+  }
+  function renderSeasons() {
+    var act = activeTheme(), name = (SE.themes.filter(function (t) { return t.id === act; })[0] || {}).name;
+    $("[data-season-now]").textContent = "いまサイトに出ている飾り：" + (name || "なし（季節の飾りの期間外）") + (draft.theme ? "（手動で選んでいます）" : "（日付で自動）");
+    $("[data-seasons]").innerHTML = SE.themes.map(function (t) {
+      var x = season(t), sw = (SW[t.id] || SW.auto).map(function (c) { return '<i style="background:' + c + '"></i>'; }).join(""), chg = !!(draft.seasons || {})[t.id];
+      return '<article class="season' + (x.on === false ? " is-off" : "") + (chg ? " is-changed" : "") + (act === t.id ? " is-now" : "") + '" data-season="' + t.id + '">' +
+        '<header class="season__hd"><span class="theme__sw">' + sw + "</span><h3>" + esc(t.name) + "</h3>" + (act === t.id ? '<span class="tag tag--now">いま表示中</span>' : "") + (chg ? '<span class="tag tag--chg">未公開の変更</span>' : "") +
+        '<label class="switch switch--sm"><input type="checkbox" data-s-on' + (x.on === false ? "" : " checked") + "><span>使う</span></label></header>" +
+        '<div class="season__when"><span>期間</span>' + mdSelect("from", x.from) + "〜" + mdSelect("to", x.to) + "</div>" +
+        '<fieldset class="season__fx"><legend>出す飾り</legend>' + FX.map(function (f) { return '<label class="check check--sm"><input type="checkbox" data-s-fx="' + f[0] + '"' + (x.fx[f[0]] === false ? "" : " checked") + "> " + f[1] + "</label>"; }).join("") + "</fieldset>" +
+        '<p class="season__act"><button type="button" class="btn btn--ghost btn--sm" data-s-pv>プレビュー</button>' + (chg ? '<button type="button" class="btn btn--ghost btn--sm" data-s-revert>元に戻す</button>' : "") + "</p></article>";
+    }).join("");
+  }
+  function previewTheme(id) {
+    pvTheme = id;
+    var n = $("[data-pv-theme]"), t = SE.themes.filter(function (x) { return x.id === id; })[0];
+    n.hidden = !id; n.innerHTML = id ? esc(t.name) + "の見た目を表示中 <button type=\"button\" data-pv-theme-off>戻す</button>" : "";
+    refreshPreview(true);
+  }
   function bindThemes() {
     $("[data-themes]").addEventListener("click", function (e) {
       var b = e.target.closest("[data-theme]"); if (!b) return;
       if (b.dataset.theme === "auto") delete draft.theme; else draft.theme = b.dataset.theme;
-      save("季節の飾りを変えました"); renderThemes(); setPage("index.html");
+      pvTheme = ""; previewTheme("");
+      save("季節の飾りを変えました"); renderThemes(); renderSeasons(); setPage("index.html");
     });
+    var box = $("[data-seasons]");
+    box.addEventListener("change", function (e) {
+      var art = e.target.closest("[data-season]"); if (!art) return;
+      var id = art.dataset.season, el = e.target;
+      if (el.matches("[data-s-on]")) setSeason(id, "on", el.checked);
+      else if (el.matches("[data-s-fx]")) setSeason(id, "fx:" + el.dataset.sFx, el.checked);
+      else if (el.matches("[data-md]")) {
+        var w = el.dataset.md.split(":")[0];
+        setSeason(id, w, $('[data-md="' + w + ':m"]', art).value + "-" + $('[data-md="' + w + ':d"]', art).value);
+      }
+      save("季節の設定を変えました"); renderSeasons(); previewTheme(id);
+    });
+    box.addEventListener("click", function (e) {
+      var art = e.target.closest("[data-season]"); if (!art) return;
+      if (e.target.closest("[data-s-pv]")) { setPage("index.html"); previewTheme(art.dataset.season); }
+      if (e.target.closest("[data-s-revert]")) { delete draft.seasons[art.dataset.season]; if (!Object.keys(draft.seasons).length) delete draft.seasons; save("元に戻しました"); renderSeasons(); previewTheme(art.dataset.season); }
+    });
+    $("[data-pv-theme]").addEventListener("click", function (e) { if (e.target.closest("[data-pv-theme-off]")) previewTheme(""); });
+  }
+
+  /* ---------- 集計（WEB予約の数） ---------- */
+  var stState = { unit: "month", metric: "orders", range: "", cake: "" };
+  var MET = { orders: ["注文数", "件"], qty: ["個数", "個"], total: ["売上（税込）", "円"] };
+  function val(o, m) { return m === "orders" ? 1 : m === "qty" ? (o.qty || 1) : (o.total || 0); }
+  function fmt(n, m) { return m === "total" ? yen(n) : n.toLocaleString() + MET[m][1]; }
+  function rangeOptions() {
+    var all = orders(), years = {}, months = {};
+    all.forEach(function (o) { years[o.date.slice(0, 4)] = 1; months[o.date.slice(0, 7)] = 1; });
+    years[TODAY.slice(0, 4)] = 1; months[TODAY.slice(0, 7)] = 1;
+    var sel = $("[data-st-range]"), wrap = $("[data-st-range-wrap]"), list;
+    if (stState.unit === "day") list = Object.keys(months).sort().reverse().map(function (k) { return [k, k.replace("-", "年") + "月"]; });
+    else if (stState.unit === "month") list = Object.keys(years).sort().reverse().map(function (k) { return [k, k + "年"]; });
+    else list = [];
+    wrap.hidden = !list.length;
+    if (!list.some(function (x) { return x[0] === stState.range; })) stState.range = list.length ? (stState.unit === "day" ? TODAY.slice(0, 7) : TODAY.slice(0, 4)) : "";
+    sel.innerHTML = list.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === stState.range ? " selected" : "") + ">" + x[1] + "</option>"; }).join("");
+  }
+  function buckets(list) {
+    var u = stState.unit, out = [];
+    if (u === "day") {
+      var y = +stState.range.slice(0, 4), m = +stState.range.slice(5, 7), n = new Date(y, m, 0).getDate();
+      for (var d = 1; d <= n; d++) out.push({ key: stState.range + "-" + pad(d), label: d + "", long: m + "月" + d + "日" });
+    } else if (u === "month") {
+      for (var i = 1; i <= 12; i++) out.push({ key: stState.range + "-" + pad(i), label: i + "月", long: stState.range + "年" + i + "月" });
+    } else {
+      var ys = list.map(function (o) { return +o.date.slice(0, 4); }).concat([+TODAY.slice(0, 4)]);
+      for (var yy = Math.min.apply(null, ys); yy <= Math.max.apply(null, ys); yy++) out.push({ key: yy + "", label: yy + "年", long: yy + "年" });
+    }
+    out.forEach(function (b) { b.v = 0; b.n = 0; });
+    list.forEach(function (o) { out.forEach(function (b) { if (o.date.indexOf(b.key) === 0) { b.v += val(o, stState.metric); b.n++; } }); });
+    return out;
+  }
+  function niceMax(v) { if (v <= 0) return 1; var p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+  function chartSVG(bs) {
+    var W = 720, H = 260, L = 56, R = 8, T = 12, B = 30, iw = W - L - R, ih = H - T - B, max = niceMax(Math.max.apply(null, bs.map(function (b) { return b.v; })));
+    var bw = iw / bs.length, g = "", m = stState.metric, fm = Math.round(max / Math.pow(10, Math.floor(Math.log10(max)))), ticks = max <= 5 ? max : fm === 2 ? 4 : 5;
+    for (var t = 0; t <= ticks; t++) {
+      var y = T + ih - ih * t / ticks, v = max * t / ticks;
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" class="ch__grid"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" class="ch__ax" text-anchor="end">' + (m === "total" ? (v >= 10000 ? (v / 10000) + "万" : v.toLocaleString()) : v) + "</text>";
+    }
+    var step = bs.length > 16 ? 5 : 1;
+    bs.forEach(function (b, i) {
+      var h = ih * b.v / max, x = L + i * bw, w = Math.max(3, Math.min(bw * .62, 44)), cx = x + bw / 2;
+      if (b.v > 0) {
+        var r = Math.min(4, w / 2, h), y0 = T + ih, y1 = y0 - h;
+        g += '<path class="ch__bar" d="M' + (cx - w / 2) + "," + y0 + "V" + (y1 + r) + "Q" + (cx - w / 2) + "," + y1 + " " + (cx - w / 2 + r) + "," + y1 + "H" + (cx + w / 2 - r) + "Q" + (cx + w / 2) + "," + y1 + " " + (cx + w / 2) + "," + (y1 + r) + "V" + y0 + 'Z"/>';
+      }
+      g += '<rect class="ch__hit" x="' + x + '" y="' + T + '" width="' + bw + '" height="' + ih + '" data-tip="' + esc(b.long + "：" + fmt(b.v, m) + (m !== "orders" ? "（" + b.n + "件）" : "")) + '"/>';
+      if (i % step === 0 || i === bs.length - 1) g += '<text x="' + cx + '" y="' + (H - 10) + '" class="ch__ax" text-anchor="middle">' + esc(b.label) + "</text>";
+    });
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (T + ih) + '" y2="' + (T + ih) + '" class="ch__base"/>';
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc($("[data-st-title]").textContent) + '">' + g + '</svg><div class="ch__tip" role="status" aria-live="polite" hidden></div>';
+  }
+  function renderStats() {
+    rangeOptions(); cakeOptions($("[data-st-cake]")); $("[data-st-cake]").value = stState.cake;
+    var all = orders(), m = stState.metric;
+    var list = all.filter(function (o) { return !stState.cake || o.id === stState.cake; });
+    var inRange = list.filter(function (o) { return !stState.range || o.date.indexOf(stState.range) === 0; });
+    var bs = buckets(inRange);
+    var unitName = { day: "日ごと", month: "月ごと", year: "年ごと" }[stState.unit];
+    var rangeName = stState.range ? (stState.unit === "day" ? stState.range.replace("-", "年") + "月" : stState.range + "年") + "・" : "";
+    $("[data-st-title]").textContent = rangeName + unitName + "の" + MET[m][0];
+    $("[data-st-chart]").innerHTML = chartSVG(bs);
+    $("[data-st-table]").innerHTML = '<table class="tbl"><thead><tr><th scope="col">期間</th><th scope="col">' + MET[m][0] + '</th><th scope="col">注文数</th></tr></thead><tbody>' +
+      bs.filter(function (b) { return stState.unit !== "day" || b.n; }).map(function (b) { return '<tr><th scope="row">' + esc(b.long) + "</th><td>" + fmt(b.v, m) + "</td><td>" + b.n + "件</td></tr>"; }).join("") + "</tbody></table>";
+    var sum = function (arr, mm) { return arr.reduce(function (a, o) { return a + val(o, mm); }, 0); };
+    $("[data-st-kpis]").innerHTML = [["注文数", sum(inRange, "orders") + "件"], ["個数", sum(inRange, "qty") + "個"], ["売上（税込）", yen(sum(inRange, "total"))], ["1件あたり", inRange.length ? yen(Math.round(sum(inRange, "total") / inRange.length)) : "—"]]
+      .map(function (k) { return '<div class="stat"><span>' + (rangeName ? rangeName.replace("・", "") + "の" : "全期間の") + k[0] + "</span><b>" + k[1] + "</b></div>"; }).join("");
+    /* ケーキ別のランキング（横棒） */
+    var by = {};
+    inRange.forEach(function (o) { var b = by[o.id] = by[o.id] || { name: o.name, v: 0 }; b.v += val(o, m); });
+    var rows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.v - a.v; }), top = rows.length ? rows[0].v : 1;
+    $("[data-st-rank-title]").textContent = "ケーキ別の" + MET[m][0] + (rangeName ? "（" + rangeName.replace("・", "") + "）" : "");
+    $("[data-st-rank]").innerHTML = rows.length ? rows.map(function (r) { return '<div class="rank__row"><span class="rank__name">' + esc(r.name) + '</span><span class="rank__bar"><i style="width:' + Math.max(1, r.v / top * 100) + '%"></i></span><b>' + fmt(r.v, m) + "</b></div>"; }).join("") : '<p class="empty">この期間の予約はまだありません。</p>';
+    var smp = all.filter(function (o) { return o.sample; }).length;
+    $("[data-st-note]").textContent = smp ? "いま、確認用の見本データ " + smp + " 件が入っています（実際の予約ではありません）。確認が終わったら消してください。" : "予約がまだ少ないときは、見本データでグラフの見え方を確認できます。見本データは実際の予約一覧にも「見本」と表示され、いつでも消せます。";
+    $("[data-st-sample]").hidden = !!smp; $("[data-st-sample-del]").hidden = !smp;
+  }
+  function makeSample() {
+    var cakes = P.cakes.filter(function (c) { return c.web && c.web.length; }), R = 12345, out = [], now = parse(TODAY);
+    function rnd() { R = (R * 16807) % 2147483647; return (R - 1) / 2147483646; }
+    var start = new Date(now.getFullYear() - 1, 0, 1);
+    for (var d = new Date(start); d <= now; d.setDate(d.getDate() + 1)) {
+      if (d.getDay() === 1 || d.getDay() === 2) continue;
+      var mo = d.getMonth(), base = mo === 11 && d.getDate() >= 20 ? 9 : d.getDay() === 0 || d.getDay() === 6 ? 2.4 : 1.1;
+      var n = Math.floor(base * rnd() * 2);
+      for (var i = 0; i < n; i++) {
+        var c = cakes[Math.floor(Math.pow(rnd(), 1.6) * cakes.length)], sz = c.web[Math.floor(rnd() * c.web.length)], qty = rnd() < .1 ? 2 : 1;
+        out.push({ no: "S" + iso(d).replace(/-/g, "") + i, sample: true, id: c.id, name: c.name, size: sz, qty: qty, date: iso(d), time: "14:00", total: c.prices[sz] * qty, customer: "見本", tel: "—", status: iso(d) < TODAY ? "お渡し済み" : "受付" });
+      }
+    }
+    var list = orders().filter(function (o) { return !o.sample; }).concat(out);
+    localStorage.setItem(RKEY, JSON.stringify(list));
+  }
+
+  function bindStats() {
+    function seg(attr, key) {
+      $$("[" + attr + "]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          stState[key] = b.getAttribute(attr);
+          $$("[" + attr + "]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+          renderStats();
+        });
+      });
+    }
+    seg("data-st-unit", "unit"); seg("data-st-metric", "metric");
+    $("[data-st-range]").addEventListener("change", function (e) { stState.range = e.target.value; renderStats(); });
+    $("[data-st-cake]").addEventListener("change", function (e) { stState.cake = e.target.value; renderStats(); });
+    $("[data-st-sample]").addEventListener("click", function () { makeSample(); renderStats(); renderOrders(); toast("見本データを入れました"); });
+    $("[data-st-sample-del]").addEventListener("click", function () {
+      localStorage.setItem(RKEY, JSON.stringify(orders().filter(function (o) { return !o.sample; })));
+      renderStats(); renderOrders(); toast("見本データを消しました");
+    });
+    var ch = $("[data-st-chart]");
+    function tip(e) {
+      var r = e.target.closest && e.target.closest("[data-tip]"), t = $(".ch__tip", ch);
+      if (!t) return;
+      if (!r) { t.hidden = true; return; }
+      var box = ch.getBoundingClientRect(), rb = r.getBoundingClientRect();
+      t.textContent = r.dataset.tip; t.hidden = false;
+      t.style.left = Math.min(box.width - t.offsetWidth, Math.max(0, rb.left - box.left + rb.width / 2 - t.offsetWidth / 2)) + "px";
+      $$(".ch__hit.is-on", ch).forEach(function (x) { x.classList.remove("is-on"); }); r.classList.add("is-on");
+    }
+    ch.addEventListener("mousemove", tip); ch.addEventListener("click", tip);
+    ch.addEventListener("mouseleave", function () { var t = $(".ch__tip", ch); if (t) t.hidden = true; });
   }
 
   /* ---------- 公開 ---------- */
@@ -341,6 +583,13 @@
     if (draft.notice) out.push(["お知らせ", draft.notice.on ? "「" + draft.notice.text + "」を表示" : "お知らせを消す"]);
     (draft.news || []).forEach(function (n) { out.push(["新着情報", n.date + "「" + n.title + "」を追加"]); });
     Object.keys(draft.days || {}).sort().forEach(function (k) { var o = draft.days[k]; out.push(["営業日", jp(k) + "：" + (o.state === "closed" ? "お休み" : o.state === "short" ? o.open + "〜" + o.close + " 営業" : "営業") + (o.nocafe ? "・カフェお休み" : "")]); });
+    Object.keys(draft.seasons || {}).forEach(function (id) {
+      var t = SE.themes.filter(function (x) { return x.id === id; })[0], o = draft.seasons[id], w = [];
+      if (o.on != null) w.push(o.on ? "使う" : "使わない");
+      if (o.from || o.to) { var x = season(t); w.push("期間を " + x.from.replace("-", "/") + "〜" + x.to.replace("-", "/") + " に"); }
+      if (o.fx) Object.keys(o.fx).forEach(function (k) { var f = FX.filter(function (z) { return z[0] === k; })[0]; w.push(f[1] + "を" + (o.fx[k] ? "出す" : "出さない")); });
+      out.push(["季節", t.name + "：" + w.join("、")]);
+    });
     if (draft.theme) out.push(["季節", ((SE.themes.filter(function (t) { return t.id === draft.theme; })[0]) || {}).name + "の飾りにする"]);
     return out;
   }
@@ -362,17 +611,17 @@
     });
     $("[data-discard]").addEventListener("click", function () {
       if (!changes().length || !confirm("まだ公開していない変更をすべて取り消します。よろしいですか？")) return;
-      draft = {}; save("変更を取り消しました"); renderItems(); sel = null; renderDays(); renderThemes(); renderNews(); renderDiff();
+      draft = {}; save("変更を取り消しました"); renderItems(); sel = null; renderDays(); renderThemes(); renderSeasons(); renderNews(); renderDiff();
       var n = S.notice; $("[data-notice-on]").checked = n.on; $("[data-notice-text]").value = n.text; $("[data-notice-link]").value = n.link;
     });
   }
 
   /* ---------- プレビュー ---------- */
-  var pvPage = "index.html";
+  var pvPage = "index.html", pvTheme = "";
   function setPage(p) { if (p === pvPage && $("[data-pv-frame]").getAttribute("src")) return; pvPage = p; $("[data-pv-page]").value = p; refreshPreview(true); }
   function refreshPreview(nav) {
     var f = $("[data-pv-frame]");
-    if (nav || !f.getAttribute("src")) f.setAttribute("src", "../" + pvPage + "?preview=1");
+    if (nav || !f.getAttribute("src")) f.setAttribute("src", "../" + pvPage + "?preview=1" + (pvTheme ? "&theme=" + pvTheme : ""));
     /* 同じページを表示中なら、iframe 側が storage イベントで読み直す */
   }
   function bindPreview() {
@@ -394,6 +643,8 @@
     $$("[data-view]").forEach(function (v) { v.hidden = v.dataset.view !== name; });
     if (name === "orders") renderOrders();
     if (name === "publish") renderDiff();
+    if (name === "stats") renderStats();
+    if (name === "season") renderSeasons();
     if (name === "items") {
       if (opt && opt.kind) itemState.kind = opt.kind;
       if (opt && opt.q === "soldout") itemState.kind = "gateau";
@@ -411,8 +662,8 @@
     $("[data-home-today]").textContent = (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）　" + (info.closed ? "今日はお休みです" : "今日の営業 " + info.open.replace(/^0/, "") + "〜" + info.close + (info.cafe ? "" : "・カフェはお休み"));
     $$("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.tab); }); });
     $$("[data-go]").forEach(function (b) { b.addEventListener("click", function () { tab(b.dataset.go, { kind: b.dataset.goKind, q: b.dataset.goQ }); }); });
-    renderKinds(); bindItems(); bindOrders(); bindNotice(); bindDays(); bindThemes(); bindPublish(); bindPreview();
-    renderOrders(); renderThemes(); counts();
+    renderKinds(); bindItems(); bindOrders(); bindNotice(); bindDays(); bindThemes(); bindStats(); bindPublish(); bindPreview();
+    renderOrders(); renderThemes(); renderSeasons(); counts();
     refreshPreview(true);
   }
 

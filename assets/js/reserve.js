@@ -252,7 +252,7 @@
         var list = JSON.parse(localStorage.getItem("loop-reservations") || "[]");
         list.unshift({ no: no, created: new Date().toISOString(), id: st.item.c.id, name: st.item.c.name, variant: st.variant, size: st.size, qty: st.qty,
           msg: st.msg, choco: st.choco, date: st.date, time: st.time, total: total(), customer: f.name.value, kana: f.kana.value, tel: f.tel.value, email: f.email.value, note: f.note.value, status: "受付" });
-        localStorage.setItem("loop-reservations", JSON.stringify(list.slice(0, 200)));
+        localStorage.setItem("loop-reservations", JSON.stringify(list.slice(0, 3000)));
       } catch (e) { /* 保存できなくても表示は続ける */ }
       document.body.classList.add("is-done");
       go(6);

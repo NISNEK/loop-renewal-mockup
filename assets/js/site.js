@@ -87,20 +87,30 @@
     document.documentElement.style.setProperty("--nb", bar.offsetHeight + "px");
   }
 
+  /* 季節の一覧（下書きがあれば、管理画面で変えた期間・飾りを使う） */
+  function seasonThemes() {
+    var base = ((DATA.season || {}).themes || []), ov = (PREVIEW && DRAFT && DRAFT.seasons) || {};
+    return base.map(function (t) { var o = ov[t.id] || {}, r = {}, k; for (k in t) r[k] = t[k]; for (k in o) r[k] = o[k]; if (o.fx) r.fx = Object.assign({}, t.fx || {}, o.fx); return r; });
+  }
+
   /* ---------- 季節の判定（ビルド日と今日が違っても正しく出す） ---------- */
   function seasonal() {
     var m = NOW.getMonth() + 1;
     $$("[data-show]").forEach(function (el) { var r = el.dataset.show.split("/"); el.hidden = !(TODAY >= r[0] && TODAY <= r[1]); });
     $$("[data-months]").forEach(function (el) { el.hidden = el.dataset.months.split(",").map(Number).indexOf(m) < 0; });
     $$("[data-until]").forEach(function (el) { var r = el.dataset.until.split("/"); el.hidden = !(TODAY > r[0] && TODAY <= r[1]); });
-    if (!PREVIEW || !(DRAFT && DRAFT.theme)) {
-      var md = TODAY.slice(5), th = "";
-      ((DATA.season || {}).themes || []).forEach(function (x) {
-        var hit = x.from <= x.to ? (md >= x.from && md <= x.to) : (md >= x.from || md <= x.to);
-        if (hit && !th) th = x.id;
-      });
-      document.documentElement.dataset.theme = th;
-    }
+    var themes = seasonThemes(), md = TODAY.slice(5), th = "";
+    themes.forEach(function (x) {
+      if (x.on === false) return;
+      var hit = x.from <= x.to ? (md >= x.from && md <= x.to) : (md >= x.from || md <= x.to);
+      if (hit && !th) th = x.id;
+    });
+    if (PREVIEW && params.get("theme")) th = params.get("theme") === "none" ? "" : params.get("theme");
+    else if (PREVIEW && DRAFT && DRAFT.theme) th = DRAFT.theme;
+    document.documentElement.dataset.theme = th;
+    /* 季節ごとに、どの飾りを出すか（管理画面の「季節」で切り替え） */
+    var cur = themes.filter(function (x) { return x.id === th; })[0], fx = (cur && cur.fx) || {};
+    ["wreath", "garland", "snow", "pattern", "mark", "stripe", "band"].forEach(function (k) { document.documentElement.classList.toggle("fx-off-" + k, fx[k] === false); });
   }
 
   /* ---------- 季節の飾り：ロゴのまわりのリース ---------- */
@@ -151,7 +161,7 @@
     $$(".garland").forEach(function (g) { g.remove(); });
     if (!d) return;
     var ns = "http://www.w3.org/2000/svg";
-    $$(".hero, .phd").forEach(function (host) {
+    $$(".hero, .phd, .sec--feature, .ft").forEach(function (host) {
       var W = host.clientWidth, sp = W < 600 ? 2 : W < 1100 ? 3 : 4, H = W < 600 ? 74 : 92, sag = W < 600 ? 26 : 34;
       var svg = document.createElementNS(ns, "svg"), R = rnd(11), i = 0;
       svg.setAttribute("class", "garland"); svg.setAttribute("aria-hidden", "true");
@@ -193,7 +203,7 @@
     var theme = document.documentElement.dataset.theme;
     var kind = { christmas: "snow", newyear: "snow", hina: "petal", spring: "petal", summer: "bubble", halloween: "star" }[theme];
     if (!kind) return;
-    $$(".phd").forEach(function (h) { if (!$(".hero__fx", h)) { var c = document.createElement("canvas"); c.className = "hero__fx"; c.setAttribute("data-fx", ""); c.setAttribute("aria-hidden", "true"); h.insertBefore(c, h.firstChild); } });
+    $$(".phd, .sec--feature, .ft").forEach(function (h) { if (!$(".hero__fx", h)) { var c = document.createElement("canvas"); c.className = "hero__fx"; c.setAttribute("data-fx", ""); c.setAttribute("aria-hidden", "true"); h.insertBefore(c, h.firstChild); } });
     $$("[data-fx]").forEach(function (cv) { flakes(cv, kind); });
   }
   function flakes(cv, kind) {
