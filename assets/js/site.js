@@ -144,30 +144,83 @@
     }
   }
 
-  /* ---------- 季節の演出：雪・花びら・光（ヒーローだけ、動きを減らす設定では出さない） ---------- */
+  /* ---------- 季節の飾り：ヒーローとページ見出しの上につるすガーランド ---------- */
+  var HANG = { christmas: "ball", newyear: "knot", hina: "flower", spring: "flower", summer: "drop", halloween: "star" };
+  function garland() {
+    var theme = document.documentElement.dataset.theme, d = DECO[theme];
+    $$(".garland").forEach(function (g) { g.remove(); });
+    if (!d) return;
+    var ns = "http://www.w3.org/2000/svg";
+    $$(".hero, .phd").forEach(function (host) {
+      var W = host.clientWidth, sp = W < 600 ? 2 : W < 1100 ? 3 : 4, H = W < 600 ? 74 : 92, sag = W < 600 ? 26 : 34;
+      var svg = document.createElementNS(ns, "svg"), R = rnd(11), i = 0;
+      svg.setAttribute("class", "garland"); svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+      function el(tag, a, parent) { var e = document.createElementNS(ns, tag); for (var k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+      var seg = W / sp;
+      for (var s = 0; s < sp; s++) {
+        var x0 = s * seg, x1 = x0 + seg;
+        /* 葉を弧に沿って並べる */
+        var n = Math.round(seg / 9);
+        for (var k = 0; k <= n; k++) {
+          var t = k / n, x = x0 + seg * t, y = 6 + Math.sin(Math.PI * t) * sag + (R() - .5) * 5;
+          var rot = (R() - .5) * 120 + (t < .5 ? 60 : -60), col = d.leaf[k % d.leaf.length];
+          if (d.shape === "holly") el("path", { d: "M0,-11 C3,-8 6,-9 5,-5 C8,-4 8,-1 5,0 C8,1 8,4 5,5 C6,9 3,8 0,11 C-3,8 -6,9 -5,5 C-8,4 -8,1 -5,0 C-8,-1 -8,-4 -5,-5 C-6,-9 -3,-8 0,-11Z", fill: col, transform: "translate(" + x + " " + y + ") rotate(" + rot + ")" });
+          else el("ellipse", { cx: 0, cy: 0, rx: 4, ry: 9.5, fill: col, transform: "translate(" + x + " " + y + ") rotate(" + rot + ")" });
+          if (k % 3 === 1) el("circle", { cx: x + (R() - .5) * 6, cy: y + (R() - .5) * 6, r: 2.6 + R() * 1.6, fill: d.dot[k % d.dot.length] });
+        }
+        /* 弧のいちばん下につるす飾り（ゆれる） */
+        var cx = x0 + seg / 2, cy = 6 + sag, len = 10 + Math.round(R() * 10);
+        var grp = el("g", { class: "garland__drop", style: "--d:" + (-(s * 1.3)).toFixed(1) + "s", transform: "translate(" + cx + " " + cy + ")" });
+        el("line", { x1: 0, y1: 0, x2: 0, y2: len, stroke: "rgba(0,0,0,.35)", "stroke-width": 1 }, grp);
+        var c = d.dot[s % d.dot.length], kind = HANG[theme];
+        if (kind === "ball") { el("rect", { x: -3, y: len - 1, width: 6, height: 5, rx: 1, fill: "#C9A24D" }, grp); el("circle", { cx: 0, cy: len + 13, r: 10, fill: c }, grp); el("circle", { cx: -3.5, cy: len + 9, r: 3, fill: "rgba(255,255,255,.55)" }, grp); }
+        else if (kind === "star") el("path", { d: "M0,-11 L3.2,-3.6 L11,-3.4 L4.9,1.7 L6.8,9.7 L0,5.4 L-6.8,9.7 L-4.9,1.7 L-11,-3.4 L-3.2,-3.6Z", fill: c, transform: "translate(0 " + (len + 11) + ")" }, grp);
+        else if (kind === "drop") el("path", { d: "M0,-11 C6,-3 9,2 9,6 A9,9 0 0 1 -9,6 C-9,2 -6,-3 0,-11Z", fill: c, transform: "translate(0 " + (len + 9) + ")" }, grp);
+        else if (kind === "flower") { var fg = el("g", { transform: "translate(0 " + (len + 10) + ")" }, grp); for (var p = 0; p < 5; p++) el("ellipse", { cx: 0, cy: -5.5, rx: 4.2, ry: 6, fill: c, transform: "rotate(" + p * 72 + ")" }, fg); el("circle", { cx: 0, cy: 0, r: 3, fill: "#F2D66B" }, fg); }
+        else { el("circle", { cx: 0, cy: len + 10, r: 9, fill: "none", stroke: c, "stroke-width": 3 }, grp); el("circle", { cx: 0, cy: len + 10, r: 3.5, fill: d.dot[1] }, grp); }
+        /* つなぎ目のリボン */
+        if (s > 0 && (theme === "christmas" || theme === "newyear")) el("path", { d: "M0,0 C-8,-9 -15,-7 -14,0 C-13,6 -6,5 0,0 C6,5 13,6 14,0 C15,-7 8,-9 0,0Z M0,0 L-6,13 L-2,12 L0,2 L2,12 L6,13Z", fill: d.dot[0], transform: "translate(" + x0 + " 9)" });
+      }
+      host.classList.add("has-garland");
+      host.insertBefore(svg, host.firstChild);
+    });
+  }
+
+  /* ---------- 季節の演出：雪・花びら・光（ヒーローとページ見出し、動きを減らす設定では出さない） ---------- */
   function particles() {
-    var cv = $("[data-fx]");
-    if (!cv || reduce) return;
+    if (reduce) return;
     var theme = document.documentElement.dataset.theme;
     var kind = { christmas: "snow", newyear: "snow", hina: "petal", spring: "petal", summer: "bubble", halloween: "star" }[theme];
     if (!kind) return;
+    $$(".phd").forEach(function (h) { if (!$(".hero__fx", h)) { var c = document.createElement("canvas"); c.className = "hero__fx"; c.setAttribute("data-fx", ""); c.setAttribute("aria-hidden", "true"); h.insertBefore(c, h.firstChild); } });
+    $$("[data-fx]").forEach(function (cv) { flakes(cv, kind); });
+  }
+  function flakes(cv, kind) {
     var ctx = cv.getContext("2d"), W, H, dpr = Math.min(devicePixelRatio || 1, 2), ps = [], run = true, raf;
     function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size(); addEventListener("resize", size);
-    var count = Math.round(Math.min(70, W / 18));
-    for (var i = 0; i < count; i++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3.2, v: .3 + Math.random() * .8, s: Math.random() * 6.28, w: .4 + Math.random() });
-    var col = { snow: "rgba(255,255,255,.95)", petal: "rgba(242,169,181,.85)", bubble: "rgba(79,169,219,.35)", star: "rgba(242,165,65,.8)" }[kind];
+    var count = Math.round(Math.max(26, Math.min(80, W * H / 9000)));
+    for (var i = 0; i < count; i++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 3.6, v: .35 + Math.random() * .8, s: Math.random() * 6.28, w: .4 + Math.random(), c: Math.random() < .35 });
+    var col = { snow: "#fff", petal: "rgba(236,150,168,.85)", bubble: "rgba(79,169,219,.35)", star: "rgba(242,165,65,.85)" }[kind];
+    function crystal(p) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.s * .3);
+      ctx.strokeStyle = "rgba(150,172,200,.9)"; ctx.lineWidth = 1.3; ctx.lineCap = "round"; ctx.beginPath();
+      for (var a = 0; a < 6; a++) { ctx.rotate(Math.PI / 3); ctx.moveTo(0, 0); ctx.lineTo(0, -p.r * 1.8); ctx.moveTo(0, -p.r); ctx.lineTo(p.r * .55, -p.r * 1.45); ctx.moveTo(0, -p.r); ctx.lineTo(-p.r * .55, -p.r * 1.45); }
+      ctx.stroke(); ctx.restore();
+    }
     function draw() {
       ctx.clearRect(0, 0, W, H);
       ps.forEach(function (p) {
         p.y += p.v * (kind === "bubble" ? -1 : 1); p.s += .012; p.x += Math.sin(p.s) * p.w * .5;
         if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
         if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        if (kind === "snow" && p.c) { crystal(p); return; }
         ctx.fillStyle = col; ctx.beginPath();
         if (kind === "petal") { ctx.ellipse(p.x, p.y, p.r * 1.5, p.r * .8, p.s, 0, 6.28); }
         else ctx.arc(p.x, p.y, p.r, 0, 6.28);
-        ctx.fill();
-        if (kind === "snow") { ctx.strokeStyle = "rgba(160,170,185,.35)"; ctx.lineWidth = .6; ctx.stroke(); }
+        if (kind === "snow") { ctx.shadowColor = "rgba(110,130,160,.55)"; ctx.shadowBlur = 4; }
+        ctx.fill(); ctx.shadowBlur = 0;
       });
       if (run) raf = requestAnimationFrame(draw);
     }
@@ -339,7 +392,8 @@
     seasonal();
     if (PREVIEW) { applyDraft(); draftNews(); }
     renderToday(); renderNotice();
-    buildWreath(); particles();
+    buildWreath(); garland(); particles();
+    var gw = innerWidth; addEventListener("resize", function () { if (Math.abs(innerWidth - gw) > 40) { gw = innerWidth; garland(); } });
     menu(); fab(); lightbox(); tabs(); budget(); calendars(); reveal();
     if (PREVIEW) previewBanner();
     setInterval(renderToday, 60000);

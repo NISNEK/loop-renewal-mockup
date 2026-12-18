@@ -165,6 +165,30 @@ svg .fill { fill: currentColor; stroke: none; }
 .sec-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 4vw, 44px); }
 .sec-cta--left { justify-content: flex-start; }
 
+/* ---------- 季節のガーランド（ヒーローとページ見出しの上） ---------- */
+.hero, .phd { position: relative; }
+.phd { overflow: hidden; }
+.garland { position: absolute; left: 0; top: 0; z-index: 3; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .12)); }
+.garland__drop { transform-box: view-box; }
+.garland__drop > * { transform-origin: 0 0; }
+.js .garland__drop > * { animation: swing 3.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+@keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+[data-theme="christmas"] { --pat: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"%3E%3Cg transform="translate(34 40)"%3E%3Cg fill="none" stroke="#9FB4A8" stroke-width="1.6" stroke-linecap="round"%3E%3Cpath d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M0-7l-3-3M0-7l3-3M0 7l-3 3M0 7l3 3"/%3E%3C/g%3E%3C/g%3E%3Cg transform="translate(124 122) scale(.7)"%3E%3Cg fill="none" stroke="#D9A3A3" stroke-width="1.6" stroke-linecap="round"%3E%3Cpath d="M0-11V11M-9.5-5.5 9.5 5.5M-9.5 5.5 9.5-5.5M0-7l-3-3M0-7l3-3M0 7l-3 3M0 7l3 3"/%3E%3C/g%3E%3C/g%3E%3Ccircle cx="140" cy="38" r="3" fill="#D9B98A"/%3E%3Ccircle cx="52" cy="140" r="2.5" fill="#9FB4A8"/%3E%3Cpath d="M100 80l2.4 5 5.6.6-4.2 3.8 1.2 5.6-5-2.8-5 2.8 1.2-5.6-4.2-3.8 5.6-.6z" fill="#E2CB95"/%3E%3C/svg%3E"); }
+[data-theme="newyear"] { --pat: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"%3E%3Ccircle cx="40" cy="44" r="8" fill="none" stroke="#E3B9B9" stroke-width="1.6"/%3E%3Ccircle cx="40" cy="44" r="3" fill="#E6CC8C"/%3E%3Ccircle cx="130" cy="125" r="4" fill="#E3B9B9"/%3E%3Cpath d="M128 40l2 4 4 .5-3 2.8.8 4-3.8-2-3.8 2 .8-4-3-2.8 4-.5z" fill="#E6CC8C"/%3E%3C/svg%3E"); }
+[data-theme="hina"], [data-theme="spring"] { --pat: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"%3E%3Cg transform="translate(40 50) scale(1.6) rotate(20)"%3E%3Cpath d="M0 0C-6-8-3-14 0-10 3-14 6-8 0 0Z" fill="#F2C3CC"/%3E%3C/g%3E%3Cg transform="translate(130 120) scale(1.3) rotate(-30)"%3E%3Cpath d="M0 0C-6-8-3-14 0-10 3-14 6-8 0 0Z" fill="#F7D6DC"/%3E%3C/g%3E%3Ccircle cx="140" cy="40" r="3" fill="#E9D98A"/%3E%3C/svg%3E"); }
+[data-theme="summer"] { --pat: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"%3E%3Ccircle cx="40" cy="50" r="9" fill="none" stroke="#A9D3E6" stroke-width="1.6"/%3E%3Ccircle cx="130" cy="125" r="6" fill="none" stroke="#A9D3E6" stroke-width="1.6"/%3E%3Ccircle cx="140" cy="40" r="3" fill="#EAD28A"/%3E%3C/svg%3E"); }
+[data-theme="halloween"] { --pat: url("data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"%3E%3Cpath d="M40 38l3.2 7.4 7.8.2-6.1 5.1 1.9 8-6.8-4.3-6.8 4.3 1.9-8-6.1-5.1 7.8-.2z" fill="#EBC38F"/%3E%3Ccircle cx="130" cy="125" r="5" fill="#C9B6DA"/%3E%3C/svg%3E"); }
+.hero::before, .phd::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--pat, none); background-size: 180px; opacity: .55;
+  -webkit-mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / .35)); mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / .35)); }
+.phd.has-garland { padding-top: calc(clamp(20px, 3vw, 40px) + 70px); }
+.phd > .wrap, .phd > div { position: relative; z-index: 2; }
+.phd > .hero__fx { z-index: 1; }
+@media (max-width: 899px) {
+  .hero.has-garland .hero__in { padding-top: 64px; }
+  .phd.has-garland { padding-top: calc(20px + 58px); }
+}
+@media (prefers-reduced-motion: reduce) { .js .garland__drop > * { animation: none; } }
+
 /* ---------- ヒーロー（季節の飾りをつけた「店の顔」） ---------- */
 .hero { position: relative; min-height: calc(100svh - var(--hd) - var(--nb, 0px)); display: grid; grid-template-rows: 1fr auto auto; overflow: hidden;
   background: radial-gradient(110% 90% at 22% 45%, #fff 0 36%, var(--tint) 78%); }
@@ -207,7 +231,7 @@ svg .fill { fill: currentColor; stroke: none; }
 @media (max-width: 899px) {
   .hero__in { grid-template-columns: 1fr; gap: 12px; align-content: center; padding: 12px 0 8px; }
   .hero__brand { grid-template-columns: auto 1fr; justify-items: start; text-align: left; align-items: center; gap: 12px; }
-  .wreath { --wr: min(36vw, 17svh, 150px); }
+  .wreath { --wr: min(40vw, 19svh, 168px); }
   .wreath__text { font-size: 18px; }
   .hero__name { font-size: clamp(1.1rem, 4.6vw, 1.45rem); }
   .hero__sub { font-size: .76rem; }
